@@ -1520,7 +1520,16 @@ var CORE={version:1,
     {id:"qalqalah",nl:"qalqalah",re:"qalqalah",intro:"t5",def:"De echo bij vijf letters met sukūn."},
     {id:"tafkhim",nl:"tafkhīm en tarqīq (dik en dun)",re:"tafkhīm|tarqīq|isti.lā",intro:"t6",def:"Een dikke of dunne klank."},
     {id:"madd",nl:"madd (rekken)",re:"madd\\b",intro:"t9",def:"Een klinker rekken."},
-    {id:"waqf",nl:"waqf (stoppen)",re:"waqf",intro:"t13",def:"Stoppen tijdens het reciteren."}
+    {id:"waqf",nl:"waqf (stoppen)",re:"waqf",intro:"t13",def:"Stoppen tijdens het reciteren."},
+    {id:"ism",nl:"ism (naamwoord)",re:"\\bism\\b",intro:"w1",def:"Een naamwoord: noemt een persoon, plaats, ding, idee of eigenschap."},
+    {id:"fiil",nl:"fiʿl (werkwoord)",re:"\\bfiʿl\\b",intro:"w1",def:"Een werkwoord: noemt een handeling of gebeurtenis."},
+    {id:"harf",nl:"ḥarf (kleinwoord)",re:"\\bḥarf\\b",intro:"w1",def:"Een kleinwoord: krijgt pas betekenis in de zin."},
+    {id:"mufrad",nl:"mufrad (enkelvoud)",re:"mufrad",intro:"w2",def:"Een ding: het enkelvoud."},
+    {id:"muthanna",nl:"muthannā (dualis)",re:"muthann",intro:"w2",def:"Precies twee dingen: de dualis."},
+    {id:"jam",nl:"jamʿ (meervoud)",re:"jamʿ",intro:"w2",def:"Meer dan twee dingen: het meervoud."},
+    {id:"mudhakkar",nl:"mudhakkar (mannelijk)",re:"mudhakkar",intro:"w2",def:"Mannelijk."},
+    {id:"muannath",nl:"muʾannath (vrouwelijk)",re:"muʾannath",intro:"w2",def:"Vrouwelijk."},
+    {id:"taksir",nl:"jamʿ taksīr (gebroken meervoud)",re:"taksīr",intro:"w3",def:"Een meervoud waarbij het woord zelf verandert."}
   ]
 ,
   lessonMeta:{
@@ -1660,9 +1669,9 @@ var CORE={version:1,
      ]},
     {id:"p3",ar:"٣",t:"Woorden en zinnen begrijpen",out:"Je herkent woordsoorten, naamvallen en eenvoudige zinnen zonder werkwoord.",islam:"Mekka: geduld en tegenstand.",
      ls:[
-      {id:"w1",t:"Drie soorten woorden",s:"Ism, fiʿl en ḥarf: naamwoord, werkwoord en partikel."},
-      {id:"w2",t:"Een, twee of meer: getal en geslacht",s:"Enkelvoud, dualis en regelmatig meervoud."},
-      {id:"w3",t:"Meervouden die van vorm veranderen",s:"Meervouden die van vorm veranderen."},
+      {id:"w1",t:"Drie soorten woorden",s:"Ism, fiʿl en ḥarf: naamwoord, werkwoord en kleinwoord.",built:true,min:25,hash:"#/les/w1",kw:"ism fiil harf naamwoord werkwoord partikel kleinwoord woordsoorten tanwin lidwoord qad sawfa"},
+      {id:"w2",t:"Een, twee of meer: getal en geslacht",s:"Enkelvoud, dualis, regelmatig meervoud en het geslacht van een woord.",built:true,min:25,hash:"#/les/w2",kw:"getal geslacht mufrad muthanna dualis meervoud jam mannelijk vrouwelijk mudhakkar muannath ta marbuta"},
+      {id:"w3",t:"Meervouden die van vorm veranderen",s:"Het gebroken meervoud: het woord zelf verandert.",built:true,min:25,hash:"#/les/w3",kw:"gebroken meervoud jam taksir kutub jibal awtad regelmatig meervoud stamletters"},
       {id:"w4",t:"Naamvallen: hoe een woord eindigt",s:"Rafʿ, naṣb en jarr, en de uitgangen die erbij horen."},
       {id:"w5",t:"Ik, jij, hij: losse voornaamwoorden",s:"Ik, jij, hij, zij, wij."},
       {id:"w6",t:"Voornaamwoorden die aan woorden plakken",s:"De achtervoegsels die aan woorden vastzitten."},
@@ -1946,7 +1955,10 @@ window.CORE=CORE;
     nun:"De nūn heeft vier regels. De mīm met sukūn heeft er maar drie. Welke regel van de nūn bestaat bij de mīm waarschijnlijk niet, en waarom niet?",
     t3:"Bij nūn en mīm hoor je steeds een neusklank terug. Is die altijd even lang en even sterk, of hangt dat af van de regel?",
     t4:"Ghunna is een klank die je laat doorklinken. Qalqalah is juist een kort klankje na een stille letter. Waarom zou een letter zonder klinker toch een echo krijgen?",
-    t5:"Qalqalah klinkt bij vijf letters, onder andere bij de ق en de ب. Klinkt de echo bij die twee hetzelfde? Waar zou een verschil in kunnen zitten?"
+    t5:"Qalqalah klinkt bij vijf letters, onder andere bij de ق en de ب. Klinkt de echo bij die twee hetzelfde? Waar zou een verschil in kunnen zitten?",
+    w1:"Een naamwoord kan een boek of twee boeken betekenen. Waar in het Arabische woord zou je dat verschil kunnen zien?",
+    w2:"Een meervoud als -ūn of -āt laat het woord heel. Maar het Arabisch heeft ook meervouden waarbij het woord zelf verandert. Hoe zou je die herkennen?",
+    w3:"Het einde van een woord kan veranderen, bijvoorbeeld -ūn in -īn of -ān in -ayn. Wat zou bepalen welke uitgang er staat?"
   };
   function carryFor(l){var i=ALL.indexOf(l);return i>0&&NEXTQ[ALL[i-1].id]&&P.done[ALL[i-1].id]?NEXTQ[ALL[i-1].id]:null;}
   function carryBox(l){
@@ -7577,6 +7589,379 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
        c:2,e:"Dat is de toegepaste definitie van tajweed: een letter zijn plek en eigenschappen geven."}
     ],
     src:'<p><strong>Bronnen.</strong> De indeling in laḥn jalī (een duidelijke fout in letter of klinker, bijvoorbeeld de ك voor de ق of de س voor de ص) en laḥn khafī (een verborgen fout die alleen een kenner hoort en de betekenis niet verandert, zoals de rek korter of langer maken, de echo weglaten of dik en dun verwisselen), en de toegepaste definitie van tajweed, volgen overzichten van abouttajweed.com, Al-Dirassa Institute, Islamweb en Riwaq Al-Quran. Dat de verborgen fout meestal als makrūh geldt, noemt Al-Dirassa met enig verschil van mening. Over het korter maken van de rek in ٱلضَّالِّينَ noemt Riwaq Al-Quran het een verborgen fout. Details over wat precies waar valt, bepaalt je docent.</p>'
+  });
+
+  /* ---------- woorden en zinnen · les w1: drie soorten woorden ---------- */
+  LS.w1=mkS({
+    min:25,
+    k:"Woorden en zinnen begrijpen · ongeveer 25 minuten",
+    ar:"الاِسْمُ وَالْفِعْلُ وَالْحَرْفُ",
+    t:"Drie soorten woorden",
+    lead:"Elk Arabisch woord is een naamwoord, een werkwoord of een kleinwoord. In deze les leer je ze uit elkaar te houden aan een paar tekens.",
+    goals:["de drie soorten woorden noemen: ism, fiʿl en ḥarf","een ism herkennen aan tanwīn, het lidwoord of een kleinwoord ervoor","een fiʿl herkennen aan qad, sa-, sawfa of een tāʾ met sukūn","uitleggen waarom een ḥarf geen van die tekens heeft"],
+    startH:"Eerst: drie soorten woorden",
+    startP:"Een korte samenvatting van wat je zo gaat leren.",
+    startHTML:sumList([
+      ["Ism.","Een naamwoord. Het noemt een persoon, plaats, ding of eigenschap. Je herkent het aan tanwīn, aan het lidwoord ٱلْ of aan een kleinwoord als min, fī of bi ervoor."],
+      ["Fiʿl.","Een werkwoord. Het noemt een handeling of gebeurtenis. Je herkent het aan qad, aan sa- of sawfa, of aan een tāʾ met sukūn aan het eind."],
+      ["Ḥarf.","Een kleinwoord. Het heeft op zichzelf geen volle betekenis en krijgt die pas in de zin, zoals min (van), fī (in), wa (en) en lā (niet)."],
+      ["Let op.","De tekens helpen vaak, maar niet altijd. Een paar naamwoorden, zoals هُوَ (hij), hebben er geen."]
+    ],"De indeling in drie en de tekens zijn die van de klassieke grammatica, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
+    idea:`<h2>Het idee: begrijpen begint bij het woord</h2><p class="intro">Allah zegt dat Hij de Koran als een Arabische Koran heeft gezonden, zodat jullie begrijpen (Yūsuf 12:2). Ibn Kathīr legt uit dat het Arabisch de duidelijkste, diepste en meest uitdrukkingsvolle taal is voor wat iemand wil zeggen. Wie wil begrijpen, begint bij de woorden. Eerst de vraag: wat voor woord is dit? Tik op een knop en luister.</p>`
+      +sdefs([
+        ["اسْم","Ism","Een naamwoord: een persoon, plaats, ding, idee of eigenschap."],
+        ["فِعْل","Fiʿl","Een werkwoord: een handeling of gebeurtenis."],
+        ["حَرْف","Ḥarf","Een kleinwoord: krijgt pas betekenis in de zin."]
+      ])
+      +sxrow([["أَحَدٌ","أَحَدٌ","aḥad"],["قَدْ","قَدْ","qad"],["كَذَّبَتْ","كَذَّبَتْ","kadhdhabat"],["مِنَ","مِنَ","min"]])
+      +`<p class="small">${SNOTE}</p>`,
+    areas:`
+  <h2>Drie regels</h2>
+  <p class="intro">Bij elke regel lees je waarom.</p>
+
+  <article class="rule" id="w1-ism">
+    <div class="rule-head"><div><h3>Het naamwoord: ism</h3><p class="gloss">een naam voor iets</p></div><span class="ar" lang="ar">الاِسْم</span></div>
+    <div class="rule-body">
+      <p>Een ism noemt een persoon, een plaats, een ding, een idee of een eigenschap. Je herkent het aan drie tekens. Eén teken is genoeg.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">أَحَدٌ</span><span>Het woord eindigt op tanwīn: -un, -an of -in.</span></li>
+        <li><span class="ar" lang="ar">ٱلْإِنسَٰنَ</span><span>Het woord begint met het lidwoord ٱلْ.</span></li>
+        <li><span class="ar" lang="ar">مِنَ ٱلنَّاسِ</span><span>Er staat een kleinwoord als min (van), fī (in) of bi (met) vóór het woord.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar">قُلْ هُوَ ٱللَّهُ <u>أَحَدٌ</u></p><p class="cap">aḥad, één: eindigt op tanwīn, dus een ism (Al-Ikhlāṣ 112:1)</p></div>
+      <div class="why"><h4>Waarom deze tekens</h4><p>Alleen een naam kan "een" of "het" zijn: een boek of het boek. Daarom past tanwīn of het lidwoord alleen bij een ism. En een kleinwoord als min (van) wijst naar een ding waar het van is. Dat is weer een naam.</p></div>
+    </div>
+  </article>
+
+  <article class="rule" id="w1-fiil">
+    <div class="rule-head"><div><h3>Het werkwoord: fiʿl</h3><p class="gloss">iets dat gebeurt</p></div><span class="ar" lang="ar">الْفِعْل</span></div>
+    <div class="rule-body">
+      <p>Een fiʿl noemt een handeling of gebeurtenis. Zo'n handeling gebeurde, gebeurt of zal gebeuren. Je herkent het aan vier tekens. Eén teken is genoeg.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">قَدْ أَفْلَحَ</span><span>Het kleinwoord قَدْ staat ervoor: aflaḥa, hij is geslaagd.</span></li>
+        <li><span class="ar" lang="ar">سَيَقُولُ</span><span>Het woord begint met sa-: zij zullen zeggen.</span></li>
+        <li><span class="ar" lang="ar">وَلَسَوْفَ يُعْطِيكَ</span><span>Het kleinwoord سَوْفَ staat ervoor: hij zal je geven.</span></li>
+        <li><span class="ar" lang="ar">كَذَّبَتْ</span><span>Het woord eindigt op een tāʾ met sukūn: zij verwierp.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar"><u>كَذَّبَتْ</u> ثَمُودُ بِطَغْوَىٰهَآ</p><p class="cap">kadhdhabat: eindigt op een tāʾ met sukūn, dus een fiʿl (Ash-Shams 91:11)</p></div>
+      <div class="why"><h4>Waarom deze tekens</h4><p>Alleen een handeling heeft een tijd. Daarom kun je "al" (qad) of "zal" (sa-, sawfa) alleen bij een fiʿl zetten, niet bij een naam. De tāʾ met sukūn hoort bij een handeling uit het verleden. Ze laat zien dat de doener grammaticaal vrouwelijk is, zoals Thamūd hier.</p></div>
+    </div>
+  </article>
+
+  <article class="rule" id="w1-harf">
+    <div class="rule-head"><div><h3>Het kleinwoord: ḥarf</h3><p class="gloss">verbindt en kleurt</p></div><span class="ar" lang="ar">الْحَرْف</span></div>
+    <div class="rule-body">
+      <p>Een ḥarf heeft op zichzelf geen volle betekenis. Hij krijgt die pas in de zin en verbindt of kleurt de woorden om zich heen. Hij heeft geen enkel teken van een ism of van een fiʿl.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">مِنْ</span><span>min: van, uit.</span></li>
+        <li><span class="ar" lang="ar">فِي</span><span>fī: in.</span></li>
+        <li><span class="ar" lang="ar">وَ</span><span>wa: en.</span></li>
+        <li><span class="ar" lang="ar">لَا</span><span>lā: niet, nee.</span></li>
+        <li><span class="ar" lang="ar">إِنَّ</span><span>inna: voorwaar, zeker.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar">إِنَّ ٱلْإِنسَٰنَ <u>لَفِى</u> خُسْرٍ</p><p class="cap">fī, in: een kleinwoord dat een naam met een andere verbindt (Al-ʿAṣr 103:2)</p></div>
+      <p class="small">De tekens zijn een hulp en geen volledige test. Een paar naamwoorden, zoals هُوَ (hij), hebben geen enkel teken. Die leer je in een latere les kennen.</p>
+      <div class="why"><h4>Waarom zonder tekens</h4><p>Een ḥarf noemt zelf geen ding en geen handeling. Daarom kan hij geen "een" of "het" zijn, en kan hij ook niet "zal" of "al" krijgen. Zijn werk is verbinden.</p></div>
+    </div>
+  </article>
+`,
+    ph:"Welk soort woord is dit?",
+    pintro:"Lees het rode woord en kijk naar het teken. Kies ism, fiʿl of ḥarf.",
+    pq:"Welk soort woord is het rode woord?",
+    opts:[
+      {k:"ism",l:"ism: een naamwoord"},
+      {k:"fiil",l:"fiʿl: een werkwoord"},
+      {k:"harf",l:"ḥarf: een kleinwoord"}
+    ],
+    items:[
+      {ar:"<u>سَيَقُولُ</u> ٱلسُّفَهَآءُ مِنَ ٱلنَّاسِ",ref:"Al-Baqara 2:142, sa-yaqūlu: zij zullen zeggen",ans:"fiil",hint:"Kijk naar het begin van het woord.",why:"Het woord begint met sa-. Dat teken hoort alleen bij een fiʿl."},
+      {ar:"إِنَّ <u>ٱلْإِنسَٰنَ</u> لَفِى خُسْرٍ",ref:"Al-ʿAṣr 103:2, al-insān: de mens",ans:"ism",hint:"Kijk naar het begin van het woord.",why:"Het woord begint met het lidwoord ٱلْ. Dat teken hoort alleen bij een ism."},
+      {ar:"سَيَقُولُ ٱلسُّفَهَآءُ <u>مِنَ</u> ٱلنَّاسِ",ref:"Al-Baqara 2:142, min: van",ans:"harf",hint:"Heeft dit woord een teken van een ism of fiʿl?",why:"Het heeft geen tanwīn, geen lidwoord, geen qad of sa-. Het is een kleinwoord dat voor een naamwoord staat."},
+      {ar:"قُلْ هُوَ ٱللَّهُ <u>أَحَدٌ</u>",ref:"Al-Ikhlāṣ 112:1, aḥad: één",ans:"ism",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op tanwīn. Dat teken hoort alleen bij een ism."},
+      {ar:"<u>كَذَّبَتْ</u> ثَمُودُ بِطَغْوَىٰهَآ",ref:"Ash-Shams 91:11, kadhdhabat: zij verwierp",ans:"fiil",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op een tāʾ met sukūn. Dat teken hoort alleen bij een fiʿl."},
+      {ar:"إِنَّ ٱلْإِنسَٰنَ <u>لَفِى</u> خُسْرٍ",ref:"Al-ʿAṣr 103:2, la-fī: voorwaar, in",ans:"harf",hint:"Heeft dit woord een teken van een ism of fiʿl?",why:"Het heeft geen enkel teken van een ism of fiʿl. Het is een kleinwoord (lām voor nadruk, fī voor in)."}
+    ],
+    quiz:[
+      {p:"Welk woord is het werkwoord in قَدْ سَمِعَ ٱللَّهُ (Al-Mujādila 58:1)?",
+       a:"سَمِعَ, want het kleinwoord قَدْ staat ervoor en dat teken hoort bij een werkwoord",
+       w:["قَدْ, want het staat vooraan in de zin en een zin begint altijd met een werkwoord",
+          "ٱللَّهُ, want het eindigt op een ḍamma en dat teken hoort alleen bij een werkwoord",
+          "قَدْ, want het heeft geen lidwoord en geen tanwīn en is dus het werkwoord zelf"],
+       c:1,e:"قَدْ is zelf een ḥarf. Het teken hoort bij het woord erna: سَمِعَ is de fiʿl. ٱللَّهُ is een ism door het lidwoord."},
+      {p:"Een woord eindigt op tanwīn, zoals كِتَابٌ. Wat is het?",
+       a:"Een ism, want alleen een naamwoord kan een tanwīn krijgen aan het eind",
+       w:["Een fiʿl, want een tanwīn laat zien dat er een handeling aan het gebeuren is",
+          "Een ḥarf, want een tanwīn is een klein teken dat zelf geen betekenis heeft",
+          "Een fiʿl, want een tanwīn laat zien dat de handeling door een vrouw gedaan is"],
+       c:2,e:"Tanwīn is een teken van het naamwoord. Het past niet bij een fiʿl of een ḥarf."},
+      {p:"Waarom kan sa- of sawfa wel bij een werkwoord, maar niet bij een naamwoord?",
+       a:"Omdat alleen een handeling in de tijd valt, en een naam geen gebeurtenis noemt",
+       w:["Omdat alleen een werkwoord met een klinker begint, en een naam altijd zonder klinker begint",
+          "Omdat alleen een naam een lidwoord heeft, en een werkwoord daarom een ander teken krijgt",
+          "Omdat alleen een werkwoord op tanwīn eindigt, en dat teken ook de toekomst laat zien"],
+       c:0,e:"Een handeling kan gebeurd zijn of nog gebeuren. Daarom past een tijdsteken alleen bij een fiʿl."},
+      {p:"Wat is het kenmerk van een ḥarf?",
+       a:"Hij heeft geen teken van een ism of fiʿl en krijgt zijn betekenis pas in de zin",
+       w:["Hij heeft alle tekens van een ism en een fiʿl en is dus een mengvorm van die twee",
+          "Hij heeft altijd tanwīn aan het eind en noemt daarom een ding of een persoon",
+          "Hij heeft altijd een lidwoord en een tāʾ met sukūn en noemt dus een handeling"],
+       c:3,e:"Een ḥarf heeft geen eigen volle betekenis en geen van de tekens. Zijn werk is verbinden of kleuren."},
+      {p:"Hoeveel naamwoorden staan er in إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ?",
+       a:"Twee: ٱلْإِنسَٰنَ door het lidwoord en خُسْرٍ door de tanwīn aan het eind",
+       w:["Drie: ٱلْإِنسَٰنَ, لَفِى en خُسْرٍ, want elk woord na إِنَّ is een naamwoord",
+          "Eén: ٱلْإِنسَٰنَ, want alleen een woord met een lidwoord is hier een naamwoord",
+          "Vier: إِنَّ, ٱلْإِنسَٰنَ, لَفِى en خُسْرٍ, want elk woord noemt hier een ding"],
+       c:1,e:"إِنَّ en لَفِى zijn kleinwoorden. ٱلْإِنسَٰنَ en خُسْرٍ zijn naamwoorden."}
+    ],
+    src:'<p><strong>Bronnen.</strong> De indeling van het woord in ism, fiʿl en ḥarf en de tekens van het naamwoord (tanwīn, het lidwoord en een kleinwoord als min, fī, ʿalā of bi ervoor) en van het werkwoord (qad, sa-, sawfa en de tāʾ met sukūn) volgen de Ājurrūmiyya van Ibn Ājurrūm, zoals uitgelegd in de Engelse vertaling op alkhoirot.org en in de uitleg van fluentarabic.net. Dat de tāʾ met sukūn alleen bij het verleden hoort en een vrouwelijke doener aanduidt, noemt de Indonesische uitleg bij de Ājurrūmiyya. De tafsir van Yūsuf 12:2 is de verkorte Ibn Kathīr op quran.com. De Koranteksten zijn gecontroleerd met de Uthmani-tekst van alquran.cloud. Dat een paar naamwoorden zoals هُوَ geen van de tekens hebben, volgt uit de grammatica en komt in een latere les terug. Details over wat precies waar hoort, moeten door een docent worden nagekeken.</p>'
+  });
+
+  /* ---------- woorden en zinnen · les w2: getal en geslacht ---------- */
+  LS.w2=mkS({
+    min:25,
+    k:"Woorden en zinnen begrijpen · ongeveer 25 minuten",
+    ar:"الْمُفْرَدُ وَالْمُثَنَّى وَالْجَمْعُ",
+    t:"Een, twee of meer: getal en geslacht",
+    lead:"Een Arabisch naamwoord laat aan zijn einde zien of het om een, twee of meer gaat, en of het mannelijk of vrouwelijk is.",
+    goals:["enkelvoud, dualis en meervoud herkennen aan het einde van het woord","het regelmatige meervoud -ūn, -īn en -āt noemen","mannelijk en vrouwelijk onderscheiden, onder andere aan de tāʾ marbūṭa","uitleggen waarom Arabisch het getal in het woord zelf laat zien"],
+    startH:"Eerst: wat je zo leert",
+    startP:"Een korte samenvatting van deze les.",
+    startHTML:sumList([
+      ["Drie getallen.","Mufrad is een: één ding. Muthannā is twee: precies twee dingen. Jamʿ is meervoud: meer dan twee."],
+      ["De uitgang laat het zien.","Twee herken je aan -ān of -ayn. Het regelmatige meervoud van mannen herken je aan -ūn of -īn, en dat van vrouwelijke woorden aan -āt."],
+      ["Twee geslachten.","Elk naamwoord is mudhakkar (mannelijk) of muʾannath (vrouwelijk). Vaak herken je het vrouwelijke aan de tāʾ marbūṭa aan het eind."],
+      ["Let op.","Of het einde -ān of -ayn is, en -ūn of -īn, hangt af van de plek van het woord in de zin. Dat leer je in een latere les."]
+    ],"De uitgangen en het geslacht volgen de klassieke grammatica, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
+    idea:`<h2>Het idee: het getal zit in het woord</h2><p class="intro">In het Nederlands zeg je "twee tuinen" met een los woord, twee, erbij. In het Arabisch kan het getal in het woord zelf zitten. In Sūrat ar-Raḥmān staat jannatān (twee tuinen): één woord, met -ān aan het eind. Wie het einde van een woord leest, weet dus al veel. Tik op een knop en luister.</p>`
+      +sdefs([
+        ["مُفْرَد","Mufrad","Enkelvoud: één ding."],
+        ["مُثَنَّى","Muthannā","Dualis: precies twee dingen."],
+        ["جَمْع","Jamʿ","Meervoud: meer dan twee dingen."],
+        ["مُذَكَّر","Mudhakkar","Mannelijk."],
+        ["مُؤَنَّث","Muʾannath","Vrouwelijk."]
+      ])
+      +sxrow([["جَنَّةٌ","جَنَّةٌ","jannatun"],["جَنَّتَانِ","جَنَّتَانِ","jannatāni"],["جَنَّاتٌ","جَنَّاتٌ","jannātun"]])
+      +`<p class="small">${SNOTE}</p>`,
+    areas:`
+  <h2>Drie regels</h2>
+  <p class="intro">Bij elke regel lees je waarom.</p>
+
+  <article class="rule" id="w2-twee">
+    <div class="rule-head"><div><h3>Een en twee</h3><p class="gloss">mufrad en muthannā</p></div><span class="ar" lang="ar">الْمُثَنَّى</span></div>
+    <div class="rule-body">
+      <p>Het enkelvoud heeft geen extra uitgang. Voor precies twee komt er een uitgang aan het eind van het woord.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">جَنَّةٍ</span><span>jannatin: een tuin. Geen extra uitgang.</span></li>
+        <li><span class="ar" lang="ar">جَنَّتَانِ</span><span>jannatāni: twee tuinen. De uitgang -ān.</span></li>
+        <li><span class="ar" lang="ar">عَيْنَانِ</span><span>ʿaynāni: twee bronnen. Ook de uitgang -ān.</span></li>
+      </ol>
+      <p>Een tāʾ marbūṭa wordt een gewone tāʾ vóór de uitgang: jannatun wordt jannatāni, niet jannaṭāni. In een andere plek in de zin is de uitgang -ayn in plaats van -ān. Dat zie je in een latere les.</p>
+      <div class="vf"><p class="ar" lang="ar">وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ <u>جَنَّتَانِ</u></p><p class="cap">jannatān: twee tuinen (Ar-Raḥmān 55:46)</p></div>
+      <div class="why"><h4>Waarom een eigen vorm voor twee</h4><p>Arabisch maakt onderscheid tussen een, twee en meer. Twee dingen die bij elkaar horen noem je in één woord. De uitgang -ān is dan het teken dat het er precies twee zijn. In het Nederlands moet je daar het losse woord "twee" voor gebruiken.</p></div>
+    </div>
+  </article>
+
+  <article class="rule" id="w2-meer">
+    <div class="rule-head"><div><h3>Meer dan twee: het regelmatige meervoud</h3><p class="gloss">jamʿ</p></div><span class="ar" lang="ar">الْجَمْع</span></div>
+    <div class="rule-body">
+      <p>Het regelmatige meervoud voeg je toe aan het einde van het woord. Het woord zelf blijft staan. Voor mannen is dat -ūn of -īn, en voor veel vrouwelijke woorden is het -āt.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">ٱلْمُؤْمِنُونَ</span><span>al-muʾminūna: de gelovigen. De uitgang -ūn.</span></li>
+        <li><span class="ar" lang="ar">ٱلْعَٰلَمِينَ</span><span>al-ʿālamīna: de werelden. De uitgang -īn.</span></li>
+        <li><span class="ar" lang="ar">ٱلصَّٰلِحَٰتِ</span><span>aṣ-ṣāliḥāti: de goede daden. De uitgang -āt.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar">قَدْ أَفْلَحَ <u>ٱلْمُؤْمِنُونَ</u></p><p class="cap">al-muʾminūn: de gelovigen, meervoud op -ūn (Al-Muʾminūn 23:1)</p></div>
+      <p class="small">Niet elk meervoud is regelmatig. Veel woorden krijgen een meervoud dat van vorm verandert. Dat is les w3. De keuze tussen -ūn en -īn hangt af van de plek in de zin, zoals bij de dualis.</p>
+      <div class="why"><h4>Waarom het woord zelf heel blijft</h4><p>Bij het regelmatige meervoud blijft de stam van het woord heel en komt er alleen een uitgang bij. Daarom herken je het woord direct terug. Dat is ook de reden dat de uitgang "regelmatig" heet.</p></div>
+    </div>
+  </article>
+
+  <article class="rule" id="w2-geslacht">
+    <div class="rule-head"><div><h3>Mannelijk en vrouwelijk</h3><p class="gloss">mudhakkar en muʾannath</p></div><span class="ar" lang="ar">الْمُؤَنَّث</span></div>
+    <div class="rule-body">
+      <p>Elk naamwoord is mannelijk of vrouwelijk, ook als het een ding is. Het vrouwelijke herken je vaak aan een tāʾ marbūṭa aan het eind. Het mannelijke heeft die niet.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">جَنَّةٌ</span><span>jannatun: een tuin. Vrouwelijk, want ze eindigt op de tāʾ marbūṭa.</span></li>
+        <li><span class="ar" lang="ar">عَالِيَةٍ</span><span>ʿāliyatin: hoog. Vrouwelijk, want ze eindigt op de tāʾ marbūṭa.</span></li>
+        <li><span class="ar" lang="ar">كَذَّبَتْ</span><span>kadhdhabat: zij verwierp. Ook bij een werkwoord laat het einde het geslacht zien: de tāʾ met sukūn uit les w1.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar">فِى <u>جَنَّةٍ</u> <u>عَالِيَةٍ</u></p><p class="cap">jannatin ʿāliyatin: een hoge tuin. Beide woorden zijn vrouwelijk (Al-Ghāshiya 88:10)</p></div>
+      <p class="small">Dit is een hulp en geen volledige test. Niet elk vrouwelijk woord eindigt op een tāʾ marbūṭa, en een paar mannelijke woorden eindigen er wel op. Zulke woorden leer je erbij.</p>
+      <div class="why"><h4>Waarom een teken aan het eind</h4><p>Het geslacht zit in het woord zelf, net als het getal. Daarom hoef je niet naar een los woord te zoeken, zoals "de" of "het" in het Nederlands. Het teken aan het eind zegt het al.</p></div>
+    </div>
+  </article>
+`,
+    ph:"Een, twee of meer?",
+    pintro:"Lees het rode woord en kijk naar het einde. Kies mufrad, muthannā of jamʿ.",
+    pq:"Wat is het getal van het rode woord?",
+    opts:[
+      {k:"mufrad",l:"mufrad: een"},
+      {k:"muthanna",l:"muthannā: twee"},
+      {k:"jam",l:"jamʿ: meer dan twee"}
+    ],
+    items:[
+      {ar:"وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ <u>جَنَّتَانِ</u>",ref:"Ar-Raḥmān 55:46, jannatān: twee tuinen",ans:"muthanna",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op -ān. Dat is de uitgang voor precies twee."},
+      {ar:"قَدْ أَفْلَحَ <u>ٱلْمُؤْمِنُونَ</u>",ref:"Al-Muʾminūn 23:1, al-muʾminūn: de gelovigen",ans:"jam",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op -ūn. Dat is het regelmatige meervoud voor mannen."},
+      {ar:"فِى <u>جَنَّةٍ</u> عَالِيَةٍ",ref:"Al-Ghāshiya 88:10, jannatin: een tuin",ans:"mufrad",hint:"Heeft het woord een extra uitgang voor getal?",why:"Het woord heeft geen uitgang voor twee of meer. Het is een enkelvoud. De tāʾ marbūṭa laat alleen het geslacht zien."},
+      {ar:"فِيهِمَا <u>عَيْنَانِ</u> تَجْرِيَانِ",ref:"Ar-Raḥmān 55:50, ʿaynān: twee bronnen",ans:"muthanna",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op -ān. Dat is de uitgang voor precies twee."},
+      {ar:"إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ <u>ٱلصَّٰلِحَٰتِ</u>",ref:"Al-ʿAṣr 103:3, aṣ-ṣāliḥāt: de goede daden",ans:"jam",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op -āt. Dat is het regelmatige meervoud van veel vrouwelijke woorden."},
+      {ar:"ٱلْحَمْدُ لِلَّهِ رَبِّ <u>ٱلْعَٰلَمِينَ</u>",ref:"Al-Fātiḥa 1:2, al-ʿālamīn: de werelden",ans:"jam",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op -īn. Dat is het regelmatige meervoud voor mannen, in een andere plek in de zin dan -ūn."}
+    ],
+    quiz:[
+      {p:"Welk woord uit Ar-Raḥmān 55:50 betekent zeker precies twee?",
+       a:"عَيْنَانِ, want het eindigt op -ān en dat is de uitgang voor precies twee dingen",
+       w:["تَجْرِيَانِ, want elk woord dat op -ān eindigt noemt zeker twee dingen als naamwoord",
+          "فِيهِمَا, want een woord met -hā aan het eind noemt altijd twee dingen in de zin",
+          "عَيْنَانِ, want het begint met de letter ʿayn en die geeft zeker een tweetal aan"],
+       c:2,e:"عَيْنَانِ is het naamwoord voor twee. تَجْرِيَانِ is een werkwoord dat zich naar de twee richt, dus het is geen naamwoord met een getal."},
+      {p:"Waarom is جَنَّةٌ vrouwelijk, en waarom is dat geen volledig bewijs?",
+       a:"Ze eindigt op de tāʾ marbūṭa, maar ook niet-vrouwelijke woorden kunnen op die letter eindigen",
+       w:["Ze eindigt op tanwīn, maar ook mannelijke woorden kunnen op tanwīn eindigen in de zin",
+          "Ze begint met de letter jīm, maar ook mannelijke woorden kunnen met die letter beginnen",
+          "Ze heeft het lidwoord ٱلْ, maar ook mannelijke woorden kunnen dat lidwoord krijgen in de zin"],
+       c:0,e:"De tāʾ marbūṭa is een sterk teken van het vrouwelijke, maar geen regel zonder uitzonderingen."},
+      {p:"Wat gebeurt er met de tāʾ marbūṭa van جَنَّةٌ in جَنَّتَانِ?",
+       a:"Ze wordt een gewone tāʾ, en daarna volgt de uitgang voor twee, -ān",
+       w:["Ze valt weg, en daarna volgt de uitgang voor twee, -ān, direct na de letter nūn",
+          "Ze blijft een tāʾ marbūṭa, en daarna volgt de uitgang voor twee, -ān, in de zin",
+          "Ze wordt een hā, en daarna volgt de uitgang voor twee, -ān, aan het woordeinde"],
+       c:1,e:"Voor de uitgang wordt de ة een gewone ت. Daarom schrijf je جَنَّتَانِ."},
+      {p:"Waarom is ٱلْمُؤْمِنُونَ een regelmatig meervoud en niet een meervoud dat van vorm verandert?",
+       a:"Omdat de stam van het woord heel blijft en er alleen de uitgang -ūn bij komt",
+       w:["Omdat de stam van het woord verandert en er alleen de uitgang -ūn bij komt",
+          "Omdat het woord het lidwoord heeft en daarom altijd een regelmatig meervoud is",
+          "Omdat het woord vooraan een extra letter krijgt en daarna ongewijzigd blijft staan"],
+       c:3,e:"Bij een regelmatig meervoud komt er alleen een uitgang aan het eind. Het woord zelf blijft heel."},
+      {p:"Wat laat de tāʾ met sukūn aan het eind van كَذَّبَتْ zien over de doener?",
+       a:"Dat de doener grammaticaal vrouwelijk is, hier ثَمُودُ, in het verleden van de handeling",
+       w:["Dat de doener grammaticaal mannelijk is, hier ثَمُودُ, in het verleden van de handeling",
+          "Dat er meer dan twee doeners zijn, hier ثَمُودُ, in het verleden van de handeling",
+          "Dat de doener precies twee personen is, hier ثَمُودُ, in het verleden van de handeling"],
+       c:1,e:"De tāʾ met sukūn hoort bij een vrouwelijke doener in het verleden. Het geslacht zit dus ook bij een werkwoord in de uitgang."}
+    ],
+    src:'<p><strong>Bronnen.</strong> De uitgangen van de dualis (-ān en -ayn) en van het regelmatige mannelijke meervoud (-ūn en -īn) en dat de keuze afhangt van de plek in de zin: Wikipedia "Iʿrāb" en de uitleg bij "Dual & Plural" op adrosverse.com. Dat een tāʾ marbūṭa vóór de uitgang van de dualis een gewone tāʾ wordt: LibreTexts, "Grammar 1 (Duals)". Dat het regelmatige vrouwelijke meervoud vooral bij woorden op tāʾ marbūṭa hoort, maar niet bij alle: G. M. Wickens, Arabic Grammar, hoofdstuk 14 (Cambridge). Dat de tāʾ met sukūn aan het eind van een werkwoord een vrouwelijke doener laat zien: de uitleg bij de Ājurrūmiyya (archive.org). De Koranteksten zijn gecontroleerd met alquran.cloud. De uitleg van wat bij elke regel de reden is, is een didactische toelichting van mij. Alles moet nog door een docent worden nagekeken.</p>'
+  });
+
+  /* ---------- woorden en zinnen · les w3: meervouden die van vorm veranderen ---------- */
+  LS.w3=mkS({
+    min:25,
+    k:"Woorden en zinnen begrijpen · ongeveer 25 minuten",
+    ar:"جَمْعُ التَّكْسِيرِ",
+    t:"Meervouden die van vorm veranderen",
+    lead:"Veel Arabische woorden krijgen geen uitgang voor het meervoud. Het woord zelf verandert. Je leert dit herkennen en waarom je zulke meervouden bij het woord leert.",
+    goals:["het gebroken meervoud (jamʿ taksīr) noemen en herkennen","het verschil met het regelmatige meervoud uitleggen","drie veelvoorkomende vormen in de Koran herkennen: kutub, jibāl en awtād","uitleggen waarom je het meervoud van zo'n woord bij het woord leert"],
+    startH:"Eerst: wat je zo leert",
+    startP:"Een korte samenvatting van deze les.",
+    startHTML:sumList([
+      ["Twee soorten meervoud.","Het regelmatige meervoud voegt een uitgang toe: -ūn, -īn of -āt. Het gebroken meervoud verandert het woord zelf."],
+      ["Gebroken betekent veranderd.","Het woord wordt als het ware gebroken en in een nieuwe vorm weer opgebouwd. De drie stamletters blijven staan."],
+      ["Geen vaste regel.","Er zijn veel vormen, en je kunt niet altijd voorspellen welke bij welk woord hoort. Je leert het meervoud bij het woord."],
+      ["Veel in de Koran.","Woorden als kutub (boeken), jibāl (bergen) en awtād (pinnen) zijn gebroken meervouden."]
+    ],"De indeling in drie soorten meervoud volgt de klassieke grammatica, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
+    idea:`<h2>Het idee: een woord dat zich vernieuwt</h2><p class="intro">In het Nederlands zeg je kind en kinderen, of ei en eieren. Niet elk meervoud is een gewoon -en. In het Arabisch geldt dat voor een groot deel van de woorden. In Al-Bayyina staat kutub: boeken, het meervoud van kitāb. Het woord verandert, maar de letters k-t-b blijven herkenbaar. Tik op een knop en luister.</p>`
+      +sdefs([
+        ["جَمْعُ التَّكْسِير","Jamʿ taksīr","Gebroken meervoud: het woord zelf verandert."],
+        ["جَمْعٌ سَالِم","Jamʿ sālim","Regelmatig meervoud: er komt alleen een uitgang bij."]
+      ])
+      +sxrow([["كِتَابٌ","كِتَابٌ","kitābun"],["كُتُبٌ","كُتُبٌ","kutubun"],["جَبَلٌ","جَبَلٌ","jabalun"],["جِبَالٌ","جِبَالٌ","jibālun"]])
+      +`<p class="small">${SNOTE}</p>`,
+    areas:`
+  <h2>Drie regels</h2>
+  <p class="intro">Bij elke regel lees je waarom.</p>
+
+  <article class="rule" id="w3-gebroken">
+    <div class="rule-head"><div><h3>Het gebroken meervoud</h3><p class="gloss">het woord zelf verandert</p></div><span class="ar" lang="ar">جَمْعُ التَّكْسِير</span></div>
+    <div class="rule-body">
+      <p>Bij een gebroken meervoud komt er geen uitgang bij. De klinkers veranderen, en vaak komt er een lange klinker bij. De drie stamletters van het woord blijven staan.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">كِتَابٌ ← كُتُبٌ</span><span>kitāb wordt kutub: boek wordt boeken. De stamletters k-t-b blijven.</span></li>
+        <li><span class="ar" lang="ar">جَبَلٌ ← جِبَالٌ</span><span>jabal wordt jibāl: berg wordt bergen. De stamletters j-b-l blijven.</span></li>
+        <li><span class="ar" lang="ar">وَتَدٌ ← أَوْتَادٌ</span><span>watad wordt awtād: pin wordt pinnen. De stamletters w-t-d blijven.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar">فِيهَا <u>كُتُبٌ</u> قَيِّمَةٌ</p><p class="cap">kutub: boeken, het meervoud van kitāb (Al-Bayyina 98:3)</p></div>
+      <div class="why"><h4>Waarom "gebroken"</h4><p>De klassieke grammatica noemt dit jamʿ taksīr, het meervoud van het breken. Het woord wordt gebroken, omdat de vorm van het enkelvoud niet heel blijft. Bij het regelmatige meervoud blijft het woord heel. Daarom heet dat "sālim", heel of gaaf.</p></div>
+    </div>
+  </article>
+
+  <article class="rule" id="w3-herken">
+    <div class="rule-head"><div><h3>Hoe herken je het?</h3><p class="gloss">zonder uitgang, toch meer dan twee</p></div><span class="ar" lang="ar">الْجِبَال</span></div>
+    <div class="rule-body">
+      <p>Eerst kijk je naar het einde van het woord. Staat er -ūn, -īn of -āt, dan is het een regelmatig meervoud. Staat er geen uitgang voor het getal, en zijn er toch meer dan twee dingen, dan is het waarschijnlijk een gebroken meervoud.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">ٱلْمُؤْمِنُونَ</span><span>Uitgang -ūn: regelmatig meervoud.</span></li>
+        <li><span class="ar" lang="ar">ٱلصَّٰلِحَٰتِ</span><span>Uitgang -āt: regelmatig meervoud.</span></li>
+        <li><span class="ar" lang="ar">ٱلْجِبَالُ</span><span>Geen uitgang voor het getal, en toch meer dan twee: gebroken meervoud.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar">وَتَكُونُ <u>ٱلْجِبَالُ</u> كَٱلْعِهْنِ ٱلْمَنفُوشِ</p><p class="cap">al-jibāl: de bergen, gebroken meervoud van jabal (Al-Qāriʿa 101:5)</p></div>
+      <p class="small">Een tanwīn of het lidwoord zegt niets over het getal. Kijk daarom niet alleen naar het einde, maar ook naar de betekenis: gaat het om meer dan twee?</p>
+      <div class="why"><h4>Waarom eerst naar het einde kijken</h4><p>De uitgang van een regelmatig meervoud is een vast teken, dus dat is de snelste test. Als dat teken ontbreekt, en de betekenis zegt dat het om veel gaat, blijft er maar één mogelijkheid over: het woord is zelf veranderd.</p></div>
+    </div>
+  </article>
+
+  <article class="rule" id="w3-leer">
+    <div class="rule-head"><div><h3>Leer het meervoud bij het woord</h3><p class="gloss">geen vaste regel</p></div><span class="ar" lang="ar">أَوْتَاد</span></div>
+    <div class="rule-body">
+      <p>Er zijn veel vormen voor het gebroken meervoud. Een naslagwerk noemt er negenentwintig voor woorden met drie stamletters. Er zijn weinig vaste regels die zeggen welk woord welke vorm krijgt. Daarom leer je bij een nieuw woord ook zijn meervoud.</p>
+      <ol class="pts wide">
+        <li><span class="ar" lang="ar">كُتُبٌ</span><span>kutub, bij kitāb: boek.</span></li>
+        <li><span class="ar" lang="ar">جِبَالٌ</span><span>jibāl, bij jabal: berg.</span></li>
+        <li><span class="ar" lang="ar">أَوْتَادٌ</span><span>awtād, bij watad: pin.</span></li>
+      </ol>
+      <div class="vf"><p class="ar" lang="ar">وَٱلْجِبَالَ <u>أَوْتَادًا</u></p><p class="cap">awtād: pinnen, gebroken meervoud van watad (An-Naba 78:7)</p></div>
+      <p class="small">Een woordenboek geeft bij een naamwoord vaak het meervoud erbij. Zo leer je het in één keer. Het gebroken meervoud komt vooral voor bij woorden voor zaken. Woorden voor mensen hebben vaker een regelmatig meervoud, maar dat is geen sluitende regel.</p>
+      <div class="why"><h4>Waarom je het erbij leert</h4><p>Net als in het Nederlands kun je kind en kinderen niet afleiden uit een vaste regel. Je kent het gewoon. De Koran gebruikt de gebroken meervouden net zo vaak als de regelmatige. Wie ze herkent, begrijpt de woorden sneller.</p></div>
+    </div>
+  </article>
+`,
+    ph:"Welk meervoud is dit?",
+    pintro:"Lees het rode woord. Kijk naar het einde, en kijk of het woord zelf veranderd is. Kies regelmatig, gebroken of geen meervoud.",
+    pq:"Wat voor woord is het rode woord?",
+    opts:[
+      {k:"sound",l:"regelmatig meervoud: uitgang erbij"},
+      {k:"broken",l:"gebroken meervoud: woord veranderd"},
+      {k:"none",l:"geen meervoud: een of twee"}
+    ],
+    items:[
+      {ar:"فِيهَا <u>كُتُبٌ</u> قَيِّمَةٌ",ref:"Al-Bayyina 98:3, kutub: boeken",ans:"broken",hint:"Heeft het woord een uitgang voor het getal?",why:"Het woord heeft geen uitgang voor het getal, en het gaat om meer dan twee. Het woord zelf is veranderd uit kitāb."},
+      {ar:"قَدْ أَفْلَحَ <u>ٱلْمُؤْمِنُونَ</u>",ref:"Al-Muʾminūn 23:1, al-muʾminūn: de gelovigen",ans:"sound",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op -ūn. Dat is de uitgang van het regelmatige meervoud."},
+      {ar:"وَتَكُونُ <u>ٱلْجِبَالُ</u> كَٱلْعِهْنِ ٱلْمَنفُوشِ",ref:"Al-Qāriʿa 101:5, al-jibāl: de bergen",ans:"broken",hint:"Heeft het woord een uitgang voor het getal?",why:"Het woord heeft geen uitgang voor het getal, en het gaat om meer dan twee. Het woord zelf is veranderd uit jabal."},
+      {ar:"وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ <u>جَنَّتَانِ</u>",ref:"Ar-Raḥmān 55:46, jannatān: twee tuinen",ans:"none",hint:"Hoeveel tuinen zijn het, en welke uitgang hoort daarbij?",why:"Het woord eindigt op -ān. Dat is de dualis uit les w2: precies twee, dus geen meervoud."},
+      {ar:"إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ <u>ٱلصَّٰلِحَٰتِ</u>",ref:"Al-ʿAṣr 103:3, aṣ-ṣāliḥāt: de goede daden",ans:"sound",hint:"Kijk naar het einde van het woord.",why:"Het woord eindigt op -āt. Dat is de uitgang van het regelmatige meervoud van vrouwelijke woorden."},
+      {ar:"وَٱلْجِبَالَ <u>أَوْتَادًا</u>",ref:"An-Naba 78:7, awtād: pinnen",ans:"broken",hint:"Heeft het woord een uitgang voor het getal?",why:"Het woord heeft geen uitgang voor het getal, en het gaat om meer dan twee. Het woord zelf is veranderd uit watad."}
+    ],
+    quiz:[
+      {p:"Waarom heet het meervoud van جَبَل, namelijk جِبَال, een gebroken meervoud?",
+       a:"Omdat de vorm van het enkelvoud niet heel blijft en het woord zelf verandert",
+       w:["Omdat het woord twee stamletters verliest en daardoor niet meer te herkennen is",
+          "Omdat het woord aan het eind een uitgang krijgt die het getal laat zien",
+          "Omdat het woord alleen in de Koran voorkomt en in gewone taal niet gebruikt wordt"],
+       c:1,e:"Bij een gebroken meervoud verandert het woord zelf. De stamletters blijven, maar de klinkers veranderen en er komt vaak een lange klinker bij."},
+      {p:"Wat blijft er staan als كِتَاب wordt veranderd in كُتُب?",
+       a:"De drie stamletters kāf, tāʾ en bā, ook al veranderen de klinkers van het woord",
+       w:["De klinkers van het woord, ook al veranderen de drie stamletters in de nieuwe vorm",
+          "Het lidwoord en de tanwīn, ook al verandert de rest van het woord in de nieuwe vorm",
+          "De lange alif van het enkelvoud, ook al verandert de rest van het woord in de nieuwe vorm"],
+       c:2,e:"De drie stamletters k-t-b blijven. Daarom herken je kutub toch als een vorm van kitāb."},
+      {p:"Waarom leer je het gebroken meervoud meestal samen met het woord zelf?",
+       a:"Omdat er veel vormen zijn en een vaste regel meestal niet zegt welke bij welk woord hoort",
+       w:["Omdat er maar één vorm bestaat en elk woord die vorm krijgt volgens een vaste regel",
+          "Omdat het gebroken meervoud alleen bij werkwoorden hoort en niet bij naamwoorden",
+          "Omdat de uitgang -ūn bij elk gebroken meervoud komt en dat de uitgang vervangt"],
+       c:0,e:"Er zijn veel vormen en weinig vaste regels. Daarom leer je het meervoud bij het woord."},
+      {p:"Welke vraag stel je bij ٱلْجِبَالُ om het als gebroken meervoud te herkennen?",
+       a:"Heeft het woord geen uitgang voor het getal, en gaat het toch om meer dan twee?",
+       w:["Staat er een lidwoord voor het woord, en gaat het daarom om meer dan twee?",
+          "Staat er een tanwīn aan het woord, en gaat het daarom om meer dan twee?",
+          "Begint het woord met de letter jīm, en gaat het daarom om meer dan twee?"],
+       c:3,e:"Het lidwoord, de tanwīn en de eerste letter zeggen niets over het getal. De uitgang en de betekenis wel."},
+      {p:"Waarom is جَنَّتَانِ geen gebroken meervoud?",
+       a:"Omdat -ān de dualis is: het zijn precies twee tuinen, en geen meervoud van meer dan twee",
+       w:["Omdat -ān de uitgang van het regelmatige meervoud is, en het woord daarom heel blijft",
+          "Omdat het woord begint met de letter jīm en alleen woorden zonder jīm gebroken worden",
+          "Omdat het woord een tāʾ marbūṭa heeft en vrouwelijke woorden nooit gebroken worden"],
+       c:1,e:"De dualis is een eigen getal voor precies twee. Een gebroken meervoud gaat over meer dan twee."}
+    ],
+    src:'<p><strong>Bronnen.</strong> De indeling van het meervoud in regelmatig mannelijk, regelmatig vrouwelijk en gebroken (jamʿ taksīr), en de betekenis "meervoud van het breken": Wikipedia, "Broken plural", en de uitleg op blogs.transparent.com ("Broken Plural in Arabic") en kalimah-center.com ("Plurals in Arabic"). Dat bij het regelmatige meervoud de stam heel blijft, en dat er voor het gebroken meervoud negenentwintig vormen zijn met weinig vaste regels: Modern Literary Arabic: A Reference Grammar, hoofdstuk over getal (via Scribd) en LibreTexts, "Plurals in Arabic". Dat het gebroken meervoud vooral bij woorden voor zaken voorkomt: Wikipedia, "Broken plural". De Koranteksten zijn gecontroleerd met alquran.cloud. De uitleg van wat bij elke regel de reden is, is een didactische toelichting van mij. Alles moet nog door een docent worden nagekeken.</p>'
   });
 
 
