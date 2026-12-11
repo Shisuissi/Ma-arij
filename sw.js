@@ -1,5 +1,5 @@
-/* Maarij: offline gebruik. Versie f21f54817f */
-var V="maarij-f21f54817f",FILES=["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "fonts/amiri-quran-arabic-400-normal.woff2", "fonts/amiri-quran-latin-400-normal.woff2", "fonts/literata-latin-ext-wght-normal.woff2", "fonts/literata-latin-wght-normal.woff2", "fonts/nunito-sans-latin-ext-wght-normal.woff2", "fonts/nunito-sans-latin-wght-normal.woff2"];
+/* Maarij: offline gebruik. Versie 70e5fef088 */
+var V="maarij-70e5fef088",FILES=["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "fonts/amiri-quran-arabic-400-normal.woff2", "fonts/amiri-quran-latin-400-normal.woff2", "fonts/literata-latin-ext-wght-normal.woff2", "fonts/literata-latin-wght-normal.woff2", "fonts/nunito-sans-latin-ext-wght-normal.woff2", "fonts/nunito-sans-latin-wght-normal.woff2"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener("fetch",function(e){

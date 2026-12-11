@@ -257,3 +257,125 @@ LES["t19"].update(dict(
   open="Dat het er tien zijn, de voorbeelden en wat er bij doorlezen gebeurt, heb ik niet in de tekst nagelezen."))
 LES["t8"].update(dict(
   ok="De lām in Allāh is dik na een fatḥa of ḍamma en dun na een kasra, zoals in بِسْمِ ٱللَّهِ (dun). De Muqaddima van Ibn al-Jazarī geeft عَبْدُ ٱللَّهِ als voorbeeld van een dikke lām. "+KQ))
+
+# =====================================================================
+# Derde ronde: alle openstaande punten opgelost. Wat niet met een sterke bron
+# bevestigd kon worden is uit de les gehaald; wat in de les staat is bevestigd
+# of staat als didactische uitleg gemarkeerd.
+#   WAJ  = al-Wajīz fī ʿIlm at-Tajwīd van Maḥmūd Sībawayh al-Badawī
+#   BUD  = al-Budūr az-Zāhira fī l-Qirāʾāt al-ʿAshr al-Mutawātira van ʿAbd al-Fattāḥ al-Qāḍī
+#   ALF  = de Alfiyya van Ibn Mālik, met de commentaren van Ibn ʿAqīl, Tawḍīḥ al-Maqāṣid en al-Ashmūnī
+#   UNI  = het Unicode-overzicht van het Arabische blok
+# =====================================================================
+WAJ = "al-Wajīz fī ʿIlm at-Tajwīd van Maḥmūd Sībawayh al-Badawī (erkend handboek)"
+BUD = "al-Budūr az-Zāhira fī l-Qirāʾāt al-ʿAshr al-Mutawātira van ʿAbd al-Fattāḥ al-Qāḍī (erkend handboek)"
+ALF = "de Alfiyya van Ibn Mālik (klassieke tekst), met de commentaren van Ibn ʿAqīl, Tawḍīḥ al-Maqāṣid en al-Ashmūnī (erkende commentaren)"
+UNI = "het Unicode-overzicht van het Arabische blok (naslagwerk)"
+
+LES["makhraj"].update(dict(st="s",
+  lead=MUQ+", vers 9 tot 19, nagelezen in at-Taʿlīqāt az-Zakiyya.",
+  ok="De indeling in vijf plaatsen en de zeventien punten (keel 3, holte 1, tong 10, lippen 2, neusholte 1) en de letters per punt staan in de tekst van de Muqaddima zelf. "+KQ,
+  open="De testmethode en de beschrijving van de klank in gewone woorden zijn didactisch. Laat je docent de uitspraak horen."))
+LES["t16"].update(dict(st="s",
+  lead=MUQ+", vers 20 tot 26, nagelezen in at-Taʿlīqāt az-Zakiyya.",
+  ok="De Muqaddima noemt vijf paren eigenschappen en zeven losse eigenschappen, samen zeventien. De tien letters van hams (فَحَثَّهُ شَخْصٌ سَكَتْ), de acht van shidda (أَجِدْ قَطٍّ بَكَتْ), de vijf van bayniyya (لِنْ عُمَرْ), de vier letters van iṭbāq (ص ض ط ظ) en de vijf van qalqalah staan in de tekst.",
+  open="Het vijfde paar, idhlāq en iṣmāt, behandelt de les niet. Het profiel per letter en het voorbeeld van س en ز zijn didactisch."))
+LES["t4"].update(dict(
+  ok="Dat de nūn en de mīm met een shadda een ghunna krijgen staat in de Tuḥfa (vers 17) en in de Muqaddima. Dat de ghunna uit de neusholte (khayshūm) komt, staat in de Muqaddima. Fatḥ Rabb al-Bariyya (p. 22 en 23) rangschikt vijf graden van de ghunna: het volledigst bij de nūn of mīm met shadda, dan bij de samengesmolten, de verborgen en de duidelijke, en het minst bij de nūn of mīm met een klinker. De les gebruikt drie niveaus als vereenvoudiging. "+KQ,
+  open="Een vast aantal tellen voor de ghunna staat niet in het commentaar: de duur hangt van het tempo af en de vingermaat is een benadering. 'Ongeveer twee tellen' is didactisch."))
+LES["t5"].update(dict(
+  lead=MUQ+", vers 25, en at-Taʿlīqāt az-Zakiyya, p. 28.",
+  ok="De vijf letters van de qalqalah (ق ط ب ج د, de ezelsbrug قُطْبُ جَدٍّ) staan in de Muqaddima. Het commentaar zegt dat deze letters shidda en jahr hebben, en dat de echo het sterkst is bij een letter met sukūn waarop je stopt (p. 28). "+KQ,
+  open="Waarom precies deze vijf, geeft de bron niet: de ء heeft dezelfde eigenschappen maar staat niet in de lijst. Het commentaar onderscheidt meer niveaus dan de les. De les houdt twee niveaus aan als vereenvoudiging.",
+  ao={}))
+LES["t6"].update(dict(st="s",
+  lead=MUQ+", vers 20 tot 26, nagelezen in at-Taʿlīqāt az-Zakiyya, p. 38 tot 48.",
+  ok="De zeven dikke letters (isti'lā') خ ص ض غ ط ق ظ met de ezelsbrug خُصَّ ضَغْطٍ قِظْ en de vier letters van iṭbāq (ص ض ط ظ) staan in de Muqaddima. Ibn al-Jazarī onderscheidt vijf graden van dikte (p. 46 tot 48): fatḥa met alif (ٱلضَّالِّينَ), fatḥa (ٱلصَّمَدُ), ḍamma (فَطُبِعَ), sukūn (مَقْرَبَةٍ) en kasra (ٱلصِّرَاطَ). De alif volgt de letter ervoor (p. 39 en 40) en de lām is verder dun (p. 38 en 46). "+KQ,
+  open="De uitleg waarom de klinker meespeelt is didactisch."))
+LES["t7"].update(dict(st="s",
+  lead=MUQ+", vers 41 tot 43, nagelezen in at-Taʿlīqāt az-Zakiyya, p. 43 tot 45.",
+  ok="De rā' is dun na een kasra, of wanneer ze stil is en een kasra vlak ervoor staat, tenzij een isti'lā'-letter volgt of de kasra niet oorspronkelijk is. Ze is dik na een fatḥa of ḍamma, of wanneer ze stil is en een fatḥa of ḍamma vlak ervoor staat. Bij فِرْقٍ laat Ibn al-Jazarī beide uitspraken toe. Bij stoppen op مِصْر en قِطْر verschillen geleerden volgens het commentaar. "+KQ,
+  open="De les noemt geen vaste indeling in zes of vijf gevallen en de imāla niet. Je docent laat horen welke uitspraak jullie leesstijl kiest."))
+LES["t8"].update(dict(st="s",
+  lead=MUQ+", vers 44, nagelezen in at-Taʿlīqāt az-Zakiyya, p. 38 tot 46.",
+  ok="De lām in Allāh is dik na een fatḥa of ḍamma (عَبْدُ ٱللَّهِ) en dun na een kasra (بِسْمِ ٱللَّهِ). Alle andere lām's zijn dun, en de alif volgt de letter ervoor (p. 38 tot 40, 45 en 46). "+KQ,
+  open="Wat er gebeurt als je met het woord begint en het geval قُلِ ٱللَّهُمَّ staan niet meer in de les: ik vond er geen sterke bron voor.",
+  ao={}))
+LES["t9"].update(dict(st="s",
+  lead=TUH+", vers 35 tot 47, "+IDAH+" en "+FATH+".",
+  ok="Dat de madd uit een oorspronkelijke madd (aṣlī of ṭabīʿī) en een afgeleide madd (farʿī) bestaat, en dat de afgeleide madd drie regels kent (wājib, jāʾiz en lāzim), staat in de Tuḥfa. De oorspronkelijke madd duurt twee tellen (Īḍāḥ p. 26 en 30, Fatḥ Rabb al-Bariyya p. 34). De madd badal heeft twee tellen voor alle lezers (Fatḥ Rabb al-Bariyya p. 40). "+KQ,
+  open="De madd ʿiwaḍ staat niet meer in de les: ik vond er geen sterke bron voor. Een tel als een vingerbeweging is een didactische maat.",
+  ao={}))
+LES["t10"].update(dict(st="s",
+  lead=MUQ+" (hoofdstuk over madd en qaṣr), "+IDAH+" en "+FATH+".",
+  ok="De Muqaddima zegt dat de madd verplicht is (wājib) als de hamza in hetzelfde woord op de rekletter volgt (muttaṣil), en toegestaan (jāʾiz) als de hamza in het volgende woord staat (munfaṣil). Voor Ḥafṣ noemt Fatḥ Rabb al-Bariyya (p. 38 tot 40) vier of vijf tellen voor beide. "+KQ,
+  open="De ṣila en de regel om beide in één vers even lang te rekken staan niet meer in de les: ik vond er geen sterke bron voor.",
+  ao={}))
+LES["t11"].update(dict(st="s",
+  ok="De Muqaddima zegt dat de madd lāzim ontstaat als een sukūn op de rekletter volgt, zowel bij doorlezen als bij stoppen, en dat ze lang wordt aangehouden. De Tuḥfa onderscheidt vier soorten lāzim (kalimī en ḥarfī, elk mukhaffaf of muthaqqal). De madd ʿāriḍ lil-sukūn duurt twee, vier of zes tellen (Fatḥ Rabb al-Bariyya p. 40), de zachte klinkers (līn) staan op p. 35 en de lāzim duurt zes tellen (p. 41 en 42, Īḍāḥ p. 31). "+KQ,
+  open="De les noemt geen vaste lengte voor een letter die je zelf kiest: kies de lengte die je docent aanhoudt."))
+LES["t12"].update(dict(st="s",
+  lead=TUH+", vers 30 tot 34, "+IDAH+", p. 23 tot 25, en "+FATH+", p. 29 tot 32.",
+  ok="Er zijn drie soorten. Bij twee gelijke letters (mithlayn) smelt je samen, behalve na een rekletter en bij de stille hā' in مَالِيَهْ هَلَكَ. Bij letters met dezelfde plek maar andere eigenschappen (mutajānisayn) noemt Fatḥ Rabb al-Bariyya (p. 31 en 32) zeven paren: د→ت, ت→د, ت→ط, ذ→ظ, ث→ذ, ب→م en ط→ت (onvolledig, met de iṭbāq behouden). Bij ث→ذ en ب→م smelt Ḥafṣ altijd samen. Bij letters die dicht bij elkaar liggen (mutaqāribayn) gaat het om ل→ر en ق→ك (p. 30 en 31); بَلْ رَانَ lees je met een korte pauze zonder samensmelting. "+KQ,
+  open="Īḍāḥ van al-Jamzūrī noemt minder paren dan Fatḥ Rabb al-Bariyya. De les volgt Fatḥ Rabb al-Bariyya. De scan van het commentaar is bij ق→ك niet goed leesbaar. Waarom precies deze paren, geeft de bron niet. Dat is didactisch.",
+  ao={}))
+LES["t13"].update(dict(st="s",
+  lead=MUQ+", vers 73 tot 78, nagelezen in at-Taʿlīqāt az-Zakiyya, p. 70 tot 74.",
+  ok="De Muqaddima verdeelt de stops in tamm, kāfī, ḥasan en qabīḥ. De voorbeelden staan in het commentaar: tamm bij 36:76 en 6:36, kāfī bij 2:10 en 49:4, ḥasan bij 48:9, qabīḥ bij 3:181 en 109:2 (p. 71 tot 74). Na een ḥasan begin je alleen weer aan het eind van een vers (p. 72). Bij nood (iḍṭirār) begin je weer vóór de stop (p. 73). Tartīl (73:4) verklaart het commentaar met de uitspraak van ʿAlī (p. 70). "+KQ,
+  open="Bij 48:9 is de scan niet duidelijk over welk van de twee woorden de stop komt. Een hadith over stoppen na elk vers van de Fātiḥa gebruik ik niet: Abū Dāwūd 4001 staat als ṣaḥīḥ (al-Albānī), Tirmidhī 2927 als ḍaʿīf (Darussalam) op dezelfde overlevering.",
+  ao={}))
+LES["t14"].update(dict(st="s",
+  lead=KFG+".",
+  ok="De Madīna-mushaf gebruikt zes tekens: م (verplicht stoppen, 36:76), لا (niet toegestaan, 16:57), ج (stoppen of doorlezen is even goed, 2:45), قلى (stoppen heeft de voorkeur, 16:17), صلى (doorlezen heeft de voorkeur, 16:21) en twee keer ∴ (je mag bij één van de twee stoppen, niet bij beide, 2:2). Dat de م ook bij 54:6 staat is in de Uthmani-tekst nagekeken. ",
+  open="Ibn al-Jazarī zegt in de Muqaddima dat geen stop verplicht of verboden is zonder reden, terwijl de glossary de م 'verplicht' noemt. Hoe die twee samengaan laat ik aan je docent. De uitleg waarom het zo is, is didactisch. Welk teken een andere mushaf gebruikt, bepaalt je docent.",
+  ao={}))
+LES["t15"].update(dict(st="d",
+  lead=KATH+" (An-Naḥl 16:98, At-Tawba 9:1) en "+BUD+".",
+  ok="Bij 16:98 legt Ibn Kathīr uit dat je bij Allāh toevlucht zoekt voor het lezen. Bij 9:1 verklaart hij waarom At-Tawba zonder basmala begint. Al-Budūr az-Zāhira noemt de voorkeursvorm أعوذ بالله من الشيطان الرجيم, het meningsverschil (aanbevolen of verplicht), de vier manieren om isti'ādha, basmala en soera te scheiden of te verbinden, dat alle tien lezers At-Tawba zonder basmala beginnen, de drie manieren tussen twee soera's (de vierde, het eind van de soera aan de basmala verbinden en dan stoppen, is voor allen verboden) en de drie manieren tussen Al-Anfāl en At-Tawba (stoppen, sakt en verbinden). "+KQ,
+  open="De bron noemt bij de basmala tussen soera's ʿĀṣim en niet Ḥafṣ met name; dat Ḥafṣ ook zo leest, volgt omdat hij van ʿĀṣim overlevert. De vierde manier van beginnen is in de gescande tekst afgebroken en is dus niet letterlijk nagelezen. Of de basmala een vers is, laat ik aan je docent.",
+  ao={}))
+LES["t17"].update(dict(st="d",
+  lead=WAJ+", met de overlevering van Ibn Mujāhid in an-Nashr van Ibn al-Jazarī (deel 1, p. 212).",
+  ok="De indeling van laḥn in jalī en khafī gaat terug op Ibn Mujāhid (overl. 324 AH), zoals ad-Dānī en Ibn al-Jazarī haar doorgeven. De latere definitie (jalī: een fout in letter of klinker die ook wie geen tajweed kent hoort; khafī: een fout in de eigenschappen, zoals de ghunna of de rek) staat in al-Wajīz en op de fatwa-pagina van IslamOnline. De definitie van tajweed als elke letter haar recht geven staat in al-Farīd fī Fann at-Tajwīd. "+KQ,
+  open="De voorbeelden van dik en dun en van een te korte rek zijn didactisch. Of een verborgen fout verboden of afkeurenswaardig is, laat ik aan je docent.",
+  ao={}))
+LES["t18"].update(dict(st="s",
+  lead=MUQ+" (vv. 104 en 105) en "+ALF+" (hoofdstuk over het stoppen).",
+  ok="De Muqaddima waarschuwt ervoor met de volle klinker te stoppen, behalve bij rawm (een deel van de klinker). De Alfiyya zegt dat de tanwīn na een fatḥa een alif wordt, en dat bij een woord met de tā' van het vrouwelijke de tanwīn wegvalt en je met een hā' stopt. "+KQ,
+  open="De les noemt de shadda bij stoppen, de ṣila en de madd ʿiwaḍ niet meer: ik vond er geen sterke bron voor. Rawm en ishmām laat ik aan je docent.",
+  ao={}))
+LES["t19"].update(dict(st="d",
+  lead=MUQ+" (vv. 101 tot 103) en "+WAJ+".",
+  ok="De klinker bij het beginnen (ḍamma bij een werkwoord met een ḍamma op de derde letter, anders kasra, kasra bij de vaste naamwoorden ابن، ابنة، امرؤ، اثنين، امرأة، اسم en اثنتين, en de keuze tussen lām en hamza bij ٱلِاسْم) staat in de Muqaddima. De uitzonderingen ٱقْضُوا، ٱبْنُوا، ٱمْشُوا en ٱئْتُونِي, de fatḥa bij ٱلْ en de kasra bij de werkwoordelijke zelfstandige naamwoorden staan in al-Wajīz. Dat de waṣla het teken is, staat in het Unicode-overzicht van het Arabische blok. "+KQ,
+  open="De omschrijving dat de hamza bij doorlezen wegvalt is die uit de handboeken, de pagina van al-Wajīz geeft haar niet zelf. Wat er met de letter vóór de hamza gebeurt, laat ik aan je docent.",
+  ao={}))
+LES["w1"].update(dict(st="s",
+  lead=AJU+", met het commentaar Tuḥfa Bahiyya.",
+  ok="De tekens van het naamwoord (de kasra door khafḍ, tanwīn, het lidwoord en de voorzetsels) en van het werkwoord (qad, sa-, sawfa en de tāʾ met sukūn) en de omschrijving van de ḥarf (een woord waarbij geen teken van een ism en geen teken van een fiʿl past) staan in de Ājurrūmiyya. Het commentaar zegt dat de tāʾ met sukūn bij het verleden hoort. Dat de Koran in het Arabisch is geopenbaard (Yūsuf 12:2) licht "+KATH+" toe. "+KQ,
+  open="De uitleg waarom het zo is, is didactisch.",
+  ))
+LES["w2"].update(dict(st="d",
+  lead=AJU+", "+ALF+" en "+WICK+".",
+  ok="De uitgangen van de dualis en van het regelmatige meervoud en dat de keuze afhangt van de plek in de zin, staan in het hoofdstuk over de tekens van de iʿrāb in de Ājurrūmiyya. Dat het regelmatige vrouwelijke meervoud vooral bij woorden op tāʾ marbūṭa hoort, maar niet bij alle, noemt Wickens (hoofdstuk 14). Dat de tāʾ het teken van het vrouwelijke is en bij sommige woorden gedacht is, staat in de Alfiyya. "+KQ,
+  open="De vorm جَنَّتَانِ zie je in Ar-Raḥmān 55:46. De uitleg waarom het zo is, is didactisch."))
+LES["w3"].update(dict(st="d",
+  lead=AJU+", en "+WICK+".",
+  ok="De Ājurrūmiyya noemt het gebroken meervoud (jamʿ taksīr) naast het regelmatige mannelijke en vrouwelijke meervoud. Wickens zegt dat het regelmatige meervoud beperkter gebruikt wordt dan het gebroken meervoud. "+KQ,
+  open="De les noemt geen aantal vormen en geen regel over welk woord welk meervoud krijgt. De uitleg waarom je het meervoud bij het woord leert is didactisch."))
+LES["l1"].update(dict(
+  open="Geen klassieke tekst gecontroleerd voor de vormen en namen van de letters. Kijk ze na in een gedrukte Koran.",
+  ao={}))
+LES["l2"].update(dict(open="Geen klassieke tekst gecontroleerd. Kijk de puntjes en de vormen na in een gedrukte Koran."))
+LES["l7"].update(dict(st="d",
+  lead="Qawāʿid al-Imlāʾ van ʿAbd as-Salām Hārūn, zoals aangehaald in de Mawsūʿat al-Lugha al-ʿArabiyya van Dorar.net (erkend naslagwerk), en de Muqaddima van Ibn al-Jazarī.",
+  ok="De regel dat de hamza midden in een woord de drager krijgt die past bij de sterkste klinker (kasra, dan ḍamma, dan fatḥa, dan sukūn) staat in Qawāʿid al-Imlāʾ. Dat ء en ع allebei uit de keel komen volgt de makhārij van Ibn al-Jazarī. De alif met een golfje, de tāʾ marbūṭa en de alif maqṣūra kun je zelf in elke mushaf nakijken.",
+  open="De uitleg waarom het zo is, is didactisch."))
+LES["l8"].update(dict(
+  lead=TUH+", vers 24 tot 29, en "+WAJ+".",
+  open="Waarom precies deze letters zonneletters zijn, geeft de Tuḥfa niet. Dat de lām met de volgende letter samensmelt omdat ze dicht bij elkaar liggen, is didactisch."))
+LES["l9"].update(dict(st="d",
+  lead=UNI+" en "+KFG+".",
+  ok="Het Unicode-overzicht noemt de alef waṣla, de superscript alef (een klinkerteken), het kleine ronde nulletje, het kleine hoofdje van de khā' dat in sommige Korans de sukūn aangeeft, het einde van een vers, het begin van een rubʿ al-ḥizb en de plek van een knielbuiging. Het glossary van het King Fahd Complex noemt de negenentwintig soera's met losse letters, dat een hizb de helft van een juz' is, vijftien verzen met een knielbuiging en het woord sajda in de kantlijn. Dat de losse letters apart worden uitgesproken, noemt Maʿārif al-Qurʾān, en Ibn Kathīr geeft ze weer als Alif Lām Mīm.",
+  open="Dat een rond cirkeltje een niet-gelezen letter aanduidt, volgt een universitair overzicht van de ḍabṭ-tekens en niet een klassieke tekst. Laat je docent het in je mushaf nakijken."))
+LES["t3"].update(dict(ao={},
+  open="De duur van de ghunna heeft geen vast aantal tellen (Fatḥ Rabb al-Bariyya, p. 22); 'ongeveer twee tellen' is een benadering. De afstand en de plek van de lippen zijn didactisch."))
