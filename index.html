@@ -649,9 +649,10 @@ section.step.enter-back>*:not(.stepnav){animation:stInB .5s cubic-bezier(.22,1,.
 .rc-t{margin:12px 0 0;font:700 26px/1.15 var(--f-head);color:#fff}
 .rc-l{margin:8px 0 0;font:400 16px/1.4 var(--f-ui);color:rgba(255,255,255,.92)}
 .rc-word{position:relative;flex:none;margin:-60px 16px 0;border-radius:22px;background:var(--sheet);border:1px solid var(--line);box-shadow:0 14px 26px -18px rgba(10,20,49,.5);padding:8px 10px;min-height:104px;display:flex;align-items:center;justify-content:center;text-align:center}
-.rc-ar{font-family:var(--f-ar);font-size:38px;line-height:2.1;white-space:nowrap;direction:rtl;color:var(--ink)}
-.rc-ph{display:inline-block;position:relative;top:.03em}
+.rc-ar{font-family:var(--f-ar);font-size:36px;line-height:2.1;white-space:normal;direction:rtl;color:var(--ink);text-wrap:balance}
+.rc-ph{display:block;position:relative;top:.03em}
 .rc-ar .g{color:var(--gold);font-weight:400}
+.rc-word.foc .rx{opacity:.3;transition:opacity .2s}
 .rc-ar .w{display:inline-block;padding:4px 10px;border-radius:14px;transition:background .15s}
 .rc-ar .w.on{background:var(--gold-soft)}
 .rc-st{flex:none;display:flex;justify-content:space-between;position:relative;margin:16px 26px 0}
@@ -679,7 +680,7 @@ section.step.enter-back>*:not(.stepnav){animation:stInB .5s cubic-bezier(.22,1,.
 .rc-ln p{width:34px;flex:none;margin:0;font:800 13px var(--f-ui);color:var(--ink)}
 .rc-lane{position:relative;flex:1;height:36px;border-radius:10px;background:#F1EFDC;overflow:hidden}
 :root[data-theme="dark"] .rc-lane{background:var(--tint)}
-.rc-lane i{position:absolute;top:0;height:36px;width:16.666%;border-radius:10px;background:linear-gradient(160deg,var(--pc,#0F6B4F),var(--pd,var(--pc,#0A4A36)))}
+.rc-lane i{position:absolute;top:0;height:36px;border-radius:10px;background:linear-gradient(160deg,var(--pc,#0F6B4F),var(--pd,var(--pc,#0A4A36)))}
 .rc-lane.j i{background:var(--lapis)}
 .rc-lanes{position:relative}
 .rc-ph2{position:absolute;top:6px;bottom:-4px;left:44px;right:0;pointer-events:none}
@@ -2380,7 +2381,8 @@ window.CORE=CORE;
   /* ---------- voortgang (per apparaat) ---------- */
   var KEY="arabisch-route-v1";
   function freshP(){return {done:{},skip:{},m:{},b:{},pfl:{},rp:0,xp:0,dx:{},vis:{},sn:{},bs:{},pq:{},sf:{},op:{}};}
-  var ADMIN=false;try{ADMIN=localStorage.getItem("mh-admin")==="1";}catch(e){}
+  var OWNER=false;try{OWNER=localStorage.getItem("mh-owner")==="1";}catch(e){}
+  var ADMIN=false;try{ADMIN=OWNER&&localStorage.getItem("mh-admin")==="1";}catch(e){}
   var P=freshP();
   try{
     var raw=localStorage.getItem(KEY);
@@ -3908,6 +3910,32 @@ window.CORE=CORE;
       box.appendChild(a);
     });
   }
+  /* Beheerdersmodus is alleen voor de eigenaar: onzichtbaar tot je 5 keer op de naam tikt en de code invult. Dit verbergt de knop voor anderen; het is geen beveiliging tegen technische gebruikers. */
+  var OWNER_HASH="9980ea234ba7a34d5abf7569f509e2b44ee95a05c5351bd0975d565b372825d8",OWNER_SALT="maarij-eigenaar-v1:";
+  function sha(t){
+    if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.reject();
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");});
+  }
+  function ownerGate(box){
+    var tag=el("p","own-tag","Maʿārij"),n=0,tm=0,open=false;
+    tag.style.cssText="margin:.9rem 0 0;font:600 .78rem var(--f-ui);color:var(--muted);text-align:center;opacity:.7;cursor:default;user-select:none";
+    box.appendChild(tag);
+    tag.addEventListener("click",function(){
+      if(open)return;n++;clearTimeout(tm);tm=setTimeout(function(){n=0;},3000);
+      if(n<5)return;
+      open=true;
+      var f=el("form","own-f",'<label style="display:block;font:700 .85rem var(--f-ui)">Code<input type="password" inputmode="numeric" autocomplete="off" style="display:block;width:100%;margin-top:.3rem;min-height:2.75rem;padding:0 .8rem;border-radius:12px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font:600 1rem var(--f-ui)"></label><p class="own-m" role="status" style="margin:.4rem 0 0;font:600 .8rem var(--f-ui);color:var(--bad)"></p><button type="submit" style="margin-top:.5rem;min-height:2.75rem;width:100%;border:0;border-radius:12px;background:var(--lapis);color:var(--on-lapis);font:700 .95rem var(--f-ui);cursor:pointer">Openen</button>');
+      f.style.marginTop=".7rem";box.appendChild(f);
+      var inp=f.querySelector("input"),msg=f.querySelector(".own-m");inp.focus();
+      f.addEventListener("submit",function(e){
+        e.preventDefault();
+        sha(OWNER_SALT+inp.value.trim()).then(function(x){
+          if(x===OWNER_HASH){OWNER=true;try{localStorage.setItem("mh-owner","1");}catch(er){}renderSet();}
+          else{msg.textContent="Dat is niet de juiste code.";inp.value="";}
+        }).catch(function(){msg.textContent="Controleren lukt hier niet.";});
+      });
+    });
+  }
   function renderSet(){
     var box=$("sbset");if(!box)return;box.innerHTML="";
     var tb2=$("theme"),sn=$("snd");
@@ -3924,6 +3952,7 @@ window.CORE=CORE;
       b3.addEventListener("click",function(){var c=$("sclose");if(c&&getComputedStyle(c).display!=="none")c.click();window.mhNaam();});
       box.appendChild(b3);
     }
+    if(!OWNER){ownerGate(box);return;}
     var b4=el("button",null,"<span>Beheerdersmodus</span><small>"+(ADMIN?"Aan: alles is open":"Uit")+"</small>");b4.type="button";b4.setAttribute("aria-pressed",ADMIN?"true":"false");
     b4.addEventListener("click",function(){setAdmin(!ADMIN);var n=document.querySelectorAll("#sbset button")[3];if(n)n.focus();});
     box.appendChild(b4);
@@ -4215,22 +4244,7 @@ window.CORE=CORE;
   /* ---------- Samen reciteren: luisteren, om de beurt, samen, nakijken (één klok) ---------- */
   var REC=(function(){
     var G=function(x){return '<span class="g">'+x+'</span>';};
-    var DATA={t3:{
-      lesson:"3 van 5 · Regels",
-      rules:[
-        {v:"105:4",from:1,to:2,w:[["تَرْمِيهِ"+G("م")],[G("بِ")+"حِجَارَةٍ"]],gh:2,
-          say:"Let op het gouden deel: de mīm blijft verborgen en je hoort alleen de neusklank.",
-          cue:"Straks: neusklank, 2 tellen",
-          q:["Bleef de neusklank ongeveer 2 tellen klinken?","Sprak je de mīm verborgen uit, niet helder?","Raakten je lippen elkaar licht aan, zonder te drukken?"]},
-        {v:"76:22",from:2,to:3,w:[["سَعْيُكُ"+G("م")],[G("مَّ")+"شْكُورًا"]],gh:2,
-          say:"Let op het gouden deel: de twee mīms worden één mīm met shadda, met neusklank.",
-          cue:"Straks: neusklank, 2 tellen",
-          q:["Klonken de twee mīms als één mīm met shadda?","Bleef de neusklank ongeveer 2 tellen klinken?"]},
-        {v:"105:2",from:3,to:4,w:[["كَيْدَهُ"+G("مْ")],[G("فِ")+"ى"]],gh:0,
-          say:"Let op het gouden deel: de mīm klinkt helder, zonder extra neusklank.",
-          cue:"Straks: mīm helder, geen neusklank",
-          q:["Klonk de mīm helder, als een gewone letter?","Kwam er geen extra neusklank bij?","Sloot je de lippen voor de mīm en opende je ze daarna pas?"]}
-      ]}};
+    var DATA=/*REC-DATA*/{"nun": {"r-izhar": {"v": "1:7", "pre": "صِرَٰطَ ", "ph": "ٱلَّذِينَ <span class=\"g\">أَنْعَمْتَ</span> عَلَيْهِمْ", "post": " غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", "say": "Let op het donkere deel: de nūn blijft helder, zonder neusklank erbij.", "cue": "Straks: nūn helder, geen neusklank", "n": 0, "tx": "Zeg de nūn helder, zonder extra neusklank", "q": ["Klonk de nūn of tanwīn duidelijk?", "Bleef de extra neusklank achterwege?"]}, "r-idgham": {"v": "99:7", "pre": "", "ph": "<span class=\"g\">فَمَن</span> يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ", "post": "", "say": "Let op het donkere deel: de nūn smelt samen met de volgende letter, met neusklank.", "cue": "Straks: samensmelten, neusklank 2 tellen", "n": 2, "tx": "Houd de neusklank 2 tellen vast", "q": ["Smolt de nūn samen met de letter erna?", "Bleef de neusklank ongeveer 2 tellen klinken?"]}, "r-iqlab": {"v": "98:4", "pre": "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُواْ ٱلْكِتَٰبَ ", "ph": "إِلَّا <span class=\"g\">مِنۢ</span> بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ", "post": "", "say": "Let op het donkere deel: de nūn wordt een verborgen mīm met neusklank.", "cue": "Straks: verborgen mīm, neusklank 2 tellen", "n": 2, "tx": "Houd de neusklank 2 tellen vast", "q": ["Klonk de nūn als een verborgen mīm?", "Bleef de neusklank ongeveer 2 tellen klinken?"]}, "r-ikhfa": {"v": "113:2", "pre": "", "ph": "<span class=\"g\">مِن</span> شَرِّ مَا خَلَقَ", "post": "", "say": "Let op het donkere deel: de nūn wordt verborgen, met neusklank.", "cue": "Straks: verborgen, neusklank 2 tellen", "n": 2, "tx": "Houd de neusklank 2 tellen vast", "q": ["Klonk de nūn verborgen, niet helder?", "Bleef de neusklank ongeveer 2 tellen klinken?"]}}, "t4": {"a-sterk": {"v": "78:1", "pre": "", "ph": "عَ<span class=\"g\">مَّ</span> يَتَسَآءَلُونَ", "post": "", "say": "Let op het donkere deel: een ن of م met shadda heeft een volle neusklank.", "cue": "Straks: volle neusklank, 2 tellen", "n": 2, "tx": "Houd de neusklank 2 tellen vast", "q": ["Klonk de neusklank vol?", "Bleef hij ongeveer 2 tellen klinken?"]}, "a-kort": {"v": "108:1", "pre": "إِنَّآ ", "ph": "أَعْطَيْ<span class=\"g\">نَ</span>ـٰكَ ٱلْكَوْثَرَ", "post": "", "say": "Let op het donkere deel: een ن of م met klinker heeft een korte neusklank.", "cue": "Straks: korte neusklank", "n": 0, "tx": "Houd de neusklank kort, rek hem niet", "q": ["Was de neusklank kort?", "Verlengde je hem niet?"]}, "a-geen": {"v": "78:1", "pre": "", "ph": "عَمَّ يَ<span class=\"g\">تَ</span>سَآءَلُونَ", "post": "", "say": "Let op het donkere deel: hier is geen neusklank, de lucht gaat door de mond.", "cue": "Straks: geen neusklank", "n": 0, "tx": "Laat de lucht door je mond gaan", "q": ["Ging de lucht door je mond?", "Klonk er geen neusklank?"]}}, "t5": {"a-sughra": {"v": "91:9", "pre": "", "ph": "قَ<span class=\"g\">دْ</span> أَفْلَحَ مَن زَكَّىٰهَا", "post": "", "say": "Let op het donkere deel: een lichte echo op de letter met sukūn, terwijl je doorleest.", "cue": "Straks: lichte echo", "n": 0, "tx": "Geef een lichte echo en lees door", "q": ["Klonk er een lichte echo op de letter met sukūn?", "Las je door zonder te stoppen?"]}, "a-kubra": {"v": "112:1", "pre": "", "ph": "قُلْ هُوَ ٱللَّهُ أَحَ<span class=\"g\">دٌ</span>", "post": "", "say": "Let op het donkere deel: stop je op de letter, dan wordt de echo sterker.", "cue": "Straks: sterke echo bij stoppen", "n": 0, "tx": "Stop op de letter en geef een sterkere echo", "q": ["Werd de echo sterker doordat je stopte?", "Kreeg de letter bij het stoppen een sukūn?"]}, "a-geen": {"v": "112:1", "pre": "", "ph": "<span class=\"g\">قُ</span>لْ هُوَ ٱللَّهُ أَحَدٌ", "post": "", "say": "Let op het donkere deel: met een klinker is er geen echo.", "cue": "Straks: geen echo", "n": 0, "tx": "Zeg de letter met klinker, zonder echo", "q": ["Klonk er geen echo?", "Klonk de letter met een gewone klinker?"]}}, "t7": {"s7-klinker": {"v": "96:3", "pre": "ٱقْرَأْ و", "ph": "<span class=\"g\">رَ</span>بُّكَ", "post": " ٱلْأَكْرَمُ", "say": "Let op het donkere deel: de rā' volgt de klinker, dik bij een fatḥa en dun bij een kasra.", "cue": "Straks: kijk naar de klinker op de rā'", "n": 0, "tx": "Open de mond voor een dikke rā'", "q": ["Klonk de rā' dik bij de fatḥa?", "Ging je mond open voor de volle klank?"]}, "s7-sukun": {"v": "78:21", "pre": "إِنَّ جَهَنَّمَ كَانَتْ ", "ph": "مِ<span class=\"g\">رْ</span>صَادًا", "post": "", "say": "Let op het donkere deel: bij een rā' met sukūn kijk je naar de klinker ervoor.", "cue": "Straks: kijk naar de klinker vóór de rā'", "n": 0, "tx": "Kijk eerst achterom naar de klinker vóór de rā'", "q": ["Keek je naar de klinker vóór de rā'?", "Klonk de rā' dik zoals in dit voorbeeld?"]}}, "t8": {"s8-dik": {"v": "16:51", "pre": "و", "ph": "قَالَ ٱل<span class=\"g\">لَّ</span>هُ", "post": " لَا تَتَّخِذُوٓاْ إِلَٰهَيْنِ ٱثْنَيْنِۖ إِنَّمَا هُوَ إِلَٰهٌ وَٰحِدٌ فَإِيَّـٰيَ فَٱرْهَبُونِ", "say": "Let op het donkere deel: de lām in Allāh is dik na een fatḥa of ḍamma.", "cue": "Straks: dikke lām", "n": 0, "tx": "Open de mond voor een volle lām", "q": ["Klonk de lām dik?", "Ging je mond open voor de volle klank?"]}, "s8-dun": {"v": "1:1", "pre": "", "ph": "بِسْمِ ٱل<span class=\"g\">لَّ</span>هِ", "post": " ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "say": "Let op het donkere deel: de lām in Allāh is dun na een kasra.", "cue": "Straks: dunne lām", "n": 0, "tx": "Houd de tong naar voren voor een dunne lām", "q": ["Klonk de lām dun?", "Trok de kasra je tong naar voren?"]}}, "t9": {"s9-asli": {"v": "37:89", "pre": "ف", "ph": "قَ<span class=\"g\">ا</span>لَ", "post": " إِنِّي سَقِيمٌ", "say": "Let op het donkere deel: de rekletter duurt twee tellen.", "cue": "Straks: rek 2 tellen", "n": 2, "tx": "Rek de rekletter 2 tellen", "q": ["Rekte je de rekletter ongeveer 2 tellen?", "Bleef de lengte gelijk tot het eind?"]}, "s9-badal": {"v": "2:9", "pre": "يُخَٰدِعُونَ ٱللَّهَ وَٱلَّذِينَ ", "ph": "<span class=\"g\">آ</span>مَنُوا", "post": " وَمَا يَخْدَعُونَ إِلَّآ أَنفُسَهُمْ وَمَا يَشْعُرُونَ", "say": "Let op het donkere deel: ook na een hamza duurt de rekletter twee tellen.", "cue": "Straks: rek 2 tellen", "n": 2, "tx": "Rek de rekletter 2 tellen", "q": ["Rekte je de rekletter ongeveer 2 tellen?", "Bleef de lengte gelijk tot het eind?"]}}, "t10": {"s10-muttasil": {"v": "98:4", "pre": "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُواْ ٱلْكِتَٰبَ إِلَّا مِنۢ بَعْدِ مَا ", "ph": "جَ<span class=\"g\">اءَ</span>تْهُمُ", "post": " ٱلْبَيِّنَةُ", "say": "Let op het donkere deel: de rek is langer dan de gewone rek, vier of vijf tellen.", "cue": "Straks: rek 4 tellen (of 5)", "n": 4, "tx": "Rek 4 tellen. Kies je 5, houd die lengte dan overal aan", "q": ["Rekte je langer dan de gewone rek?", "Hield je een vaste lengte aan, 4 of 5 tellen?"]}, "s10-munfasil": {"v": "109:3", "pre": "وَلَآ أَنتُمْ عَٰبِدُونَ ", "ph": "مَ<span class=\"g\">ا</span> أَعْبُدُ", "post": "", "say": "Let op het donkere deel: de rekletter en de hamza staan in twee woorden, vier of vijf tellen.", "cue": "Straks: rek 4 tellen (of 5)", "n": 4, "tx": "Rek 4 tellen. Kies je 5, houd die lengte dan overal aan", "q": ["Rekte je langer dan de gewone rek?", "Hield je een vaste lengte aan, 4 of 5 tellen?"]}}, "t11": {"s11-arid": {"v": "1:3", "pre": "ٱلرَّحْمَٰنِ ", "ph": "ٱلرَّحِ<span class=\"g\">ي</span>مْ", "post": "", "say": "Let op het donkere deel: bij het stoppen rek je twee, vier of zes tellen.", "cue": "Straks: stop en rek 4 tellen", "n": 4, "tx": "Rek 4 tellen (2 of 6 mag ook). Kies één lengte", "q": ["Stopte je met een sukūn op de laatste letter?", "Hield je één vaste lengte aan: 2, 4 of 6 tellen?"]}, "s11-lin": {"v": "2:112", "pre": "بَلَىٰۚ مَنْ أَسْلَمَ وَجْهَهُۥ لِلَّهِ وَهُوَ مُحْسِنٌ فَلَهُۥٓ أَجْرُهُۥ عِندَ رَبِّهِۦ وَلَا ", "ph": "خَ<span class=\"g\">وْ</span>فْ", "post": " عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ", "say": "Let op het donkere deel: bij het stoppen mag je de zachte klinker rekken.", "cue": "Straks: stop en rek 4 tellen", "n": 4, "tx": "Rek 4 tellen (2 of 6 mag ook). Kies één lengte", "q": ["Klonk de wāw of yā' zacht, zonder klinker?", "Hield je één vaste lengte aan: 2, 4 of 6 tellen?"]}, "s11-lazim": {"v": "1:7", "pre": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ", "ph": "ٱلضَّ<span class=\"g\">ا</span>لِّينَ", "post": "", "say": "Let op het donkere deel: bij een vaste sukūn rek je altijd zes tellen.", "cue": "Straks: rek 6 tellen", "n": 6, "tx": "Rek altijd 6 tellen", "q": ["Rekte je de rekletter 6 tellen?", "Bleef de lengte gelijk?"]}}, "t12": {"s12-mithlayn": {"v": "2:16", "pre": "أُوْلَـٰٓئِكَ ٱلَّذِينَ ٱشْتَرَوُاْ ٱلضَّلَٰلَةَ بِٱلْهُدَىٰ فَمَا ", "ph": "رَبِحَ<span class=\"g\">ت تِّ</span>جَارَتُهُمْ", "post": " وَمَا كَانُواْ مُهْتَدِينَ", "say": "Let op het donkere deel: de twee dezelfde letters smelten samen tot één dubbele letter.", "cue": "Straks: samensmelten", "n": 0, "tx": "Zeg de twee letters als één dubbele letter", "q": ["Smolten de twee dezelfde letters samen?", "Hoorde je geen pauze ertussen?"]}, "s12-mutajanisayn": {"v": "5:28", "pre": "لَئِنۢ ", "ph": "بَسَ<span class=\"g\">طتَ</span>", "post": " إِلَيَّ يَدَكَ لِتَقْتُلَنِي مَآ أَنَا۠ بِبَاسِطٍ يَدِيَ إِلَيْكَ لِأَقْتُلَكَۖ إِنِّيٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ", "say": "Let op het donkere deel: de twee letters smelten samen, maar de dikte blijft hoorbaar.", "cue": "Straks: samensmelten, dikte blijft", "n": 0, "tx": "Smelt de letters samen en houd de dikte", "q": ["Smolten de twee letters samen?", "Bleef de dikte van de eerste letter hoorbaar?"]}, "s12-mutaqaribayn": {"v": "17:24", "pre": "وَٱخْفِضْ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحْمَةِ ", "ph": "وَقُ<span class=\"g\">ل رَّ</span>بِّ", "post": " ٱرْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرٌا", "say": "Let op het donkere deel: de ل smelt samen met de ر.", "cue": "Straks: samensmelten", "n": 0, "tx": "Smelt de ل samen met de ر", "q": ["Smolt de ل samen met de ر?", "Klonk het als één letter?"]}}, "t18": {"s18-sukun": {"v": "112:1", "pre": "قُلْ هُوَ ٱللَّهُ ", "ph": "أَحَ<span class=\"g\">دٌ</span>", "post": "", "say": "Let op het donkere deel: bij stoppen klinkt de laatste letter met een sukūn.", "cue": "Straks: stop met een sukūn", "n": 0, "tx": "Stop en laat de laatste klinker wegvallen", "q": ["Stopte je met een sukūn op de laatste letter?", "Viel de laatste klinker weg?"]}, "s18-alif": {"v": "51:3", "pre": "فَٱلْجَٰرِيَٰتِ ", "ph": "يُسْرَ<span class=\"g\">ا</span>", "post": "", "say": "Let op het donkere deel: bij stoppen wordt de tanwīn fatḥa een alif.", "cue": "Straks: stop met een alif", "n": 0, "tx": "Stop en zeg een alif in plaats van de tanwīn", "q": ["Verving een alif de tanwīn?", "Viel de n weg?"]}, "s18-ta": {"v": "101:1", "pre": "", "ph": "ٱلْقَارِعَ<span class=\"g\">ةُ</span>", "post": "", "say": "Let op het donkere deel: bij stoppen klinkt de ة als een hā' met sukūn.", "cue": "Straks: stop met een hā'", "n": 0, "tx": "Stop en zeg een hā' met sukūn", "q": ["Klonk de ة als een hā' met sukūn?", "Viel een tanwīn, als die er was, weg?"]}}, "t19": {"s19-klinker": {"v": "1:6", "pre": "", "ph": "<span class=\"g\">ٱ</span>هْدِنَا", "post": " ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "say": "Let op het donkere deel: bij het beginnen krijgt de hamzat al-waṣl een klinker.", "cue": "Straks: begin met de juiste klinker", "n": 0, "tx": "Begin met de klinker die bij het woord hoort", "q": ["Begon je met de juiste klinker?", "Klonk de hamza duidelijk bij het begin?"]}, "s19-doorlezen": {"v": "20:117", "pre": "فَقُلْنَا يَـٰٓـَٔادَمُ إِنَّ هَٰذَا عَدُوٌّ لَّكَ وَلِزَوْجِكَ فَلَا يُخْرِجَنَّكُمَا ", "ph": "مِنَ <span class=\"g\">ٱ</span>لْجِنَّةِ", "post": " فَتَشْقَىٰٓ", "say": "Let op het donkere deel: bij doorlezen valt de hamza weg.", "cue": "Straks: lees door, zonder hamza", "n": 0, "tx": "Lees door en spreek de hamza niet uit", "q": ["Sprak je de hamza niet uit bij het doorlezen?", "Klonk het woord vloeiend aan het woord ervoor?"]}}, "t3": {"a-ikhfa": {"v": "105:4", "pre": "", "ph": "تَرْمِيهِ<span class=\"g\">م</span> <span class=\"g\">بِ</span>حِجَارَةٍ", "post": " مِّن سِجِّيلٍ", "say": "Let op het donkere deel: de mīm blijft verborgen en je hoort alleen de neusklank.", "cue": "Straks: neusklank, 2 tellen", "n": 2, "tx": "Houd de neusklank 2 tellen vast", "q": ["Bleef de neusklank ongeveer 2 tellen klinken?", "Sprak je de mīm verborgen uit, niet helder?", "Raakten je lippen elkaar licht aan, zonder te drukken?"]}, "a-idgham": {"v": "76:22", "pre": "إِنَّ هَـٰذَا كَانَ لَكُمْ جَزَآءً وَكَانَ ", "ph": "سَعْيُكُ<span class=\"g\">م</span> <span class=\"g\">مَّ</span>شْكُورًا", "post": "", "say": "Let op het donkere deel: de twee mīms worden één mīm met shadda, met neusklank.", "cue": "Straks: neusklank, 2 tellen", "n": 2, "tx": "Houd de neusklank 2 tellen vast", "q": ["Klonken de twee mīms als één mīm met shadda?", "Bleef de neusklank ongeveer 2 tellen klinken?"]}, "a-izhar": {"v": "105:2", "pre": "أَلَمْ يَجْعَلْ ", "ph": "كَيْدَهُ<span class=\"g\">مْ</span> <span class=\"g\">فِ</span>ى", "post": " تَضْلِيلٍ", "say": "Let op het donkere deel: de mīm klinkt helder, zonder extra neusklank.", "cue": "Straks: mīm helder, geen neusklank", "n": 0, "tx": "Zeg de mīm helder, zonder extra neusklank", "q": ["Klonk de mīm helder, als een gewone letter?", "Kwam er geen extra neusklank bij?", "Sloot je de lippen voor de mīm en opende je ze daarna pas?"]}}}/*REC-END*/;
     var NAME="Dr. Ayman Suwaid",RATE={sl:.75,no:1};
     var cache={},S=null;
     function store(){try{return JSON.parse(localStorage.getItem("maarij.rc.v1")||"{}");}catch(e){return {};}}
@@ -4259,15 +4273,17 @@ window.CORE=CORE;
     var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
     var STAR='<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8l13 27 29-10-10 29 27 14-27 14 10 29-29-10-13 27-13-27-29 10 10-29-27-14 27-14-10-29 29 10z" fill="#E2CF9E" stroke="#B8932F" stroke-width="3" stroke-linejoin="round"/></svg>';
     var STG=["Luister","Om de beurt","Samen","Nakijken"];
-    var LEAD=["Stap 1: luister naar "+NAME+".","Stap 2: hij zegt voor, jij zegt na.","Stap 3: reciteer samen met hem.","Stap 4: kijk zelf je uitspraak na."];
+    var LEAD=["Stap 1: luister naar "+NAME+".","Stap 2: hij zegt voor, jij zegt het donkere deel na.","Stap 3: reciteer het donkere deel samen met hem.","Stap 4: kijk zelf je uitspraak na."];
     function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e;}
     function clamp(x){return x<0?0:x>1?1:x;}
-    function key(){return S.lid+"."+S.k;}
+    function key(){return S.lid+"."+S.ids[S.k];}
 
     function open(o){
       close(true);
-      var D=DATA[o.lid];if(!D||!D.rules[o.k])return;
-      S={lid:o.lid,k:o.k,cls:o.cls||"",go:o.go,n:D.rules.length,rule:D.rules[o.k],D:D,names:o.names||[],st:0,rate:RATE.no,rt:RATE.no,t:0,run:false,last:0,raf:0,si:-1,plan:[],aud:null,src:undefined,clip:[0,3],loading:true,q:0,ans:[],noaud:false,hk:null};
+      var D=DATA[o.lid],ids=o.ids||[];if(!D||!D[ids[o.k]])return;
+      var nk=null,j;for(j=o.k+1;j<ids.length;j++){if(D[ids[j]]){nk=j;break;}}
+      var rl=document.getElementById("raillbl"),lb=rl?rl.textContent.split(" · ").slice(0,2).join(" · "):"";
+      S={lid:o.lid,k:o.k,ids:ids,nk:nk,lbl:lb||"Regels",cls:o.cls||"",go:o.go,n:ids.length,rule:D[ids[o.k]],names:o.names||[],st:0,rate:RATE.no,rt:RATE.no,t:0,run:false,last:0,raf:0,si:-1,plan:[],aud:null,src:undefined,clip:[0,3],loading:true,q:0,ans:[],noaud:false,hk:null};
       S.root=h("div","rc "+S.cls);S.root.setAttribute("role","dialog");S.root.setAttribute("aria-modal","true");S.root.setAttribute("aria-label","Samen reciteren");
       document.body.appendChild(S.root);document.body.style.overflow="hidden";
       S.hk=function(e){if(e.key==="Escape")close();};document.addEventListener("keydown",S.hk);
@@ -4283,10 +4299,10 @@ window.CORE=CORE;
           var a=new Audio();a.preload="auto";a.src=src.url;try{a.preservesPitch=true;a.webkitPreservesPitch=true;}catch(e){}
           a.addEventListener("error",function(){if(S===me){S.noaud=true;S.aud=null;note();}});
           S.aud=a;
-          var meta=function(){if(S!==me)return;calcClip();if(!S.run)buildPlan();note();};
+          var meta=function(){if(S!==me)return;calcClip();if(!S.run){buildPlan();blocks();}note();};
           if(a.readyState>=1)meta();else a.addEventListener("loadedmetadata",meta,{once:true});
         }else{S.noaud=true;}
-        calcClip();if(!S.run)buildPlan();note();
+        calcClip();if(!S.run){buildPlan();blocks();}note();
       });
     }
     function calcClip(){
@@ -4296,13 +4312,20 @@ window.CORE=CORE;
       else S.clip=[0,3.2];
       if(dur&&S.clip[1]>dur)S.clip[1]=dur;
     }
+    function winJ(){return Math.max(2.4,Math.round(3/S.rate*10)/10);}
     function win(){var L=(S.clip[1]-S.clip[0])/S.rate+.5;return Math.max(2,Math.round(L*10)/10);}
     function buildPlan(){
       var W=win(),p=[],r;
       if(S.st===0)p=[{k:"L",d:W,r:0,at:0}];
-      else if(S.st===1){for(r=0;r<3;r++){p.push({k:"H",d:W,r:r});p.push({k:"J",d:W,r:r});}}
+      else if(S.st===1){for(r=0;r<3;r++){p.push({k:"H",d:W,r:r});p.push({k:"J",d:winJ(),r:r});}}
       else if(S.st===2){for(r=0;r<3;r++){p.push({k:"S",d:W,r:r});if(r<2)p.push({k:"G",d:.8,r:r});}}
       var t=0;p.forEach(function(x){x.at=t;t+=x.d;});S.plan=p;S.total=t;
+    }
+    function blocks(){
+      if(!S||!S.root||S.st!==1)return;
+      var hb="",jb="";
+      S.plan.forEach(function(g){var st='left:'+(g.at/S.total*100)+'%;width:'+(g.d/S.total*100)+'%';if(g.k==="H")hb+='<i style="'+st+'"></i>';else jb+='<i style="'+st+'"></i>';});
+      var a=S.root.querySelector(".rc-lane.h"),b=S.root.querySelector(".rc-lane.j");if(a)a.innerHTML=hb;if(b)b.innerHTML=jb;
     }
     function note(){
       var n=S.root&&S.root.querySelector(".rc-note");if(!n)return;
@@ -4326,12 +4349,13 @@ window.CORE=CORE;
         else segs+='<i></i>';
       }
       return '<div class="rc-band"><button class="rc-x" type="button" aria-label="Sluiten">×</button><div class="rc-pg" aria-hidden="true">'+segs+'</div>'
-        +'<p class="rc-k">'+S.D.lesson+' · regel '+(S.k+1)+' van '+S.n+'</p><h2 class="rc-t">Samen reciteren</h2>'
+        +'<p class="rc-k">'+S.lbl+' · regel '+(S.k+1)+' van '+S.n+'</p><h2 class="rc-t">Samen reciteren</h2>'
         +'<p class="rc-l" aria-live="polite">'+(S.st===4?"Regel "+(S.k+1)+" van "+S.n+" is klaar.":LEAD[S.st])+'</p></div>';
     }
     function wordHtml(){
-      var w=S.rule.w;
-      return '<div class="rc-word"><div class="rc-ar" lang="ar" dir="rtl"><span class="rc-ph"><span class="w" data-p="1">'+w[0][0]+'</span> <span class="w" data-p="2">'+w[1][0]+'</span></span></div></div>';
+      var R=S.rule,t=(R.pre+R.ph+R.post).replace(/<[^>]*>/g,""),sz=t.length<=40?36:t.length<=75?30:26;
+      function x(v){return v?'<span class="rx">'+v+'</span>':"";}
+      return '<div class="rc-word'+(S.st===1||S.st===2?' foc':'')+'"><div class="rc-ar" lang="ar" dir="rtl" style="font-size:'+sz+'px"><span class="rc-ph">'+x(R.pre)+R.ph+x(R.post)+'</span></div></div>';
     }
     function tempoHtml(){
       return '<div class="rc-tmp" role="group" aria-label="Tempo"><button type="button" data-r="sl" aria-pressed="'+(S.rate===RATE.sl)+'">Langzaam</button><button type="button" data-r="no" aria-pressed="'+(S.rate===RATE.no)+'">Normaal</button></div>';
@@ -4341,15 +4365,15 @@ window.CORE=CORE;
     }
     function panelHtml(){
       var R=S.rule,st=S.st,tel='';
-      if(st===0)return '<h3>Luister eerst</h3><p>'+R.say+'</p><div class="rc-bar"><i class="rc-fill"></i></div>'+ctlHtml()+'<p class="rc-name">'+R.v.replace(":"," : ")+'</p>';
+      if(st===0)return '<h3>Luister eerst</h3><p>'+R.say+'</p><div class="rc-bar"><i class="rc-fill"></i></div>'+ctlHtml()+'<p class="rc-name">'+"Koran "+R.v+'</p>';
       if(st===1){
         var lanes='',r,tl='';
         for(r=0;r<3;r++)lanes+='';
         var hb='',jb='';
-        for(r=0;r<3;r++){hb+='<i style="left:'+(r*2*16.666)+'%"></i>';jb+='<i style="left:'+((r*2+1)*16.666)+'%"></i>';}
-        tel=R.gh?'<p style="margin-top:12px;font-weight:800;color:var(--ink)">Houd de neusklank '+R.gh+' tellen vast</p><div class="rc-tel"><div><span><i class="rc-t1"></i></span><em>tel 1</em></div><div><span><i class="rc-t2"></i></span><em>tel 2</em></div></div>':'<p style="margin-top:12px;font-weight:800;color:var(--ink)">Zeg de mīm helder, zonder extra neusklank</p>';
+        if(R.n){var bx="",ii;for(ii=0;ii<R.n;ii++)bx+='<div><span><i class="rc-tt"></i></span><em>tel '+(ii+1)+'</em></div>';tel='<p style="margin-top:12px;font-weight:800;color:var(--ink)">'+R.tx+'</p><div class="rc-tel">'+bx+'</div>';}
+        else tel='<p style="margin-top:12px;font-weight:800;color:var(--ink)">'+R.tx+'</p>';
         return '<div class="rc-hd"><h3 class="rc-turn">Hij zegt het voor</h3><span class="rc-rnd">Ronde 1 van 3</span></div>'
-          +'<div class="rc-lanes"><div class="rc-ln"><p>Hij</p><div class="rc-lane">'+hb+'</div></div><div class="rc-ln"><p>Jij</p><div class="rc-lane j">'+jb+'</div></div><div class="rc-ph2"><i class="rc-head"></i></div></div>'
+          +'<div class="rc-lanes"><div class="rc-ln"><p>Hij</p><div class="rc-lane h">'+hb+'</div></div><div class="rc-ln"><p>Jij</p><div class="rc-lane j">'+jb+'</div></div><div class="rc-ph2"><i class="rc-head"></i></div></div>'
           +tel+ctlHtml('<span class="rc-chip">3×</span>');
       }
       if(st===2)return '<div class="rc-hd"><h3>Zeg mee</h3><span class="rc-rnd">Keer 1 van 3</span></div><div class="rc-cue"><b>'+R.cue+'</b><div><i class="rc-fill"></i></div></div>'+ctlHtml('<span class="rc-chip">3×</span>');
@@ -4359,11 +4383,11 @@ window.CORE=CORE;
         return '<h3>Kijk zelf na</h3><p>Vraag '+(q+1)+' van '+n+'. De docent controleert later je uitspraak.</p><div class="rc-q">'+R.q[q]+'</div><div class="rc-dots" aria-hidden="true">'+dots+'</div>'
           +'<div class="rc-ans"><button type="button" data-a="ja">Ja</button><button type="button" data-a="bijna">Bijna</button><button type="button" data-a="nog">Nog eens</button></div>';
       }
-      var nx=S.D.rules[S.k+1];
+      var nx=S.nk!=null;
       return '<div class="rc-end">'+STAR+'<h3>Regel '+(S.k+1)+' klaar</h3><p>Samen met '+NAME+' geoefend en zelf nagekeken.</p></div>'
-        +(nx?'<div class="rc-nx"><b aria-hidden="true"><span>م</span></b><div><small>Hierna</small><strong>'+(S.names[S.k+1]||"Volgende regel")+'</strong></div></div>':'');
+        +(nx?'<div class="rc-nx"><b aria-hidden="true"><span>م</span></b><div><small>Hierna</small><strong>'+(S.names[S.nk]||"Volgende regel")+'</strong></div></div>':'');
     }
-    function ctaLabel(){return ["Nu om de beurt","Nu samen","Nakijken","Regel klaar"][S.st]||(S.k<S.n-1?"Volgende regel":"Terug naar de les");}
+    function ctaLabel(){return ["Nu om de beurt","Nu samen","Nakijken","Regel klaar"][S.st]||(S.nk!=null?"Volgende regel":"Terug naar de les");}
     function stage(st,keepAns){
       stopClock();S.st=st;S.rate=S.rt;S.t=0;S.si=-1;
       if(!keepAns){S.q=0;S.ans=[];}
@@ -4375,13 +4399,13 @@ window.CORE=CORE;
       S.root.querySelector(".rc-go").onclick=function(){
         if(S.st<3)stage(S.st+1);
         else if(S.st===3){put(key());stage(4);if(S.go)S.go(S.k,true);}
-        else if(S.k<S.n-1){var nk=S.k+1;if(S.go)S.go(nk,false);open({lid:S.lid,k:nk,cls:S.cls,go:S.go,names:S.names});}
+        else if(S.nk!=null){var nk=S.nk,o2={lid:S.lid,k:nk,ids:S.ids,cls:S.cls,go:S.go,names:S.names};if(S.go)S.go(nk,false);open(o2);}
         else close();
       };
       var pl=S.root.querySelector(".rc-play");if(pl)pl.onclick=toggle;
       [].forEach.call(S.root.querySelectorAll(".rc-tmp button"),function(b){b.onclick=function(){S.rt=RATE[b.getAttribute("data-r")];S.rate=S.rt;if(S.aud)S.aud.pause();stage(S.st,true);};});
       [].forEach.call(S.root.querySelectorAll(".rc-ans button"),function(b){b.onclick=function(){answer(b.getAttribute("data-a"));};});
-      note();paint();
+      blocks();note();paint();
       var f=S.root.querySelector(".rc-go");if(f&&st===4)f.focus();
     }
     function answer(a){
@@ -4435,9 +4459,8 @@ window.CORE=CORE;
       if(S.st===0){e=r.querySelector(".rc-fill");if(e)e.style.width=(clamp(t/S.total)*100)+"%";}
       if(S.st===1){
         e=r.querySelector(".rc-head");if(e)e.style.left=(clamp(t/S.total)*100)+"%";
-        var j=sg.k==="J"&&t<S.total,t1=r.querySelector(".rc-t1"),t2=r.querySelector(".rc-t2");
-        if(t1)t1.style.width=(j?clamp((f-.3)/.25)*100:0)+"%";
-        if(t2)t2.style.width=(j?clamp((f-.55)/.25)*100:0)+"%";
+        var j=sg.k==="J"&&t<S.total,tts=r.querySelectorAll(".rc-tt"),nT=tts.length;
+        [].forEach.call(tts,function(el2,ii){var a0=.3+.5*ii/nT,a1=.3+.5*(ii+1)/nT;el2.style.width=(j?clamp((f-a0)/(a1-a0))*100:0)+"%";});
         var tu=r.querySelector(".rc-turn"),rn=r.querySelector(".rc-rnd");
         if(tu){var fin=t>=S.total;tu.textContent=fin?"Goed gedaan":(sg.k==="H"?"Hij zegt het voor":"Jouw beurt");}
         if(rn)rn.textContent="Ronde "+(sg.r+1)+" van 3";
@@ -4464,11 +4487,11 @@ window.CORE=CORE;
       var cb=S.go,k=S.k;S=null;
       if(!silent&&cb)cb(k,"close");
     }
-    function btn(lid,k,cls,names,go){
-      if(!DATA[lid]||!DATA[lid].rules[k])return null;
-      var d=has(lid+"."+k),b=h("button","rc-open"+(d?" done":""),PLAY+'<span>'+(d?"Nog eens samen reciteren":"Samen reciteren met Dr. Ayman Suwaid")+'</span>');
+    function btn(lid,k,cls,names,go,ids){
+      if(!DATA[lid]||!DATA[lid][ids[k]])return null;
+      var d=has(lid+"."+ids[k]),b=h("button","rc-open"+(d?" done":""),PLAY+'<span>'+(d?"Nog eens samen reciteren":"Samen reciteren met Dr. Ayman Suwaid")+'</span>');
       b.type="button";
-      b.addEventListener("click",function(){open({lid:lid,k:k,cls:cls,names:names,go:go});});
+      b.addEventListener("click",function(){open({lid:lid,k:k,ids:ids,cls:cls,names:names,go:go});});
       return b;
     }
     return {btn:btn,has:has,open:open,close:close};
@@ -4532,7 +4555,7 @@ window.CORE=CORE;
       var ov="";var ip=s.querySelector(":scope>.intro");if(ip){ov=ip.outerHTML.replace("intro","rp-ov");ip.classList.add("rp-hd");}
       var h2=s.querySelector(":scope>h2");if(h2)h2.classList.add("rp-hd");
       var cn=s.querySelector(":scope>details.cnt-note"),cnh="";if(cn){cnh=cn.outerHTML;cn.classList.add("rp-hd");}
-      var LID=(view&&view.l&&view.l.id)||"",NM=arts.map(function(a){var q=a.querySelector(".rule-head h3");return q?q.textContent:"";});
+      var LID=(view&&view.l&&view.l.id)||"",IDS=arts.map(function(a){return a.id;}),NM=arts.map(function(a){var q=a.querySelector(".rule-head h3");return q?q.textContent:"";});
       var RS=arts.map(function(a,k){
         var h3=a.querySelector(".rule-head h3"),gl=a.querySelector(".rule-head .gloss"),ar=a.querySelector(".rule-head .ar"),body=a.querySelector(".rule-body");
         var R={n:h3?h3.textContent:"",sub:gl?gl.textContent:"",ar:ar?ar.textContent:"",ex:[],us:"",ovh:k===0?ov:"",why:"",warn:"",bron:""};
@@ -4555,7 +4578,7 @@ window.CORE=CORE;
         if(R.ovh&&R.us)R.us+=R.ovh;
         if(cnh&&R.bron)R.bron+=cnh;
         a.classList.add("rp-src");
-        var dbn=REC.btn(LID,k,pm?pm[0]:"",NM,function(){});if(dbn)a.appendChild(dbn);
+        var dbn=REC.btn(LID,k,pm?pm[0]:"",NM,function(){},IDS);if(dbn)a.appendChild(dbn);
         return R;
       });
       var rp=el("div","rp"+(pm?" "+pm[0]:""),'<div class="rp-sw" role="tablist" aria-label="Regels"></div><div class="rp-card"></div><div class="rp-exs"></div><div class="rp-rc"></div><div class="rp-tabs" role="tablist" aria-label="Onderdelen"></div><div class="rp-pn" role="tabpanel" tabindex="0"></div>');
@@ -4600,7 +4623,7 @@ window.CORE=CORE;
       }
       function paintRc(){
         var rc=rp.querySelector(".rp-rc");rc.innerHTML="";
-        var b=REC.btn(LID,ri,pm?pm[0]:"",NM,P.recGo);if(b)rc.appendChild(b);rc.hidden=!b;
+        var b=REC.btn(LID,ri,pm?pm[0]:"",NM,P.recGo,IDS);if(b)rc.appendChild(b);rc.hidden=!b;
       }
       function size(){
         var a=PG.avail(s,rp),need=0,vis=0;
