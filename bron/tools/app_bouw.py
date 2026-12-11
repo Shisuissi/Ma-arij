@@ -24,7 +24,7 @@ open(A+"/index.html","w",encoding="utf-8").write(s)
 for f in os.listdir(R+"/fonts"):shutil.copy(R+"/fonts/"+f,A+"/fonts/"+f)
 for f in ["icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"]:shutil.copy(R+"/assets/"+f,A+"/icons/"+f)
 man={"name":"Maʿārij, Arabisch en tajweed","short_name":"Maarij","description":"Arabisch en tajweed leren voor de Koran, stap voor stap.","lang":"nl","dir":"ltr",
- "start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#F6F0E1","theme_color":"#14224F","categories":["education"],
+ "start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#14224F","theme_color":"#14224F","categories":["education"],
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(A+"/manifest.webmanifest","w",encoding="utf-8").write(json.dumps(man,ensure_ascii=False,indent=1))
 ver=hashlib.sha256(s.encode("utf-8")).hexdigest()[:10]
