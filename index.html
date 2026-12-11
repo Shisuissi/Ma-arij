@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A1122" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1047,7 +1047,9 @@ body.lock{overflow:hidden}
 .sync-msg.good{color:var(--good)}.sync-msg.bad{color:var(--bad)}
 
 /* geen zijwaarts schuiven op telefoons */
-html,body{overflow-x:clip;max-width:100%}
+html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+html{touch-action:pan-y}
+.app,.mainc{overflow-x:clip;max-width:100%}
 .mh-head{overflow-x:clip}
 </style>
 
