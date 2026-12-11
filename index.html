@@ -694,6 +694,38 @@ body.lock{overflow:hidden}
 .bd>.nw{position:absolute;top:.5rem;right:.5rem;margin:0}
 .bd .bdg.on{filter:drop-shadow(0 3px 6px rgba(0,0,0,.2))}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 4rem);z-index:60;display:flex;align-items:center;gap:.8rem;width:min(24rem,92vw);padding:.7rem .8rem .7rem .7rem;border-radius:16px;background:#0F1B3F;color:#fff;border:1.5px solid #E8BC55;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:translate(-50%,-160%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),opacity .2s}
+.xps{margin:0 0 1rem;padding:.85rem 1rem .8rem;border-radius:16px;background:var(--sheet);border:1px solid var(--line)}
+.xps-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.xps-fl{display:inline-flex;align-items:center;gap:.35rem;font:700 .95rem var(--f-ui);color:var(--muted)}
+.xps-fl .fl{width:1.5rem;height:1.5rem}
+.xps-fl b{font:800 1.5rem/1 var(--f-head)}
+.xps-fl.lit{color:var(--gold)}
+.xps-fl.lit .fl{fill:var(--gold-soft);animation:flick 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.xps-lv{font:700 .9rem var(--f-ui);color:var(--muted)}
+.xps-lv b{font:800 1.3rem var(--f-head);color:var(--lapis);margin-left:.15rem}
+.xps-bar{height:.7rem;margin-top:.6rem;border-radius:99px;background:var(--tint);overflow:hidden}
+.xps-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lapis),var(--gold));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.xps-mid{margin-top:.3rem;font:600 .8rem var(--f-ui);color:var(--muted)}
+.xps-wk{display:flex;justify-content:space-between;margin-top:.7rem}
+.xps-wk .wd{display:flex;flex-direction:column;align-items:center;gap:.2rem;flex:1}
+.xps-wk .wd i{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:1.5px dashed var(--line);color:#fff}
+.xps-wk .wd.on i{background:var(--good);border:1.5px solid var(--good)}
+.xps-wk .wd.td i{border-style:solid;border-color:var(--gold)}
+.xps-wk .wd.on.td i{border-color:var(--good)}
+.xps-wk svg{width:1rem;height:1rem}
+.xps-wk small{font:700 .72rem var(--f-ui);color:var(--muted)}
+.xps-goal{margin:.65rem 0 0;font:700 .88rem var(--f-ui);color:var(--ink)}
+.xps-goal.ok{color:var(--good)}
+.xps-how{margin-top:.4rem;font:600 .82rem var(--f-ui);color:var(--muted)}
+.xps-how summary{cursor:pointer;padding:.2rem 0}
+.xps-how p{margin:.3rem 0 0;font:500 .82rem/1.45 var(--f-ui)}
+.xpf{position:fixed;z-index:70;transform:translate(-50%,-50%);pointer-events:none;padding:.15rem .6rem;border-radius:99px;background:var(--gold);color:#fff;font:800 .85rem var(--f-ui);box-shadow:0 4px 14px rgba(0,0,0,.25);animation:xpup 1.2s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes xpup{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}18%{opacity:1;transform:translate(-50%,-90%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(-3deg)}}
+.toast.xpn{top:calc(env(safe-area-inset-top) + 4rem)}
+.toast .xpn-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#E8BC55;color:#0F1B3F}
+.toast .xpn-ic .fl{width:1.7rem;height:1.7rem}
+@media (prefers-reduced-motion:reduce){.xps-fl.lit .fl{animation:none}.xps-bar i{transition:none}}
 .toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .toast .bdg{flex:none}
 .toast .tt{display:flex;flex-direction:column;flex:1;min-width:0}
@@ -1841,14 +1873,14 @@ window.CORE=CORE;
 
   /* ---------- voortgang (per apparaat) ---------- */
   var KEY="arabisch-route-v1";
-  function freshP(){return {done:{},skip:{},m:{},b:{},pfl:{},rp:0,vis:{},sn:{},bs:{},pq:{}};}
+  function freshP(){return {done:{},skip:{},m:{},b:{},pfl:{},rp:0,xp:0,dx:{},vis:{},sn:{},bs:{},pq:{}};}
   var P=freshP();
   try{
     var raw=localStorage.getItem(KEY);
     if(raw){var o=JSON.parse(raw);
       ALL.forEach(function(l){if(o&&o.done&&o.done[l.id]===true)P.done[l.id]=true;if(o&&o.skip&&o.skip[l.id]===true)P.skip[l.id]=true;});
       if(o&&o.m){ALL.forEach(function(l){var x=o.m[l.id];if(x&&typeof x.l==="number"&&typeof x.d==="number")P.m[l.id]={l:Math.max(0,Math.min(3,Math.round(x.l))),d:x.d};});}
-      if(o){["b","pfl","vis","sn","bs","pq"].forEach(function(k){if(o[k]&&typeof o[k]==="object"){Object.keys(o[k]).slice(0,200).forEach(function(id){var v=o[k][id];if(typeof v==="number"||v===true)P[k][id]=v;});}});if(typeof o.rp==="number"&&isFinite(o.rp))P.rp=Math.max(0,Math.floor(o.rp));}
+      if(o){["b","pfl","vis","sn","bs","pq"].forEach(function(k){if(o[k]&&typeof o[k]==="object"){Object.keys(o[k]).slice(0,200).forEach(function(id){var v=o[k][id];if(typeof v==="number"||v===true)P[k][id]=v;});}});if(typeof o.rp==="number"&&isFinite(o.rp))P.rp=Math.max(0,Math.floor(o.rp));if(typeof o.xp==="number"&&isFinite(o.xp))P.xp=Math.max(0,Math.floor(o.xp));if(o.dx&&typeof o.dx==="object"){Object.keys(o.dx).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k);}).sort().slice(-90).forEach(function(k){var v=o.dx[k];if(typeof v==="number"&&isFinite(v))P.dx[k]=Math.max(0,Math.floor(v));});}}
       if(o&&o.skip&&o.skip.l1===true&&o.skip.l2===true){["l1b","l1c","l1d","l1e","l1f"].forEach(function(k){if(!P.done[k])P.skip[k]=true;});}
       if(o&&o.skip&&o.skip.l1===true&&o.skip.l2===true&&o.skip.l3===true&&o.skip.l4===true){["l5","l6","l7","l8","l9"].forEach(function(k){if(!P.done[k])P.skip[k]=true;});}
     }
@@ -1857,7 +1889,7 @@ window.CORE=CORE;
   function passed(l){return !!(P.done[l.id]||P.skip[l.id]);}
   function isOpen(i){return i===0||passed(ALL[i-1]);}
   function frontier(){for(var i=0;i<ALL.length;i++){if(!passed(ALL[i]))return i;}return -1;}
-  function complete(id){var first=!P.done[id];if(first)JUSTDONE=id;P.done[id]=true;delete P.skip[id];save();if(first)setTimeout(function(){celebrate(id);},reduced()?300:1300);}
+  function complete(id){var first=!P.done[id];if(first)JUSTDONE=id;P.done[id]=true;delete P.skip[id];save();if(first)addXP(50,null);if(first)setTimeout(function(){celebrate(id);},reduced()?300:1300);}
   function skip(id){if(!P.done[id])P.skip[id]=true;save();}
   function unskip(id){delete P.skip[id];save();}
   function phCount(pi){var c=0;PHASES[pi].ls.forEach(function(l){if(passed(l))c++;});return c;}
@@ -2126,6 +2158,8 @@ window.CORE=CORE;
       });
     });
     if(typeof q.rp==="number"&&isFinite(q.rp))P.rp=Math.max(P.rp||0,Math.floor(q.rp));
+    if(typeof q.xp==="number"&&isFinite(q.xp))P.xp=Math.max(P.xp||0,Math.floor(q.xp));
+    if(q.dx&&typeof q.dx==="object"){Object.keys(q.dx).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k);}).sort().slice(-90).forEach(function(k){var v=q.dx[k];if(typeof v==="number"&&isFinite(v))P.dx[k]=Math.max(P.dx[k]||0,Math.floor(v));});}
     ALL.forEach(function(l){if(P.done[l.id])after++;});
     save();return after-before;
   }
@@ -2178,9 +2212,67 @@ window.CORE=CORE;
     }
     b.appendChild(h);setTimeout(function(){if(h.parentNode)h.parentNode.removeChild(h);},900);
   }
+
+  /* ---------- XP, niveaus en dagreeks (alleen op dit apparaat, met de rest van je voortgang) ---------- */
+  var DGOAL=40;
+  function dstr(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+  function dayXP(off){var d=new Date();d.setDate(d.getDate()-off);return (P.dx&&P.dx[dstr(d)])||0;}
+  function streakN(){var n=0,i=dayXP(0)>=DGOAL?0:1;while(i<400&&dayXP(i)>=DGOAL){n++;i++;}return n;}
+  function cumXP(n){return 30*n*(n-1);}
+  function lvOf(x){var n=1;while(cumXP(n+1)<=x)n++;return n;}
+  var FLAME='<svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.6 5 5.2 5 10a5 5 0 0 1-10 0c0-2 .9-3.2 2-4.2 0 1.8.8 2.7 1.8 2.9C10.4 8.6 10.6 5.6 12 3z"/></svg>';
+  function floatXP(anchor,n){
+    if(reduced()||!anchor||!anchor.getBoundingClientRect)return;
+    var r=anchor.getBoundingClientRect(),s=document.createElement("span");
+    s.className="xpf";s.textContent="+"+n+" XP";s.setAttribute("aria-hidden","true");
+    s.style.left=Math.round(r.left+Math.min(r.width,260)/2)+"px";s.style.top=Math.round(r.top+r.height/2)+"px";
+    document.body.appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},1300);
+  }
+  var note2T=null;
+  function note2(kick,line,sound){
+    var t=$("toast2");if(!t){t=el("div","toast xpn");t.id="toast2";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);}
+    var wait=($("toast")&&/show/.test($("toast").className))?2600:0;
+    setTimeout(function(){
+      t.innerHTML='<span class="xpn-ic">'+FLAME+'</span><span class="tt"><b>'+kick+'</b><small>'+line+'</small></span>';
+      t.className="toast xpn show";chime(sound||"win");confetti(t,16);
+      try{if(navigator.vibrate)navigator.vibrate([20,40,40]);}catch(e){}
+      clearTimeout(note2T);note2T=setTimeout(function(){t.className="toast xpn";},3600);
+    },wait);
+  }
+  function addXP(n,anchor){
+    if(!(n>0))return;
+    var lv0=lvOf(P.xp||0),t0=dayXP(0),k=dstr(new Date());
+    P.xp=(P.xp||0)+n;P.dx[k]=t0+n;
+    var ks=Object.keys(P.dx).sort();if(ks.length>90)ks.slice(0,ks.length-90).forEach(function(x){delete P.dx[x];});
+    save();floatXP(anchor,n);
+    var lv1=lvOf(P.xp);
+    if(t0<DGOAL&&P.dx[k]>=DGOAL){var s=streakN();note2("Dagdoel gehaald",s>1?s+" dagen op rij":"Je reeks begint vandaag","unlock");}
+    else if(lv1>lv0){note2("Nieuw niveau","Niveau "+lv1+" bereikt","win");}
+    evalBadges();
+  }
+  function xpStrip(){
+    var x=P.xp||0,n=lvOf(x),a=cumXP(n),b=cumXP(n+1),pc=Math.round((x-a)/(b-a)*100),s=streakN(),t=dayXP(0),got=t>=DGOAL;
+    var d=el("section","xps");d.setAttribute("aria-label","Jouw voortgang vandaag");
+    var wk="";
+    for(var i=6;i>=0;i--){
+      var dt=new Date();dt.setDate(dt.getDate()-i);
+      var on=dayXP(i)>=DGOAL,lab="";
+      try{lab=dt.toLocaleDateString("nl-NL",{weekday:"short"}).replace(".","").charAt(0).toUpperCase();}catch(er){}
+      wk+='<span class="wd'+(on?" on":"")+(i===0?" td":"")+'"><i>'+(on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+'</i><small aria-hidden="true">'+lab+'</small></span>';
+    }
+    d.innerHTML='<div class="xps-top"><span class="xps-fl'+(s>0?" lit":"")+'">'+FLAME+'<b>'+s+'</b><span>'+(s===1?"dag":"dagen")+' op rij</span></span>'
+      +'<span class="xps-lv">Niveau <b>'+n+'</b></span></div>'
+      +'<div class="xps-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'" aria-label="Voortgang naar niveau '+(n+1)+'"><i style="width:0"></i></div>'
+      +'<div class="xps-mid"><span>'+(x-a)+' van '+(b-a)+' XP naar niveau '+(n+1)+'</span></div>'
+      +'<div class="xps-wk" role="img" aria-label="Afgelopen zeven dagen, een vinkje is een gehaald dagdoel">'+wk+'</div>'
+      +'<p class="xps-goal'+(got?" ok":"")+'">'+(got?"Dagdoel gehaald. Alles wat je nu nog doet is extra.":"Dagdoel: nog "+(DGOAL-t)+" XP voor vandaag.")+'</p>'
+      +'<details class="xps-how"><summary>Hoe werkt dit?</summary><p>Een goed antwoord geeft 10 XP, met een reeks goede antwoorden tot 15. Een les afronden geeft 50, een foutloze check 25 extra en een opfrisser 20. Haal je op een dag '+DGOAL+' XP, dan telt die dag voor je reeks.</p></details>';
+    setTimeout(function(){var f=d.querySelector(".xps-bar i");if(f)f.style.width=Math.max(3,pc)+"%";},60);
+    return d;
+  }
   function cheer(b,ok){
     if(!ok){STREAK=0;return;}
-    STREAK++;b.classList.add("hit");burst(b);chime("ok");
+    STREAK++;b.classList.add("hit");burst(b);chime("ok");addXP(STREAK>=5?15:(STREAK>=3?12:10),b);
     try{if(navigator.vibrate)navigator.vibrate(18);}catch(e){}
   }
   function countUp(sp,from,to,sfx){
@@ -2403,7 +2495,7 @@ window.CORE=CORE;
         var li=el("li",null,"<strong>"+l.t+"</strong> "+pipsHtml(nl)+" <span>"+MN[old]+(nl===old?" blijft":" wordt")+" "+MN[nl].toLowerCase()+(nl>old?" ↑":(nl<old?" ↓":""))+"</span>");
         ul.appendChild(li);
       });
-      P.rp=(P.rp||0)+1;save();
+      P.rp=(P.rp||0)+1;save();addXP(20,null);
       box.appendChild(ul);
       if(missed.length){
         var h=el("h3",null,"Nog even lezen");h.style.marginTop="1.2rem";box.appendChild(h);
@@ -2629,6 +2721,12 @@ window.CORE=CORE;
     {id:"b_plgoud",n:"Gouden voorwerp",tier:"goud",g:"star",h:"Haal bij een prophetenles alle vragen goed.",ok:function(){return pqCount(3)>=1;}},
     {id:"b_pl5",n:"Vijf beheerst",tier:"zilver",g:"arch",t:"5×",h:"Haal vijf prophetenlessen.",ok:function(){return pqCount(2)>=5;}},
     {id:"b_pl25",n:"Alle profeten",tier:"goud",t:String(PROPH.length),h:"Haal alle prophetenlessen in het museum.",ok:function(){return pqCount(2)>=PROPH.length;}},
+    {id:"b_doel",n:"Dagdoel",tier:"brons",g:"check",h:"Haal een dagdoel van 40 XP.",ok:function(){return Object.keys(P.dx||{}).some(function(k){return P.dx[k]>=DGOAL;});}},
+    {id:"b_dag3",n:"Drie dagen",tier:"brons",g:"star",t:"3 d",h:"Haal drie dagen op rij je dagdoel.",ok:function(){return streakN()>=3;}},
+    {id:"b_dag7",n:"Een week",tier:"zilver",g:"star",t:"7 d",h:"Haal zeven dagen op rij je dagdoel.",ok:function(){return streakN()>=7;}},
+    {id:"b_dag30",n:"Dertig dagen",tier:"goud",g:"star",t:"30 d",h:"Haal dertig dagen op rij je dagdoel.",ok:function(){return streakN()>=30;}},
+    {id:"b_niv5",n:"Niveau 5",tier:"zilver",t:"5",h:"Bereik niveau 5.",ok:function(){return lvOf(P.xp||0)>=5;}},
+    {id:"b_niv10",n:"Niveau 10",tier:"goud",t:"10",h:"Bereik niveau 10.",ok:function(){return lvOf(P.xp||0)>=10;}},
     {id:"b_l10",n:"Tien lessen",tier:"zilver",t:"10",h:"Rond tien lessen af.",ok:nLessons(10)},
     {id:"b_half",n:"Halverwege",tier:"goud",g:"star",h:"Rond de helft van de route af.",ok:function(){return doneCount()>=Math.ceil(ALL.length/2);}},
     {id:"b_alles",n:"De hele route",tier:"goud",ar:String(ALL.length).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(d);}),h:"Rond alle lessen af.",ok:function(){return doneCount()>=ALL.length;}}
@@ -2677,7 +2775,7 @@ window.CORE=CORE;
     clearTimeout(toastT);toastT=setTimeout(function(){t.className="toast";},5200);
   }
   function badgesAfter(id,perfect){
-    if(perfect){P.pfl[id]=1;save();}
+    if(perfect){if(!P.pfl[id])addXP(25,null);P.pfl[id]=1;save();}
     evalBadges();
   }
 
@@ -3026,7 +3124,7 @@ window.CORE=CORE;
     }
     c.appendChild(el("p","mh-tot",nDone+" van "+ALL.length+" lessen afgerond"));
     var br=document.querySelector("#boost .brow");if(br){br.classList.add("in-card");c.insertBefore(br,c.querySelector(".mh-tot"));}
-    hero.appendChild(c);
+    hero.appendChild(xpStrip());hero.appendChild(c);
     var rb=mr.querySelector("b");countUp(rb,0,pct,"%");
     [].slice.call(document.querySelectorAll("#boost .cu")).forEach(function(sp){countUp(sp,0,parseInt(sp.textContent,10));});
 
