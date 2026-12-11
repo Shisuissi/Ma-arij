@@ -1072,6 +1072,16 @@ html{touch-action:pan-y}
 @keyframes spIn{from{opacity:0}to{opacity:1}}
 @keyframes spOut{from{opacity:1}to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash.sp-end{animation:none;opacity:0}}
+
+  .bron-lead{margin:.9rem 0 .2rem;padding:.7rem .9rem;border:1px solid var(--line,#d9ceb4);border-inline-start:4px solid var(--gold,#b8892b);border-radius:10px;background:var(--sheet,#fffdf6);font-size:.86rem;line-height:1.5;color:var(--muted)}
+  .bron-lead b{color:var(--ink,#14224f)}
+  .bron-lead span{display:block;margin-top:.25rem;opacity:.85}
+  .bron{margin-top:1rem;padding:.65rem .85rem;border-top:1px dashed var(--line,#d9ceb4);font-size:.8rem;line-height:1.5;color:var(--muted)}
+  .bron p{margin:.25rem 0}
+  .bron b{color:var(--ink,#14224f)}
+  .bron a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .bron .bw{opacity:.8;font-style:italic}
+  .bron bdi{font-size:1.1em}
 </style>
 
 </head>
@@ -2884,7 +2894,7 @@ footer.src p+p{margin-top:.5rem}
     else{
       var isN=view.l.id==="nun";
       $("lesson-nun").hidden=!isN;$("lesson-dyn").hidden=isN;
-      if(isN){updateNext();}else if(dynFor!==view.l.id){renderDyn(view.l);}
+      if(isN){updateNext();bronPass($("lesson-nun"),"nun");}else if(dynFor!==view.l.id){renderDyn(view.l);}
       document.title=view.l.t;
     }
     renderOutline();renderCrumbs();
@@ -3189,6 +3199,30 @@ footer.src p+p{margin-top:.5rem}
       box.appendChild(link("btn ghost","Terug naar fase "+(l.ph+1),"#/fase/"+PHASES[l.ph].id));
     }
   }
+  /* bronnen: bovenaan de les de leidende bron, onder elke regel de bron van dat stuk met de Koranverzen van de voorbeelden */
+  function bronEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function bronLink(r){var p=r.split(":");return '<a href="https://quran.com/'+p[0]+'/'+p[1]+'" target="_blank" rel="noopener noreferrer">'+r+'</a>';}
+  function bronPass(root,id){
+    var B=window.CORE&&window.CORE.bron,L=B&&B.lessons&&B.lessons[id];if(!root||!L)return;
+    if(!root.querySelector(".bron-lead")){
+      var hd=root.querySelector(".lh");
+      if(hd){var a=el("aside","bron-lead",'<b>Leidende bron.</b> '+wa(bronEsc(L.lead))+' <span>'+bronEsc(B.docent)+'</span>');hd.parentNode.insertBefore(a,hd.nextSibling);}
+    }
+    root.querySelectorAll("article.rule[id]").forEach(function(ar){
+      if(ar.querySelector(".bron"))return;
+      var e=L.a[ar.id],body=ar.querySelector(".rule-body");if(!e||!body)return;
+      var h='<p><b>Bron.</b> '+wa(bronEsc(e.s))+'</p>';
+      var q=[];
+      (e.r||[]).forEach(function(r){q.push(bronLink(r));});
+      var qs=q.length?'<b>Koran.</b> '+q.join(", ")+'. ':'';
+      var xs=(e.x||[]).map(function(x){
+        return '<bdi class="arl" lang="ar">'+x[0]+'</bdi> '+(x[2]>x[1].length?'komt vaker voor, bijvoorbeeld in ':'in ')+x[1].map(bronLink).join(", ");
+      });
+      if(qs||xs.length){h+='<p class="bq">'+qs+(xs.length?'<b>Voorbeelden in de Koran.</b> '+xs.join("; ")+'.':'')+'</p>';}
+      h+='<p class="bw">'+bronEsc(B.waarom)+'</p>';
+      body.appendChild(el("div","bron",h));
+    });
+  }
   function renderDyn(l){
     var S=LS[l.id];dynFor=l.id;
     STEPS=["x1","x2","x3","x4","x5"];NAMES=S.names;railNames(S.names);railReset();
@@ -3211,6 +3245,7 @@ footer.src p+p{margin-top:.5rem}
       +'<div class="stage" id="dcheck" aria-live="polite"></div><div class="next"><h3>Hierna</h3><p id="dnextp"></p><div id="dnextc" style="margin-top:.8rem"></div></div></section>'
       +'<footer class="src"><details><summary>Bronnen en kanttekeningen</summary>'+S.src+'</details></footer>';
     var cb=carryBox(l);if(cb){var hd=root.querySelector("#x1 .lh");if(hd)hd.parentNode.insertBefore(cb,hd.nextSibling);}
+    bronPass(root,l.id);
     addNav(STEPS,S.names);
     if(S.map)buildMap($("dmap"),S.map);
     runPractice(S,l);runCheck(S,l);dynNext(l);
