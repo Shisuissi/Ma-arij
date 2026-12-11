@@ -1045,6 +1045,10 @@ body.lock{overflow:hidden}
 .mh-sync .sync-h{margin-top:1.2rem}
 .sync-msg{min-height:1.4rem;margin:.4rem 0 0;font:600 .92rem var(--f-ui);color:var(--muted);text-align:center}
 .sync-msg.good{color:var(--good)}.sync-msg.bad{color:var(--bad)}
+
+/* geen zijwaarts schuiven op telefoons */
+html,body{overflow-x:clip;max-width:100%}
+.mh-head{overflow-x:clip}
 </style>
 
 </head>
