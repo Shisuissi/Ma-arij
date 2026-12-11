@@ -5,7 +5,7 @@ Gebruik: python3 -I tools/bron_bouw.py <pad naar quran.json>   (quran.json uit h
 import re,sys,json,os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,R+"/tools")
-from bron_spec import LES,WAAROM,DOC
+from bron_spec import LES,WAAROM,DOC,LEGENDA
 qpath=sys.argv[1]
 Q=json.load(open(qpath,encoding="utf-8"))
 MARK=re.compile(r'[ً-ٰٟۖ-ۭـ࣓-ࣿ]')
@@ -38,11 +38,14 @@ for m in re.finditer(r'<article class="rule" id="([^"]+)">(.*?)</article>',s,re.
         print("GEEN SPEC",les,m.group(1));continue
     b=m.group(2)
     sp=LES[les]
-    L=out["lessons"].setdefault(les,{"lead":sp["lead"],"a":{}})
-    txt=sp["base"]
-    ex=(sp.get("extra") or {}).get(m.group(1))
+    L=out["lessons"].setdefault(les,{"lead":sp["lead"],"st":sp["st"],"ok":sp["ok"],"open":sp["open"],"a":{}})
+    txt=sp["ok"]
+    ex=(sp.get("ax") or {}).get(m.group(1))
     if ex:txt+=" "+ex
     ent={"s":txt}
+    ao=(sp.get("ao") or {}).get(m.group(1))
+    if ao:ent["o"]=ao
+    elif sp["st"]=="o":ent["o"]="Dit stuk is niet bevestigd met een sterke bron. Laat het door je docent nakijken."
     verz=[]
     # verwijzingen die al in de bijschriften staan
     for cap in re.findall(r'<p class="cap">(.*?)</p>',b):
@@ -71,7 +74,7 @@ for m in re.finditer(r'<article class="rule" id="([^"]+)">(.*?)</article>',s,re.
     L["a"][m.group(1)]=ent
 js=json.dumps(out,ensure_ascii=False,separators=(",",":"))
 c=open(R+"/content/core.js",encoding="utf-8").read()
-blk="/*BRON-START*/\nCORE.bron="+js+";\nCORE.bron.waarom="+json.dumps(WAAROM,ensure_ascii=False)+";CORE.bron.docent="+json.dumps(DOC,ensure_ascii=False)+";\n/*BRON-END*/\n"
+blk="/*BRON-START*/\nCORE.bron="+js+";\nCORE.bron.waarom="+json.dumps(WAAROM,ensure_ascii=False)+";CORE.bron.docent="+json.dumps(DOC,ensure_ascii=False)+";CORE.bron.legenda="+json.dumps(LEGENDA,ensure_ascii=False)+";\n/*BRON-END*/\n"
 if "/*BRON-START*/" in c:
     c=re.sub(r'/\*BRON-START\*/.*?/\*BRON-END\*/\n',lambda m:blk,c,flags=re.S)
 else:

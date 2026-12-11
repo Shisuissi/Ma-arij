@@ -1081,6 +1081,12 @@ html{touch-action:pan-y}
   .bron b{color:var(--ink,#14224f)}
   .bron a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .bron .bw{opacity:.8;font-style:italic}
+  .bron .bo{margin-top:.35rem;padding:.35rem .55rem;border-inline-start:3px solid var(--gold,#b8892b);background:rgba(184,137,43,.08);border-radius:6px}
+  .bron-lead .bst{margin-top:.4rem}
+  .bron-lead .bst-s b{color:#1f6b3a}
+  .bron-lead .bst-d b{color:#8a5a00}
+  .bron-lead .bst-o b{color:#a02f2f}
+  .bron-lead .bst-z b{color:var(--ink,#14224f)}
   .bron bdi{font-size:1.1em}
 </style>
 
@@ -1475,7 +1481,7 @@ footer.src p+p{margin-top:.5rem}
 </style>
 <footer class="src">
   <details><summary>Bronnen en kanttekeningen</summary>
-  <p><strong>Bronnen.</strong> Koranteksten: Quran.com (Uthmani). Tanwīn staat hier met gewone tekens, controleer altijd tegen je mushaf. De indeling van de letters en de namen van de regels volgen de gangbare tajweedleer, onder meer de Muqaddima van al-Jazarī. De uitleg van het waarom is samengesteld uit tajweedonderwijs en nog niet door een docent nagekeken.</p>
+  <p id="nun-foot"></p>
   <p>Lees verzen altijd met vertaling en tafsir via de links. Uitspraak, de lengte van de ghunna en correctie van je recitatie leer je van een docent.</p>
 </details>
 </footer>
@@ -3202,11 +3208,24 @@ footer.src p+p{margin-top:.5rem}
   /* bronnen: bovenaan de les de leidende bron, onder elke regel de bron van dat stuk met de Koranverzen van de voorbeelden */
   function bronEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
   function bronLink(r){var p=r.split(":");return '<a href="https://quran.com/'+p[0]+'/'+p[1]+'" target="_blank" rel="noopener noreferrer">'+r+'</a>';}
+  var BST={s:"Bevestigd met een klassieke tekst",d:"Gedeeltelijk bevestigd",o:"Nog niet bevestigd met een sterke bron",z:"Schriftkunde, na te kijken in je mushaf"};
+  /* onderaan de les: alleen de nieuwe bronnen; het oude bronnenstuk (de eerste alinea) vervalt */
+  function bronFoot(id,src){
+    var B=window.CORE&&window.CORE.bron,L=B&&B.lessons&&B.lessons[id];if(!L)return src;
+    var rest=String(src).replace(/^\s*<p>[\s\S]*?<\/p>/,"").replace(/<p>(?:(?!<\/p>)[\s\S])*?(?:volgt de|volgen de|gangbare|Bronnen\.)(?:(?!<\/p>)[\s\S])*?<\/p>/g,"");
+    var h='<p><strong>Bronnen en betrouwbaarheid.</strong> <em>'+bronEsc(BST[L.st])+'.</em> '+wa(bronEsc(L.lead))+'</p>'
+      +'<p><strong>Bevestigd.</strong> '+wa(bronEsc(L.ok))+'</p>'
+      +'<p><strong>Niet bevestigd.</strong> '+wa(bronEsc(L.open))+'</p>'
+      +'<p class="small">'+bronEsc(B.legenda)+'</p>';
+    return h+rest;
+  }
   function bronPass(root,id){
     var B=window.CORE&&window.CORE.bron,L=B&&B.lessons&&B.lessons[id];if(!root||!L)return;
+    var nf=root.querySelector("#nun-foot");
+    if(nf&&id==="nun"){nf.insertAdjacentHTML("afterend",bronFoot("nun","<p></p>"));nf.remove();}
     if(!root.querySelector(".bron-lead")){
       var hd=root.querySelector(".lh");
-      if(hd){var a=el("aside","bron-lead",'<b>Leidende bron.</b> '+wa(bronEsc(L.lead))+' <span>'+bronEsc(B.docent)+'</span>');hd.parentNode.insertBefore(a,hd.nextSibling);}
+      if(hd){var a=el("aside","bron-lead",'<b>Leidende bron.</b> '+wa(bronEsc(L.lead))+' <span class="bst bst-'+L.st+'"><b>'+bronEsc(BST[L.st]||"")+'.</b> '+wa(bronEsc(L.ok))+'</span><span>'+bronEsc(B.docent)+'</span>');hd.parentNode.insertBefore(a,hd.nextSibling);}
     }
     root.querySelectorAll("article.rule[id]").forEach(function(ar){
       if(ar.querySelector(".bron"))return;
@@ -3219,6 +3238,7 @@ footer.src p+p{margin-top:.5rem}
         return '<bdi class="arl" lang="ar">'+x[0]+'</bdi> '+(x[2]>x[1].length?'komt vaker voor, bijvoorbeeld in ':'in ')+x[1].map(bronLink).join(", ");
       });
       if(qs||xs.length){h+='<p class="bq">'+qs+(xs.length?'<b>Voorbeelden in de Koran.</b> '+xs.join("; ")+'.':'')+'</p>';}
+      if(e.o)h+='<p class="bo"><b>Niet bevestigd.</b> '+wa(bronEsc(e.o))+'</p>';
       h+='<p class="bw">'+bronEsc(B.waarom)+'</p>';
       body.appendChild(el("div","bron",h));
     });
@@ -3243,7 +3263,7 @@ footer.src p+p{margin-top:.5rem}
       +'<section class="step" id="x4"><h2>'+S.practice.h+'</h2><p class="intro">'+S.practice.intro+'</p><div class="stage" id="dprac" aria-live="polite"></div></section>'
       +'<section class="step" id="x5"><h2>Begrijp je het waarom?</h2><p class="intro">Vijf vragen over de logica en niet over stampwerk. Ongeveer vijf minuten.</p>'
       +'<div class="stage" id="dcheck" aria-live="polite"></div><div class="next"><h3>Hierna</h3><p id="dnextp"></p><div id="dnextc" style="margin-top:.8rem"></div></div></section>'
-      +'<footer class="src"><details><summary>Bronnen en kanttekeningen</summary>'+S.src+'</details></footer>';
+      +'<footer class="src"><details><summary>Bronnen en kanttekeningen</summary>'+bronFoot(l.id,S.src)+'</details></footer>';
     var cb=carryBox(l);if(cb){var hd=root.querySelector("#x1 .lh");if(hd)hd.parentNode.insertBefore(cb,hd.nextSibling);}
     bronPass(root,l.id);
     addNav(STEPS,S.names);
@@ -3547,7 +3567,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
 
   <details class="cnt-note">
     <summary>Waarom tellen geleerden verschillend?</summary>
-    <p>Meestal worden 17 punten geteld, zoals Al-Khalīl en Ibn al-Jazarī doen. Sibawayh en ash-Shāṭibī komen op 16, omdat zij het jawf niet als eigen punt tellen. Anderen komen op 14: zij laten het jawf ook weg en laten ل, ن en ر samenvallen in één punt. Deze route volgt de 17.</p>
+    <p>Ibn al-Jazarī telt 17 punten. Andere geleerden tellen anders. Wie hoeveel telt, heb ik niet met een sterke bron bevestigd en laat ik aan je docent. Deze route volgt de 17 van Ibn al-Jazarī.</p>
   </details>
 `,
     practice:{
@@ -3760,7 +3780,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
     },
     src:`
   <p><strong>Bronnen.</strong> De drie regels (ikhfāʾ, idghām en iẓhār shafawī) volgen de gangbare tajweedhandboeken voor Ḥafṣ ʿan ʿĀṣim, zoals uitgelegd door Al-Dirassa Institute, de Iqra Network, surahquran.com en islam.wiki, en in het tajweedcurriculum van de Muslim Association of Canada. De voorbeelden uit de video komen van Arabic 101. Koranteksten: Quran.com (Uthmani). Controleer ze altijd tegen je mushaf.</p>
-  <p>Over de uitspraak voor de ب bestaat verschil: de meerderheid kiest voor ikhfāʾ met ghunna, enkele geleerden voor een heldere mīm. De uitleg van de afstand en de plek is een didactische keuze van deze route. Deze les is een concept en moet nog door een docent worden nagekeken.</p>
+  <p>De Tuḥfa kiest ikhfāʾ bij de ب. De uitleg van de afstand en de plek is een didactische keuze van deze route. Deze les is een concept en moet nog door een docent worden nagekeken.</p>
 `
   };
 
@@ -4882,7 +4902,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       </ol>
       <div class="vf"><p class="ar" lang="ar"><u>كَتَبَ</u></p><p class="cap">kataba, hij schreef · drie keer fatḥa: ka-ta-ba</p></div>
       <div class="vf"><p class="ar" lang="ar"><u>كُتُب</u></p><p class="cap">kutub, boeken · ḍamma op de ك en de ت</p></div>
-      <div class="why"><h4>Waarom deze tekens</h4><p>Volgens de overlevering liet Abū al-Aswād al-Duʾalī eerst gekleurde stippen zetten om de klinkers te tonen: boven voor a, onder voor i en naast de letter voor oe. Later verving al-Khalīl ibn Aḥmad die stippen door kleine letters: een kleine alif voor a, een kleine yā' voor i en een kleine wāw voor oe. Zo zijn de tekens ontstaan die je nu ziet. Ze lijken daarom op de letters ا ي و, die je in de volgende les als lange klinkers leert.</p></div>
+      <div class="why"><h4>Waarom deze tekens</h4><p>De letters schrijven de medeklinkers. De klinkers staan als kleine tekens bij de letter, zodat je ook een tekst leest die je nog niet kent. De tekens horen bij dezelfde klanken als de letters ا ي و, die je in de volgende les als lange klinkers leert. Hoe de tekens zijn ontstaan laat ik hier open, omdat ik dat niet met een sterke bron heb bevestigd.</p></div>
     </div>
   </article>
 
@@ -4925,12 +4945,12 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
           "De letters geven alleen de klank van de naam, dus de tekens zijn alleen versiering bij het lezen",
           "De letters geven vooral medeklinkers, dus de tekens laten zien welke letter je moet overslaan"],
        c:1,e:"De letters schrijven de medeklinkers. De klinkers staan als kleine tekens bij de letter, zodat je het woord goed kunt lezen."},
-      {p:"Hoe zijn de tekens fatḥa, kasra en ḍamma volgens de overlevering ontstaan?",
-       a:"Als kleine versies van de letters ا, ي en و, die al-Khalīl ibn Aḥmad in plaats van stippen koos",
-       w:["Als kleine versies van de letters ب, ت en ث, die al-Khalīl ibn Aḥmad in plaats van stippen koos",
-          "Als kleine versies van de letters ا, ي en و, die Abū al-Aswād al-Duʾalī als eerste invoerde",
-          "Als gekleurde stippen die door al-Khalīl ibn Aḥmad zijn bedacht en daarna nooit meer veranderden"],
-       c:0,e:"Abū al-Aswād gebruikte volgens de overlevering stippen. Al-Khalīl verving ze door kleine letters: een kleine alif, yā' en wāw. Daarom lijken de tekens op die letters."},
+      {p:"Welke korte klinker hoort bij de ḍamma, en welke bij de kasra?",
+       a:"De ḍamma geeft een oe-klank en de kasra geeft een i-klank bij de letter",
+       w:["De ḍamma geeft een i-klank en de kasra geeft een oe-klank bij de letter",
+          "De ḍamma geeft een a-klank en de kasra geeft een i-klank bij de letter",
+          "De ḍamma geeft een oe-klank en de kasra geeft een a-klank bij de letter"],
+       c:0,e:"De fatḥa geeft de a, de kasra de i en de ḍamma de oe. Ze horen bij dezelfde klanken als de lange klinkers ا, ي en و."},
       {p:"Wat betekent een sukūn op een letter?",
        a:"De letter krijgt geen klinker en wordt direct met de volgende letter doorgelezen",
        w:["De letter krijgt een extra lange klinker en wordt in het woord langer uitgesproken",
@@ -5202,7 +5222,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       <p>Een letter met een shadda leest als twee dezelfde letters achter elkaar. De eerste heeft geen klinker, de tweede wel. رَبَّنَا is dus rab-ba-nā.</p>
       <div class="vf"><p class="ar" lang="ar">رَ<u>بَّ</u>نَا</p><p class="cap">rabbanā, onze Heer · de ب klinkt twee keer</p></div>
       <div class="vf"><p class="ar" lang="ar">ثُ<u>مَّ</u></p><p class="cap">thumma, daarna · de م klinkt twee keer</p></div>
-      <div class="why"><h4>Waarom twee keer</h4><p>Het teken lijkt op een kleine w, en volgens de overlevering is het ook een klein letterteken: een kleine sīn, de eerste letter van het woord شَدَّة. De naam betekent sterkte. De letter klinkt sterker doordat je haar langer vasthoudt.</p></div>
+      <div class="why"><h4>Waarom twee keer</h4><p>Het teken lijkt op een kleine w. De naam شَدَّة betekent sterkte. De letter klinkt sterker doordat je haar langer vasthoudt.</p></div>
     </div>
   </article>
 
@@ -5293,7 +5313,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
     ]),
     idea:'<h2>Het idee: een klein teken met veel vormen</h2><p class="intro">De hamza is een medeklinker en heeft geen vaste vorm. Ze zit op de letter die bij haar klinker past. Tik op een knop om te horen hoe het klinkt.</p>'
       +sdefs([
-        ["ء","Hamza","Een kleine kop, afgeleid van de ʿayn. Een korte stop in de keel. Alleen of op een drager."],
+        ["ء","Hamza","Een klein teken met een kopje. Een korte stop in de keel. Alleen of op een drager."],
         ["أ إ","Hamza op een alif","Boven de alif bij een fatḥa of ḍamma. Onder de alif bij een kasra."],
         ["ؤ","Hamza op een wāw","Een wāw met een hamza erop. Hoort bij een ḍamma."],
         ["ئ","Hamza op een yā'","Een yā' zonder puntjes, met een hamza erop. Hoort bij een kasra."],
@@ -5312,7 +5332,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
     <div class="rule-body">
       <p>De hamza is een korte stop in de keel. Zeg \"zee-eend\" en voel hoe je keel even sluit voor de e van \"eend\". Dat is de hamza. Ze is een medeklinker en krijgt, net als andere letters, een klinker of een sukūn.</p>
       <div class="vf"><p class="ar" lang="ar"><u>أَ</u>حْمَد</p><p class="cap">aḥmad · een alif met hamza aan het begin van een woord</p></div>
-      <div class="why"><h4>Waarom zo'n klein teken</h4><p>De hamza is een kleine kop, afgeleid van de ʿayn. De ʿayn en de hamza komen allebei uit de keel. Een alif met hamza aan het begin laat zien dat het woord met de keelstop begint, en dat de alif dus niet alleen een klinker is.</p></div>
+      <div class="why"><h4>Waarom zo'n klein teken</h4><p>De hamza is een klein teken met een kopje. De ʿayn en de hamza komen allebei uit de keel. Een alif met hamza aan het begin laat zien dat het woord met de keelstop begint, en dat de alif dus niet alleen een klinker is.</p></div>
     </div>
   </article>
 

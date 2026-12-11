@@ -1,137 +1,181 @@
 # -*- coding: utf-8 -*-
-"""Handgeschreven bronnen per les. Alleen bronnen die in de bronnotitie van de les staan of
-waarvan ik de pagina heb geraadpleegd. 'base' geldt voor elk stuk regel in de les, 'extra' per artikel.
-Wat niet te herleiden is, staat er eerlijk bij als 'algemene bron, nog niet per boek vastgelegd'."""
-WAAROM = "Het stuk 'Waarom' is een gangbare of didactische uitleg en geen bronregel."
-KQ = "Koranteksten: Quran.com, Uthmani-tekst."
-ALG = "algemene bron, nog niet per boek of pagina vastgelegd. Laat dit door je docent bevestigen"
-DOC = "Je docent bepaalt wat voor jullie geldt."
+"""Bronnen per les, alleen sterke bronnen.
+Elke les krijgt: st (status), lead (leidende bron), ok (wat is bevestigd), open (wat niet is bevestigd).
+Per artikel kan er een extra bevestigd stuk staan (ax) en een stuk dat niet bevestigd is (ao).
+Alleen wat ik zelf in de tekst of in een erkend commentaar heb nagelezen staat bij 'ok'.
+Alles wat ik niet heb kunnen bevestigen staat bij 'open' en wordt aan de docent overgelaten.
+
+Statussen:
+  s = bevestigd met een klassieke tekst
+  d = gedeeltelijk bevestigd
+  o = nog niet bevestigd met een sterke bron
+  z = schriftkunde: geen leerstellige regel, na te kijken in je mushaf
+"""
+WAAROM = "Het stuk 'Waarom' is een didactische uitleg van mij en geen bronregel."
+DOC = "Je docent bepaalt wat voor jullie geldt. De video's zijn kijkhulp en geen bron."
+KQ = "Koranteksten: Uthmani-tekst, met links naar Quran.com."
+
+# --- de sterke bronnen, zoals ze in de lessen worden genoemd ---
+TUH = "Tuḥfat al-Aṭfāl van Sulaymān al-Jamzūrī (klassieke tekst, zelf nagelezen)"
+JAZ = "al-Muqaddima al-Jazariyya van Ibn al-Jazarī (klassieke tekst), nagelezen in het commentaar at-Taʿlīqāt az-Zakiyya ʿalā l-Muqaddima al-Jazariyya (erkend commentaar)"
+AJU = "de Ājurrūmiyya van Ibn Ājurrūm (klassieke tekst, zelf nagelezen)"
+KATH = "de tafsīr van Ibn Kathīr (erkend commentaar)"
+WICK = "G. M. Wickens, Arabic Grammar (Cambridge, wetenschappelijk naslagwerk)"
+
+LEGENDA = ("Soorten bronnen: een klassieke tekst is het oorspronkelijke leerdicht of leerboek zelf. "
+           "Een erkend commentaar legt zo'n tekst uit. Een wetenschappelijk naslagwerk is een bekende grammatica. "
+           "Een hadith noem ik alleen met verzameling, nummer en gradering. Wat ik niet kon nalezen staat apart als 'niet bevestigd'.")
 
 LES = {
-# ---- tajweed, fase 1 ----
-"nun": dict(
-  lead="Muqaddima van al-Jazarī (namen en indeling van de regels), zoals de gangbare tajweedleer ze overneemt. "+KQ,
-  base="De regel en zijn naam volgen de Muqaddima van al-Jazarī en de gangbare tajweedleer. "+KQ+" Tanwīn staat hier met gewone tekens: controleer tegen je mushaf."),
-"makhraj": dict(
-  lead="Ibn al-Jazarī (indeling in vijf gebieden en zeventien punten), via Al-Dirassa Institute, het Iqra Network en An Introduction to Tajweed (Umm Muhammad, Ḥafṣ ʿan ʿĀṣim).",
-  base="Indeling in vijf gebieden en zeventien punten: Ibn al-Jazarī, zoals uitgelegd door Al-Dirassa Institute, het Iqra Network en An Introduction to Tajweed (Umm Muhammad). Testmethode en telling 17, 16 en 14: Makharij & Sifaat Al-Huruf van Arabic 101. "+KQ),
-"t3": dict(
-  lead="Gangbare tajweedhandboeken voor Ḥafṣ ʿan ʿĀṣim: Al-Dirassa Institute, het Iqra Network, surahquran.com, islam.wiki en het tajweedcurriculum van de Muslim Association of Canada.",
-  base="Regel van de mīm met sukūn: Al-Dirassa Institute, Iqra Network, surahquran.com, islam.wiki en het tajweedcurriculum van de Muslim Association of Canada. Voorbeelden uit de video: Arabic 101. "+KQ,
-  extra={"a-ikhfa":"Over de ب bestaat verschil: de meerderheid kiest ikhfāʾ met ghunna, enkele geleerden een heldere mīm. De afstand en plek zijn een didactische keuze van deze route."}),
-"t4": dict(
-  lead="Gangbare tajweedhandboeken voor Ḥafṣ ʿan ʿĀṣim: Al-Dirassa Institute, het Iqra Network en surahquran.com. De plek (khayshūm) komt uit de les over de makhārij.",
-  base="Ghunna als eigenschap van ن en م, sterkst bij shadda: Al-Dirassa Institute, het Iqra Network en surahquran.com. Sommige handboeken noemen meer niveaus. Hier: sterk, kort en geen. "+KQ),
-"t5": dict(
-  lead="Gangbare tajweedhandboeken voor Ḥafṣ ʿan ʿĀṣim: Al-Dirassa Institute, het Iqra Network en surahquran.com, en de les over qalqalah van Arabic 101.",
-  base="De vijf letters, de lichte en sterke echo en de veelgemaakte fouten: Al-Dirassa Institute, het Iqra Network, surahquran.com en de les over qalqalah van Arabic 101. Sommige handboeken noemen drie niveaus. "+KQ),
-# ---- letters ----
-"l1": dict(
-  lead="Gangbare leerboeken voor Arabisch en Koranlezen, zoals Al-Dirassa Institute.",
-  base="Namen en vormen van de letters en de letters die niet aan de volgende vastzitten (ا د ذ ر ز و): gangbare leerboeken voor Arabisch en Koranlezen, zoals Al-Dirassa Institute.",
-  extra={"a-puntjes":"Puntjes in de oudste handschriften: Wikipedia over de rasm en onderzoek naar vroege Koranhandschriften (onder meer Bursi, Connecting the Dots). Daarom staat er 'vaak niet of niet overal' en geen vaste datum."}),
-"l1b": dict(
-  lead="Gangbare leerboeken voor het Arabische schrift; de plek van de klanken volgt de makhārij in de tajweedhandboeken.",
-  base="Vorm en puntjes van de letters: gangbare leerboeken voor het Arabische schrift ("+ALG+"). De plaatsing van ج (midden van de tong), ح (midden van de keel) en خ (bovenste deel van de keel): de indeling van de makhārij in de gangbare tajweedhandboeken."),
-"l1c": dict(
-  lead="Gangbare leerboeken voor het Arabische schrift.",
-  base="De zes letters die niet aan de volgende letter vastzitten (ا د ذ ر ز و): alle leerboeken voor het Arabische schrift ("+ALG+")."),
-"l1d": dict(
-  lead="Gangbare leerboeken voor het Arabische schrift; de indeling in lichte en zware letters volgt de tajweedhandboeken.",
-  base="Vorm en puntjes: gangbare leerboeken voor het Arabische schrift ("+ALG+"). De indeling in lichte en zware letters (ص ض ط ظ en andere): de tajweedhandboeken; wat dat precies inhoudt, komt in de les over dikke en dunne letters."),
-"l1e": dict(
-  lead="Gangbare leerboeken voor het Arabische schrift; de plek van de klanken volgt de makhārij.",
-  base="Vorm en puntjes: gangbare leerboeken voor het Arabische schrift ("+ALG+"). De plaatsing van ع (midden van de keel), غ en خ (bovenste deel van de keel): de makhārij. De zware letters (isti'lā') zijn خ ص ض غ ط ق ظ. De uitleg van de klank van ع is een eerste benadering."),
-"l1f": dict(
-  lead="Gangbare leerboeken voor het Arabische schrift; de plek van ق en ك volgt de makhārij.",
-  base="Vorm en puntjes: gangbare leerboeken voor het Arabische schrift ("+ALG+"). De ق als zware letter (isti'lā') en de plek van ق en ك: de makhārij in de tajweedhandboeken."),
-"l2": dict(
-  lead="Gangbare leerboeken voor Arabisch en Koranlezen; geschiedenis van de puntjes: overzichten van de Arabische spelling (rasm en iʿjām).",
-  base="Families, 15 van 28 letters met puntjes en de lām-alif: gangbare leerboeken voor Arabisch en Koranlezen ("+ALG+"). De puntjes in het oudste schrift: overzichten van de Arabische spelling (rasm en iʿjām) en Arabische taalblogs."),
-"l3": dict(
-  lead="Gangbare leerboeken voor Koranlezen en overzichten van de Arabische tekens.",
-  base="Vorm en klank van fatḥa, kasra, ḍamma en sukūn: gangbare leerboeken voor Koranlezen en overzichten van de Arabische tekens ("+ALG+").",
-  extra={"s3-klinkers":"Dat Abū al-Aswād al-Duʾalī het eerste klinkersysteem met stippen invoerde en al-Khalīl ibn Aḥmad al-Farāhīdī dit verving door kleine letters: klassieke overlevering. Wat daarvan zeker is, is minder helder dan een korte les doet lijken."}),
-"l4": dict(
-  lead="Gangbare leerboeken voor Arabisch en Koranlezen en overzichten van de Arabische tekens.",
-  base="Lange klinkers, ay en aw en دِين tegenover دَين: gangbare leerboeken en overzichten van de Arabische tekens ("+ALG+"). Dat ze ongeveer twee keer zo lang duren, is een eerste benadering; de precieze regels volgen in de tajweedlessen."),
-"l5": dict(
-  lead="Gangbare leerboeken en overzichten van de Arabische tekens.",
-  base="De drie vormen van tanwīn, de alif bij -an en de n die niet als letter wordt geschreven: gangbare leerboeken en overzichten van de Arabische tekens ("+ALG+")."),
-"l6": dict(
-  lead="Gangbare leerboeken en overzichten van de Arabische tekens.",
-  base="Vorm en klank van de shadda en het verschil tussen عَلِمَ en عَلَّمَ: gangbare leerboeken en overzichten van de Arabische tekens ("+ALG+").",
-  extra={"s6-dubbel":"Dat de shadda een kleine sīn is en door al-Khalīl ibn Aḥmad is ingevoerd: klassieke overlevering."}),
-"l7": dict(
-  lead="Gangbare regels voor de Arabische spelling, zoals beschreven in overzichten over de hamza en in leerboeken.",
-  base="De vier vormen van de hamza, de regel van de sterkste klinker, de alif met een golfje, de tāʾ marbūṭa en de alif maqṣūra: gangbare regels voor de Arabische spelling ("+ALG+"). De spelling in de Koran wijkt op enkele punten af.",
-  extra={"s7-hamza":"Dat de vorm van de hamza is afgeleid van de ʿayn: naslagwerken over de Arabische letters."}),
-"l8": dict(
-  lead="Overzichten van het Arabische lidwoord en gangbare leerboeken.",
-  base="De 14 zonneletters en 14 maanletters, het wegvallen van de lām en het gedrag van de alif van het lidwoord: overzichten van het Arabische lidwoord en gangbare leerboeken ("+ALG+").",
-  extra={"s8-zon":"Dat de zonneletters uit het voorste deel van de mond komen, is de gangbare verklaring in de taalkunde."}),
-"l9": dict(
-  lead="Beschrijvingen van de Koranspelling (de ʿUthmānische spelling) en overzichten van de Koranische leestekens.",
-  base="Kleine alif, verbindingsalif, het cirkeltje, de sukūn als open hoofdje, de losse letters aan het begin van 29 soera's en de tekens voor hizb en knielbuiging: beschrijvingen van de ʿUthmānische spelling en overzichten van de Koranische leestekens, onder andere van het Unicode-consortium en het Koran-complex van Madina."),
-# ---- tajweed, fase 2 ----
-"t16": dict(
-  lead="Standaardoverzichten van de tajweed over de eigenschappen van de letters: surahquran.com, Al-Dirassa Institute en Noqta.",
-  base="Indeling in vijf paren en zeven losse eigenschappen, de tien letters van hams, de acht van shidda en de vijf van bayniyyah met hun ezelsbruggen: surahquran.com, Al-Dirassa Institute en Noqta. Over het aantal eigenschappen verschillen geleerden."),
-"t6": dict(
-  lead="De pagina over tafkhīm en tarqīq op surahquran.com, aangevuld met Mishkah Academy, Tareeq al-Jannah en Kalimah Center.",
-  base="De zeven dikke letters met de ezelsbrug خُصَّ ضَغْطٍ قِظْ, iṭbāq en de vier graden van dikte: surahquran.com, aangevuld met Mishkah Academy, Tareeq al-Jannah en Kalimah Center. Er bestaan andere indelingen van de graden."),
-"t7": dict(
-  lead="De pagina's over de rā' op surahquran.com, aangevuld met Kalimah Center en Al-Dirassa Institute.",
-  base="De zes gevallen van een dikke en de vijf van een dunne rā': surahquran.com, aangevuld met Kalimah Center en Al-Dirassa Institute. Het vijfde geval van de dunne rā' (een imāla in één woord) en de woorden waar beide toegestaan zijn, komen maar kort aan bod."),
-"t8": dict(
-  lead="De pagina over de lām op surahquran.com, aangevuld met Kalimah Center, Al-Dirassa Institute en de handleidingen die de naam lām al-jalāla gebruiken.",
-  base="De regel van de lām in Allāh: surahquran.com, aangevuld met Kalimah Center, Al-Dirassa Institute en handleidingen over de lām al-jalāla.",
-  extra={"s8-rest":"In مِنَ ٱللَّهِ telt de klinker vlak voor de lām, dus de fatḥa van de ن. Sommige bronnen noemen dit voorbeeld bij de dunne lām. Laat dit door je docent bevestigen."}),
-"t9": dict(
-  lead="De pagina's over de madd op surahquran.com, aangevuld met Mishkah Academy, het tajweedcurriculum van de Muslim Association of Canada en Riwaq Al-Quran.",
-  base="De rekletters, de aṣlī van twee tellen, de madd badal en de madd ʿiwaḍ: surahquran.com, aangevuld met Mishkah Academy, het tajweedcurriculum van de Muslim Association of Canada en Riwaq Al-Quran. Dat een tel ongeveer een vingerbeweging is, is een gangbare maat.",
-  extra={"s9-iwad":"De uitzondering voor een woord met ة bij de ʿiwaḍ behandelt je docent."}),
-"t10": dict(
-  lead="De pagina's over de madd op surahquran.com, aangevuld met het tajweedcurriculum van de Muslim Association of Canada, Al-Muhammadia Academy en Riwaq Al-Quran. Lengtes van Ḥafṣ via de Shāṭibiyya.",
-  base="Madd muttaṣil en munfaṣil, de ṣila ṣughrā en kubrā met hun uitzonderingen en de regel om beide in één vers even lang te rekken: surahquran.com, Muslim Association of Canada, Al-Muhammadia Academy en Riwaq Al-Quran. De lengtes zijn die van Ḥafṣ via de Shāṭibiyya; je docent bepaalt de lengte."),
-"t11": dict(
-  lead="De pagina's op surahquran.com, het tajweedcurriculum van de Muslim Association of Canada en overzichten van Al-Dirassa Institute en Riwaq Al-Quran.",
-  base="De madd ʿāriḍ lil-sukūn, de zachte klinkers (līn) en de madd lāzim van zes tellen: surahquran.com, Muslim Association of Canada, Al-Dirassa Institute en Riwaq Al-Quran. De zeldzame lāzim mukhaffaf (één woord, twee plaatsen in Soera Yūnus) komt maar kort aan bod."),
-"t12": dict(
-  lead="De pagina's over idghām op surahquran.com, aangevuld met het Iqra Network en Al-Dirassa Institute.",
-  base="De drie soorten samensmelting, de uitzondering voor een rekletter, de onvolledige samensmelting van de ط en de twee plaatsen waar beide mogen (يَلْهَث ذَّٰلِكَ en ٱرْكَب مَّعَنَا): surahquran.com, Iqra Network en Al-Dirassa Institute. De uitzondering بَلْ رَانَ en de idghām kabīr behandelt je docent."),
-"t13": dict(
-  lead="De pagina's over waqf op surahquran.com, aangevuld met het tajweedcurriculum van de Muslim Association of Canada, Mishkah Academy en Riwaq Al-Quran.",
-  base="Definitie van waqf, gedwongen en gekozen stops, de drie goede stops, ibtidāʾ en de slechte stop: surahquran.com, aangevuld met Muslim Association of Canada, Mishkah Academy en Riwaq Al-Quran. Verdere onderverdelingen (zoals qabīḥ-voorbeelden) staan in deze bronnen niet uitgewerkt en laat ik aan je docent.",
-  extra={"s13-waqf":"Dat tartīl ook stoppen en beginnen omvat (Al-Muzzammil 73:4), is een gangbare uitleg.","s13-ibtida":"Hadith: Umm Salama (r.a.) zegt dat de Profeet ﷺ zijn recitatie bij elk vers onderbrak. Sunan Abī Dāwūd 4001 en Jāmiʿ at-Tirmidhī 2927. Ṣaḥīḥ volgens al-Albānī; at-Tirmidhī noemt hem gharīb, en Ibn Khuzayma en al-Ḥākim hebben hem als ṣaḥīḥ opgenomen. De gradering moet je docent bevestigen."}),
-"t18": dict(
-  lead="Het overzicht van Attahseen over stoppen aan het eind van woorden en de pagina over de drie manieren van stoppen op surahquran.com.",
-  base="Sukūn, tanwīn fatḥa wordt alif, ة wordt hāʾ, ṣila wordt sukūn en shadda met qalqalah of neusklank bij stoppen: Attahseen en surahquran.com (volledige stilte is de gewone manier in Ḥafṣ). Rawm en ishmam laat ik aan je docent."),
-"t19": dict(
-  lead="De pagina over de hamzat al-waṣl en al-qaṭʿ op surahquran.com.",
-  base="Definitie, plaats in naamwoorden en werkwoorden, de klinker bij het beginnen met de uitzonderingen en wat er bij doorlezen gebeurt: surahquran.com."),
-"t14": dict(
-  lead="De pagina over de stoptekens en de pagina over tamm, kāfī en ḥasan op surahquran.com.",
-  base="De vijf tekens met hun betekenis, het dubbele teken en het voorbeeld uit Al-Baqara 2:2: surahquran.com (stoptekens). De waqf lāzim met de voorbeelden Yūnus 10:65 en Al-Qamar 54:6: surahquran.com (tamm, kāfī en ḥasan). Of een mushaf een teken anders zet, bepaalt je docent.",
-  extra={"s14-la":"Hadith: Umm Salama (r.a.) zegt dat de Profeet ﷺ zijn recitatie bij elk vers onderbrak. Sunan Abī Dāwūd 4001 en Jāmiʿ at-Tirmidhī 2927. Ṣaḥīḥ volgens al-Albānī; at-Tirmidhī noemt hem gharīb, en Ibn Khuzayma en al-Ḥākim hebben hem als ṣaḥīḥ opgenomen. De gradering moet je docent bevestigen."}),
-"t15": dict(
-  lead="De pagina over de istiʿādha en de basmala op surahquran.com, aangevuld met Al-Dirassa Institute en Al-Muhammadia Academy.",
-  base="Istiʿādha (An-Naḥl 16:98; aanbevolen volgens de meerderheid, verplicht volgens sommigen), de basmala in Ḥafṣ tussen elke twee soera's behalve Al-Anfāl en At-Tawba en de manieren van beginnen en verbinden: surahquran.com, Al-Dirassa Institute en Al-Muhammadia Academy.",
-  extra={"s15-basmala":"Waarom At-Tawba geen basmala heeft: Islam Q&A (Shaykh Ibn ʿUthaymīn). Het meningsverschil over de basmala als vers laat ik aan je docent."}),
-"t17": dict(
-  lead="Overzichten van abouttajweed.com, Al-Dirassa Institute, Islamweb en Riwaq Al-Quran.",
-  base="De indeling in laḥn jalī en laḥn khafī en de definitie van tajweed: abouttajweed.com, Al-Dirassa Institute, Islamweb en Riwaq Al-Quran. Dat de verborgen fout meestal als makrūh geldt, noemt Al-Dirassa met enig verschil van mening."),
-# ---- grammatica ----
-"w1": dict(
-  lead="Ājurrūmiyya van Ibn Ājurrūm (ism, fiʿl en ḥarf en hun tekens), zoals uitgelegd in de Engelse vertaling op alkhoirot.org en door fluentarabic.net.",
-  base="Indeling en tekens van ism en fiʿl: de Ājurrūmiyya van Ibn Ājurrūm, in de Engelse vertaling op alkhoirot.org en de uitleg van fluentarabic.net.",
-  extra={"w1-ism":"De tafsir van Yūsuf 12:2 (de Arabische taal): Ibn Kathīr, verkort, op quran.com.","w1-fiil":"Dat de tāʾ met sukūn alleen bij het verleden hoort en een vrouwelijke doener aanduidt: de Indonesische uitleg bij de Ājurrūmiyya (archive.org).","w1-harf":"Dat een paar naamwoorden zoals هُوَ geen van de tekens hebben, volgt uit de grammatica en komt in een latere les terug."}),
-"w2": dict(
-  lead="Dualis en regelmatig meervoud: Wikipedia (Iʿrāb) en adrosverse.com. Geslacht: Ājurrūmiyya-uitleg en G. M. Wickens, Arabic Grammar.",
-  base="Uitgangen -ān/-ayn en -ūn/-īn en dat de keuze afhangt van de plek in de zin: Wikipedia (Iʿrāb) en adrosverse.com (Dual & Plural).",
-  extra={"w2-twee":"Dat een tāʾ marbūṭa vóór de uitgang van de dualis een gewone tāʾ wordt: LibreTexts, Grammar 1 (Duals).","w2-meer":"Dat het regelmatige vrouwelijke meervoud vooral bij woorden op tāʾ marbūṭa hoort, maar niet bij alle: G. M. Wickens, Arabic Grammar, hoofdstuk 14 (Cambridge).","w2-geslacht":"Dat de tāʾ met sukūn aan het eind van een werkwoord een vrouwelijke doener laat zien: de uitleg bij de Ājurrūmiyya (archive.org)."}),
-"w3": dict(
-  lead="Wikipedia (Broken plural), blogs.transparent.com, kalimah-center.com, Modern Literary Arabic: A Reference Grammar en LibreTexts.",
-  base="Indeling in regelmatig mannelijk, regelmatig vrouwelijk en gebroken meervoud (jamʿ taksīr): Wikipedia, blogs.transparent.com en kalimah-center.com.",
-  extra={"w3-gebroken":"Dat bij het regelmatige meervoud de stam heel blijft: LibreTexts, Plurals in Arabic.","w3-herken":"Dat het gebroken meervoud vooral bij woorden voor zaken voorkomt: Wikipedia, Broken plural.","w3-leer":"Negenentwintig vormen met weinig vaste regels: Modern Literary Arabic: A Reference Grammar (via Scribd) en LibreTexts."}),
+# ---------------- tajweed, fase 1 ----------------
+"nun": dict(st="s",
+  lead=TUH+", vers 6 tot 16.",
+  ok="De vier regels van de nūn sākina en de tanwīn (iẓhār, idghām, iqlāb en ikhfāʾ), de zes keelletters bij iẓhār (ء ه ع ح غ خ), de zes letters bij idghām (ي ر م ل و ن), de letter ب bij iqlāb en de vijftien letters bij ikhfāʾ (de ezelsbrug صِفْ ذَا ثَنَا …) staan in de Tuḥfa. "+KQ,
+  open="De uitleg van idghām met en zonder ghunna en de duur van de ghunna heb ik niet in de tekst nagelezen. Tanwīn staat hier met gewone tekens: controleer tegen je mushaf."),
+"makhraj": dict(st="d",
+  lead=JAZ+", vers 9 tot 19.",
+  ok="De indeling in vijf plaatsen (de holte met de lange klinkers, de keel, de tong, de lippen en de neusholte) en de zeventien punten (keel 3, holte 1, tong 10, lippen 2, neusholte 1) volgen Ibn al-Jazarī. De letters per punt volgen hetzelfde commentaar (keel: ء ه, ع ح, غ خ; tong: ق, ك, ج ش ي, ض, ل, ن, ر, ط د ت, ص ز س, ظ ذ ث; lippen: ف, en و ب م; neusholte: de ghunna). "+KQ,
+  open="Dat andere geleerden 16 of 14 punten tellen, en wie dat doet, heb ik niet met een sterke bron bevestigd en staat daarom niet als feit in de les. De scan van het commentaar is niet overal goed leesbaar: laat je docent de letters per punt nakijken. De testmethode en de beschrijving van de klank in gewone woorden zijn didactisch."),
+"t3": dict(st="s",
+  lead=TUH+", vers 18 tot 23.",
+  ok="De drie regels van de mīm sākina staan in de Tuḥfa: ikhfāʾ shafawī bij de ب, idghām shafawī (klein) bij de م en iẓhār shafawī bij alle andere letters, met de waarschuwing om bij و en ف niet te verbergen. "+KQ,
+  open="De Tuḥfa kiest ikhfāʾ bij de ب. Of er een andere opvatting bestaat heb ik niet met een sterke bron bevestigd. De afstand en de plek van de lippen zijn didactisch.",
+  ao={"a-ikhfa":"De Tuḥfa kiest ikhfāʾ bij de ب. Of er een andere opvatting bestaat, heb ik niet met een sterke bron bevestigd. Laat dit door je docent bevestigen."}),
+"t4": dict(st="d",
+  lead=TUH+", vers 17, en "+JAZ+", vers 19 (khayshūm).",
+  ok="Dat de nūn en de mīm met een shadda een ghunna krijgen en dat die ghunna een eigenschap van beide letters is, staat in de Tuḥfa (vers 17). Dat de ghunna uit de neusholte (khayshūm) komt, staat in de Muqaddima van Ibn al-Jazarī. "+KQ,
+  open="De niveaus van de ghunna (sterk, kort en geen) en hoe lang ze duurt, heb ik niet met een sterke bron bevestigd en zijn didactisch."),
+"t5": dict(st="d",
+  lead=JAZ+", vers 25.",
+  ok="De vijf letters van de qalqalah (ق ط ب ج د, de ezelsbrug قُطْبُ جَدٍّ) staan in de Muqaddima. "+KQ,
+  open="De indeling in een lichte en een sterke echo en de veelgemaakte fouten heb ik niet met een sterke bron bevestigd."),
+# ---------------- letters ----------------
+"l1": dict(st="z",
+  lead="Schriftkunde. Geen leerstellige bron nodig: je ziet de letters in elke mushaf.",
+  ok="De namen en vormen van de letters en de zes letters die niet aan de volgende vastzitten (ا د ذ ر ز و) kun je zelf in elke mushaf nakijken.",
+  open="Geen klassieke tekst gecontroleerd voor de vormen en namen van de letters. De opmerking over puntjes in oude handschriften heb ik niet met een sterke bron bevestigd; daarom staat er 'vaak niet of niet overal'.",
+  ao={"a-puntjes":"De opmerking dat de puntjes in oude handschriften vaak ontbraken heb ik niet met een sterke bron bevestigd. Laat dit door je docent bevestigen."}),
+"l1b": dict(st="d",
+  lead=JAZ+", vers 9 tot 19.",
+  ok="De plaatsing van ج (midden van de tong), ح (midden van de keel) en خ (bovenste deel van de keel) volgt de makhārij van Ibn al-Jazarī.",
+  open="Vorm en puntjes van de letters zijn schriftkunde en na te kijken in je mushaf."),
+"l1c": dict(st="z",
+  lead="Schriftkunde. Geen leerstellige bron nodig: je ziet dit in elke mushaf.",
+  ok="Dat de zes letters ا د ذ ر ز و niet aan de volgende letter vastzitten kun je zelf in elke mushaf nakijken.",
+  open="Geen klassieke tekst gecontroleerd. Het is een schrijfregel."),
+"l1d": dict(st="d",
+  lead=JAZ+", vers 20 tot 26.",
+  ok="Dat ص ض ط ظ de letters met iṭbāq zijn (de zware letters) staat in de Muqaddima.",
+  open="Vorm en puntjes zijn schriftkunde en na te kijken in je mushaf. Wat 'zwaar' precies inhoudt komt in de les over dikke en dunne letters."),
+"l1e": dict(st="d",
+  lead=JAZ+", vers 9 tot 26.",
+  ok="De plaatsing van ع (midden van de keel), غ en خ (bovenste deel van de keel) volgt de makhārij van Ibn al-Jazarī. De zeven zware letters (isti'lā') خ ص ض غ ط ق ظ staan in de Muqaddima (خُصَّ ضَغْطٍ قِظْ).",
+  open="Vorm en puntjes zijn schriftkunde. De uitleg van de klank van de ع is een eerste benadering; hiervoor is een docent onmisbaar."),
+"l1f": dict(st="d",
+  lead=JAZ+", vers 9 tot 26.",
+  ok="De ق als zware letter (isti'lā') en de plek van ق (achterste deel van de tong) en ك (daaronder) volgen de Muqaddima van Ibn al-Jazarī.",
+  open="Vorm en puntjes zijn schriftkunde en na te kijken in je mushaf."),
+"l2": dict(st="z",
+  lead="Schriftkunde. Geen leerstellige bron nodig: je ziet dit in elke mushaf.",
+  ok="Families van letters, het aantal letters met puntjes en de lām-alif kun je zelf in elke mushaf nakijken.",
+  open="Geen klassieke tekst gecontroleerd. Wat ik over de puntjes in het oudste schrift zeg, is niet met een sterke bron bevestigd."),
+"l3": dict(st="z",
+  lead="Schriftkunde. Geen leerstellige bron nodig: je ziet dit in elke mushaf.",
+  ok="Vorm en klank van fatḥa, kasra, ḍamma en sukūn kun je zelf in elke mushaf nakijken.",
+  open="Hoe en door wie deze tekens zijn ontstaan heb ik niet met een sterke bron bevestigd. Daarom staat het niet meer in de les."),
+"l4": dict(st="d",
+  lead=JAZ+", vers 10 (de letters van het jawf).",
+  ok="Dat ا, و en ي de letters van de holte (jawf) en de rekletters zijn, staat in de Muqaddima.",
+  open="De vormen en de vergelijking دِين tegenover دَين zijn schriftkunde. Dat een lange klinker ongeveer twee keer zo lang duurt, is een eerste benadering. De regels volgen in de tajweedlessen."),
+"l5": dict(st="z",
+  lead="Schriftkunde. Geen leerstellige bron nodig: je ziet dit in elke mushaf.",
+  ok="De drie vormen van tanwīn en de alif bij -an kun je zelf in elke mushaf nakijken.",
+  open="Geen klassieke tekst gecontroleerd."),
+"l6": dict(st="z",
+  lead="Schriftkunde. Geen leerstellige bron nodig: je ziet dit in elke mushaf.",
+  ok="De vorm en klank van de shadda en het verschil tussen عَلِمَ en عَلَّمَ kun je zelf in elke mushaf nakijken.",
+  open="Hoe en door wie de shadda is ontstaan heb ik niet met een sterke bron bevestigd. Daarom staat het niet meer in de les."),
+"l7": dict(st="z",
+  lead="Schriftkunde. Geen leerstellige bron nodig: je ziet dit in elke mushaf.",
+  ok="De vier vormen van de hamza, de alif met een golfje, de tāʾ marbūṭa en de alif maqṣūra kun je zelf in elke mushaf nakijken. Dat ء en ع allebei uit de keel komen volgt de makhārij van Ibn al-Jazarī.",
+  open="De regel van de sterkste klinker bij de drager van de hamza heb ik niet in een klassieke tekst nagelezen. De spelling in de Koran wijkt op enkele punten af van de gewone spelling."),
+"l8": dict(st="s",
+  lead=TUH+", vers 24 tot 29.",
+  ok="De veertien maanletters (ابْغِ حَجَّكَ وَخَفْ عَقِيمَهْ) en de veertien zonneletters (طِبْ ثُمَّ صِلْ رَحِمًا تَفُزْ ضِفْ ذَا نِعَمْ دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ) staan in de Tuḥfa. Bij de maanletters wordt de lām uitgesproken (iẓhār qamarī), bij de zonneletters valt ze samen met de letter (idghām shamsī).",
+  open="Het gedrag van de alif van het lidwoord en de verklaring dat zonneletters uit het voorste deel van de mond komen heb ik niet in een klassieke tekst nagelezen."),
+"l9": dict(st="o",
+  lead="Nog geen sterke bron nagelezen.",
+  ok="Er is voor deze les geen klassieke tekst nagelezen.",
+  open="De kleine alif, de verbindingsalif, het cirkeltje, de sukūn als open hoofdje, de losse letters aan het begin van soera's en de tekens voor hizb en knielbuiging heb ik niet met een sterke bron bevestigd. Controleer ze in je mushaf en laat ze door je docent nakijken."),
+# ---------------- tajweed, fase 2 ----------------
+"t16": dict(st="d",
+  lead=JAZ+", vers 20 tot 26.",
+  ok="De tien letters van hams (فَحَثَّهُ شَخْصٌ سَكَتْ), de acht van shidda (أَجِدْ قَطٍّ بَكَتْ), de vijf van bayniyya (لِنْ عُمَرْ), de vier letters van iṭbāq (ص ض ط ظ) en de vijf van qalqalah staan in de Muqaddima.",
+  open="De indeling in vijf paren en zeven losse eigenschappen en het aantal eigenschappen heb ik niet met een sterke bron bevestigd. Het commentaar noemt meer eigenschappen dan de les. Over het aantal verschillen geleerden."),
+"t6": dict(st="d",
+  lead=JAZ+", vers 20 tot 26.",
+  ok="De zeven dikke letters (isti'lā') خ ص ض غ ط ق ظ met de ezelsbrug خُصَّ ضَغْطٍ قِظْ en de vier letters van iṭbāq (ص ض ط ظ) staan in de Muqaddima. "+KQ,
+  open="De vier graden van dikte en het voorbeeld met de sukūn heb ik niet met een sterke bron bevestigd. Er bestaan andere indelingen. De uitleg waarom de klinker meespeelt is didactisch."),
+"t7": dict(st="d",
+  lead=JAZ+", vers 41 tot 43.",
+  ok="De rā' is dun na een kasra, of wanneer ze stil is en een kasra vlak ervoor staat. Ze is dik na een fatḥa of ḍamma, of wanneer ze stil is en een fatḥa of ḍamma vlak ervoor staat. Bij فِرْقٍ verschillen geleerden (de meeste kiezen dik). "+KQ,
+  open="De indeling in zes gevallen van een dikke en vijf gevallen van een dunne rā', het vijfde geval (imāla) en de woorden waar beide mogen heb ik niet met een sterke bron bevestigd. Laat je docent die gevallen nakijken."),
+"t8": dict(st="d",
+  lead=JAZ+", vers 44.",
+  ok="De lām in Allāh is dik na een fatḥa of ḍamma en dun na een kasra, zoals in بِسْمِ ٱللَّهِ. "+KQ,
+  open="Dat ze dik is bij het begin, het geval met een kasra die bij het verbinden ontstaat (قُلِ ٱللَّهُمَّ) en de ā na de lām heb ik niet met een sterke bron bevestigd.",
+  ao={"s8-rest":"In مِنَ ٱللَّهِ telt de klinker vlak voor de lām, de fatḥa van de ن. Volgens vers 44 is de lām dan dik. Laat dit door je docent bevestigen."}),
+"t9": dict(st="d",
+  lead=TUH+", vers 35 tot 47.",
+  ok="Dat de madd uit een oorspronkelijke madd (aṣlī of ṭabīʿī) en een afgeleide madd (farʿī) bestaat, en dat de afgeleide madd drie regels kent (wājib, jāʾiz en lāzim), staat in de Tuḥfa. "+KQ,
+  open="Het aantal tellen (twee voor de aṣlī), de madd badal en de madd ʿiwaḍ heb ik niet met een sterke bron bevestigd. Een tel als een vingerbeweging is een didactische maat."),
+"t10": dict(st="d",
+  lead=TUH+", vers 42, en "+JAZ+", vers 69 tot 72.",
+  ok="Dat de madd verplicht is (wājib) als een hamza in hetzelfde woord op de rekletter volgt (muttaṣil) en toegestaan (jāʾiz) als de hamza in het volgende woord staat (munfaṣil), staat in de Muqaddima. De Tuḥfa noemt de drie regels van de madd (wājib, jāʾiz en lāzim). "+KQ,
+  open="De lengte in tellen (vier of vijf), de ṣila ṣughrā en kubrā met hun uitzonderingen en de regel om beide in één vers even lang te rekken heb ik niet met een sterke bron bevestigd. Je docent bepaalt de lengte."),
+"t11": dict(st="d",
+  lead=TUH+", vers 48 tot 57.",
+  ok="Dat de madd lāzim vier soorten heeft (kalimī en ḥarfī, elk mukhaffaf of muthaqqal) staat in de Tuḥfa. "+KQ,
+  open="De madd ʿāriḍ lil-sukūn, de zachte klinkers (līn) en het aantal tellen (zes voor de lāzim) heb ik niet met een sterke bron bevestigd. Laat je docent dit nakijken."),
+"t12": dict(st="d",
+  lead=TUH+", vers 30 tot 34.",
+  ok="Dat er drie soorten samensmelting van gelijke of verwante letters zijn (mithlayn, mutajānisayn en mutaqāribayn) staat in de Tuḥfa. "+KQ,
+  open="De letterparen, de uitzondering voor een rekletter, de onvolledige samensmelting van de ط, de twee plaatsen waar beide mogen en de idghām kabīr heb ik niet met een sterke bron bevestigd. Laat je docent dit nakijken."),
+"t13": dict(st="d",
+  lead=JAZ+", vers 73 tot 78 (hoofdstuk over waqf en ibtidāʾ).",
+  ok="Dat je stopt en weer begint waar de betekenis intact blijft, en niet waar de betekenis breekt, volgt het hoofdstuk over waqf en ibtidāʾ in de Muqaddima. "+KQ,
+  open="De indeling in tamm, kāfī, ḥasan en qabīḥ met voorbeelden, de gedwongen en gekozen stops, ibtidāʾ na ḥasan en de uitleg van tartīl (73:4) heb ik niet met een sterke bron bevestigd. Een hadith over stoppen na elk vers van de Fātiḥa gebruik ik niet: Abū Dāwūd 4001 staat als ṣaḥīḥ (al-Albānī), Tirmidhī 2927 als ḍaʿīf (Darussalam) op sunnah.com. De graderingen verschillen, dus laat ik het aan je docent."),
+"t14": dict(st="o",
+  lead="Nog geen sterke bron nagelezen.",
+  ok="Er is voor deze les geen klassieke tekst nagelezen.",
+  open="De vijf stoptekens met hun betekenis, het dubbele teken en de waqf lāzim heb ik niet met een sterke bron bevestigd. Welk teken een bepaalde mushaf gebruikt en wat het betekent, bepaalt je docent aan de hand van jullie mushaf."),
+"t15": dict(st="o",
+  lead="Nog geen sterke bron nagelezen. Koranvers: An-Naḥl 16:98.",
+  ok="Alleen de Koranverzen zelf zijn gecontroleerd. "+KQ,
+  open="De vorm en de status van de isti'ādha, de basmala tussen soera's, de wijzen van verbinden en waarom At-Tawba geen basmala heeft, heb ik niet met een sterke bron bevestigd. Het meningsverschil laat ik aan je docent."),
+"t17": dict(st="o",
+  lead="Nog geen sterke bron nagelezen.",
+  ok="Er is voor deze les geen klassieke tekst nagelezen.",
+  open="De indeling in laḥn jalī en laḥn khafī, de definitie van tajweed en wat als verborgen fout geldt, heb ik niet met een sterke bron bevestigd. Laat je docent dit nakijken."),
+"t18": dict(st="d",
+  lead=JAZ+", vers 104 en 105.",
+  ok="Dat het stoppen op het eind van een woord afhangt van de klinker (fatḥa, kasra, ḍamma) en van tanwīn staat in het hoofdstuk over waqf op woordeinden van de Muqaddima. "+KQ,
+  open="De afzonderlijke regels (tanwīn fatḥa wordt alif, ة wordt hāʾ, ṣila valt weg, shadda bij stoppen) heb ik niet in de tekst nagelezen. Rawm en ishmam laat ik aan je docent."),
+"t19": dict(st="d",
+  lead=JAZ+", vers 101 tot 103.",
+  ok="Dat de hamzat al-waṣl wel of niet wordt uitgesproken, afhankelijk van haar plaats in de zin en van de klinker van de derde letter in het werkwoord, staat in de Muqaddima. "+KQ,
+  open="De klinker bij het beginnen met de tien vaste naamwoorden en de uitzonderingen heb ik niet in de tekst nagelezen."),
+# ---------------- grammatica ----------------
+"w1": dict(st="d",
+  lead=AJU+".",
+  ok="De tekens van het naamwoord (de kasra door khafḍ, tanwīn, het lidwoord en de voorzetsels min, ilā, ʿan, ʿalā, fī, rubba, bi, ka en li) en van het werkwoord (qad, sa-, sawfa en de tāʾ met sukūn) staan in de Ājurrūmiyya. Dat de Koran in het Arabisch is geopenbaard (Yūsuf 12:2) licht "+KATH+" toe. "+KQ,
+  open="De definitie van de ḥarf en dat de tāʾ met sukūn alleen bij het verleden hoort heb ik niet in de tekst nagelezen. Dat een paar naamwoorden zoals هُوَ geen van de tekens hebben, volgt uit de grammatica en komt in een latere les terug."),
+"w2": dict(st="d",
+  lead=AJU+", en "+WICK+".",
+  ok="De uitgangen van de dualis en van het regelmatige meervoud en dat de keuze afhangt van de plek in de zin, staan in het hoofdstuk over de tekens van de iʿrāb in de Ājurrūmiyya. Dat het regelmatige vrouwelijke meervoud vooral bij woorden op tāʾ marbūṭa hoort, maar niet bij alle, noemt Wickens (hoofdstuk 14). Dat de tāʾ met sukūn aan het eind van een werkwoord een vrouwelijke doener laat zien, is de naam in de Ājurrūmiyya (tāʾ at-taʾnīth as-sākina). "+KQ,
+  open="Dat een tāʾ marbūṭa vóór de uitgang van de dualis een gewone tāʾ wordt heb ik niet met een sterke bron bevestigd."),
+"w3": dict(st="d",
+  lead=AJU+", en "+WICK+".",
+  ok="De Ājurrūmiyya noemt het gebroken meervoud (jamʿ taksīr) naast de regelmatige meervouden. Wickens zegt dat het regelmatige meervoud beperkter gebruikt wordt dan het gebroken meervoud. "+KQ,
+  open="Dat het aantal vormen van het gebroken meervoud negenentwintig is, dat de stam bij het regelmatige meervoud heel blijft en dat het gebroken meervoud vooral bij zaken voorkomt, heb ik niet met een sterke bron bevestigd."),
 }
