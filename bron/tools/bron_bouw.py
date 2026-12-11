@@ -35,7 +35,7 @@ for m in re.finditer(r'<article class="rule" id="([^"]+)">(.*?)</article>',s,re.
     k=[x for x in keys if x[0]<m.start()]
     les=k[-1][1] if k else "nun"
     if les not in LES:
-        print("GEEN SPEC",les,m.group(1));continue
+        sys.exit("STOP: les %s heeft nog geen bronnen in tools/bron_spec.py. Zoek eerst de sterke bronnen en schrijf ze op, bouw daarna pas de les."%les)
     b=m.group(2)
     sp=LES[les]
     L=out["lessons"].setdefault(les,{"lead":sp["lead"],"st":sp["st"],"ok":sp["ok"],"open":sp["open"],"a":{}})

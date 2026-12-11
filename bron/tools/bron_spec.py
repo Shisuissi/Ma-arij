@@ -179,3 +179,81 @@ LES = {
   ok="De Ājurrūmiyya noemt het gebroken meervoud (jamʿ taksīr) naast de regelmatige meervouden. Wickens zegt dat het regelmatige meervoud beperkter gebruikt wordt dan het gebroken meervoud. "+KQ,
   open="Dat het aantal vormen van het gebroken meervoud negenentwintig is, dat de stam bij het regelmatige meervoud heel blijft en dat het gebroken meervoud vooral bij zaken voorkomt, heb ik niet met een sterke bron bevestigd."),
 }
+
+
+# =====================================================================
+# Tweede ronde: aanvullingen met sterke bronnen die ik daarna heb nagelezen
+#   MUQ  = de matn van de Muqaddima zelf (OpenITI/Shamela-uitgave)
+#   IDAH = Īḍāḥ Tuḥfat al-Aṭfāl van al-Jamzūrī zelf
+#   FATH = Fatḥ Rabb al-Bariyya van Ibrāhīm Kushaydān, commentaar op de Tuḥfa
+#   KFG  = Glossary of Qur'an-Related Terms, King Fahd Complex (Madīna-mushaf), zoals Tanzil die overneemt
+#   Ibn Kathīr = tafsīr via Quran.com
+# =====================================================================
+MUQ = "de tekst van al-Muqaddima al-Jazariyya zelf (klassieke tekst, zelf nagelezen)"
+IDAH = "Īḍāḥ Tuḥfat al-Aṭfāl, het commentaar van al-Jamzūrī zelf (erkend commentaar)"
+FATH = "Fatḥ Rabb al-Bariyya van Ibrāhīm Kushaydān (erkend commentaar op de Tuḥfa)"
+KFG = "de Glossary of Qur'an-Related Terms van het King Fahd Complex voor de Madīna-mushaf, zoals Tanzil die overneemt (erkend naslagwerk)"
+
+LES["nun"].update(dict(st="s",
+  lead=TUH+", vers 6 tot 16, en "+IDAH+", p. 9 tot 12.",
+  ok="De vier regels van de nūn sākina en de tanwīn (iẓhār, idghām, iqlāb en ikhfāʾ), de zes keelletters bij iẓhār (ء ه ع ح غ خ), de letters van idghām (ي ر م ل و ن) en de vijftien letters bij ikhfāʾ staan in de Tuḥfa en in de Muqaddima van Ibn al-Jazarī. Idghām met ghunna geldt bij ي ن م و en zonder ghunna bij ل en ر, maar alleen als de nūn en de letter in verschillende woorden staan. In één woord (zoals دُنْيَا, صِنْوَان en قِنْوَان) blijft de nūn duidelijk hoorbaar. "+KQ,
+  open="De duur van de ghunna: het commentaar Fatḥ Rabb al-Bariyya (p. 22) noemt geen vast aantal tellen en zegt dat de duur van het tempo afhangt. 'Ongeveer twee tellen' in de les is dus een benadering. Tanwīn staat hier met gewone tekens: controleer tegen je mushaf."))
+LES["t3"].update(dict(
+  lead=TUH+", vers 18 tot 23, en "+MUQ+".",
+  ok="De drie regels van de mīm sākina staan in de Tuḥfa: ikhfāʾ shafawī bij de ب, idghām shafawī (klein) bij de م en iẓhār shafawī bij alle andere letters, met de waarschuwing om bij و en ف niet te verbergen. Ook de Muqaddima van Ibn al-Jazarī noemt de ikhfāʾ met ghunna bij de ب. "+KQ,
+  open="Of er een andere opvatting over de ب bestaat heb ik niet met een sterke bron bevestigd. De duur van de ghunna heeft geen vast aantal tellen (Fatḥ Rabb al-Bariyya, p. 22); 'ongeveer twee tellen' is een benadering. De afstand en de plek van de lippen zijn didactisch."))
+LES["t4"].update(dict(
+  lead=TUH+", vers 17, en "+MUQ+" en "+FATH+".",
+  ok="Dat de nūn en de mīm met een shadda een ghunna krijgen staat in de Tuḥfa (vers 17) en in de Muqaddima (ze zegt dat je de ghunna bij beide laat horen). Dat de ghunna uit de neusholte (khayshūm) komt, staat in de Muqaddima. "+KQ,
+  open="Een vast aantal tellen voor de ghunna staat niet in het commentaar: de duur hangt van het tempo af (taḥqīq, tadwīr, ḥadr) en de vingermaat is een benadering. De niveaus 'sterk, kort en geen' en 'ongeveer twee tellen' zijn didactisch."))
+LES["t6"].update(dict(
+  ok="De zeven dikke letters (isti'lā') خ ص ض غ ط ق ظ met de ezelsbrug خُصَّ ضَغْطٍ قِظْ en de vier letters van iṭbāq (ص ض ط ظ) staan in de Muqaddima. De Muqaddima zegt ook dat alle isti'lā'-letters dik zijn en dat de iṭbāq-letters het sterkst zijn (voorbeelden قَالَ en ٱلْعَصَا). "+KQ,
+  open="De indeling in vier graden van dikte en het voorbeeld met de sukūn heb ik niet met een sterke bron bevestigd: de Muqaddima noemt alleen isti'lā' en het sterkere iṭbāq. Er bestaan andere indelingen. De uitleg waarom de klinker meespeelt is didactisch."))
+LES["t7"].update(dict(
+  ok="De rā' is dun na een kasra, of wanneer ze stil is en een kasra vlak ervoor staat, tenzij een isti'lā'-letter volgt of de kasra niet oorspronkelijk is. Ze is dik na een fatḥa of ḍamma, of wanneer ze stil is en een fatḥa of ḍamma vlak ervoor staat. Bij فِرْقٍ verschillen geleerden. Dit staat allemaal in de Muqaddima van Ibn al-Jazarī. "+KQ,
+  open="De indeling in zes gevallen van een dikke en vijf gevallen van een dunne rā', het vijfde geval (imāla) en de woorden waar beide mogen heb ik niet met een sterke bron bevestigd. Laat je docent die gevallen nakijken."))
+LES["t9"].update(dict(
+  lead=TUH+", vers 35 tot 47, "+IDAH+" en "+FATH+".",
+  ok="Dat de madd uit een oorspronkelijke madd (aṣlī of ṭabīʿī) en een afgeleide madd (farʿī) bestaat, en dat de afgeleide madd drie regels kent (wājib, jāʾiz en lāzim), staat in de Tuḥfa. De oorspronkelijke madd duurt twee tellen volgens beide commentaren (Īḍāḥ p. 26, Fatḥ Rabb al-Bariyya p. 34). De madd badal is een madd met een hamza vóór de rekletter (Īḍāḥ p. 30). "+KQ,
+  open="Fatḥ Rabb al-Bariyya (p. 40) noemt voor de badal twee en vier tellen (zes alleen bij Warsh). Dat Ḥafṣ twee tellen kiest, zoals de les zegt, noemt het commentaar niet apart. De madd ʿiwaḍ en de ṣila staan niet in de commentaren die ik las. Een tel als een vingerbeweging is een didactische maat.",
+  ao={"s9-iwad":"De madd ʿiwaḍ heb ik niet in een sterke bron gevonden. Laat dit door je docent bevestigen."}))
+LES["t10"].update(dict(
+  lead=MUQ+" (hoofdstuk over madd en qaṣr), "+TUH+", vers 42, "+IDAH+" en "+FATH+".",
+  ok="De Muqaddima zegt dat de madd verplicht is (wājib) als de hamza in hetzelfde woord op de rekletter volgt (muttaṣil), en toegestaan (jāʾiz) als de hamza in het volgende woord staat (munfaṣil). Voor Ḥafṣ noemt Fatḥ Rabb al-Bariyya (p. 38 en 39) vier of vijf tellen voor beide. "+KQ,
+  open="De ṣila ṣughrā en kubrā met hun uitzonderingen en de regel om beide in één vers even lang te rekken heb ik niet met een sterke bron bevestigd. Dat een andere route bij de munfaṣil ook twee tellen kent staat niet meer in de les: het commentaar noemt twee alleen voor Qālūn."))
+LES["t11"].update(dict(st="s",
+  lead=MUQ+" (hoofdstuk over madd en qaṣr), "+TUH+", vers 48 tot 57, "+IDAH+" en "+FATH+".",
+  ok="De Muqaddima zegt dat de madd lāzim ontstaat als een sukūn op de rekletter volgt, zowel bij doorlezen als bij stoppen, en dat ze lang wordt aangehouden. Ze noemt de madd ʿāriḍ lil-sukūn jāʾiz: de sukūn ontstaat doordat je stopt. De Tuḥfa onderscheidt vier soorten lāzim (kalimī en ḥarfī, elk mukhaffaf of muthaqqal). Fatḥ Rabb al-Bariyya geeft voor de ʿāriḍ twee, vier of zes tellen (p. 40) en voor de lāzim zes tellen (p. 41 en 42; Īḍāḥ: drie alifs). De zachte klinkers (līn) volgen bij stoppen dezelfde tellen als de ʿāriḍ. "+KQ,
+  open="De zeldzame lāzim mukhaffaf (één woord, twee plaatsen in Soera Yūnus) en de namen van de losse letters heb ik niet met een sterke bron bevestigd."))
+LES["t12"].update(dict(
+  lead=TUH+", vers 30 tot 34, "+IDAH+", p. 23 tot 25, en "+FATH+", p. 29 tot 32.",
+  ok="Er zijn drie soorten. Bij twee gelijke letters (mithlayn, eerste stil en tweede met klinker) smelt je samen. Bij letters die dicht bij elkaar liggen (mutaqāribayn) lees je gewoonlijk apart, met uitzonderingen zoals de lām vóór de rā'. Bij letters met dezelfde plek maar andere eigenschappen (mutajānisayn) lees je ook gewoonlijk apart, behalve bij enkele paren. "+KQ,
+  open="Hoeveel paren bij mutajānisayn samensmelten verschilt per commentaar: vijf bij al-Jamzūrī zelf (Īḍāḥ), zeven bij Kushaydān. Welke paren, de uitzondering voor een rekletter, de onvolledige samensmelting van de ط, de twee plaatsen waar beide mogen en de idghām kabīr heb ik daarom niet vastgelegd. Laat je docent dit nakijken."))
+LES["t13"].update(dict(
+  lead=MUQ+" (hoofdstuk over waqf en ibtidāʾ).",
+  ok="De Muqaddima verdeelt de stops in drie goede: tamm (geen verband met wat volgt), kāfī (alleen verband in betekenis) en ḥasan (verband in de woorden). Na een ḥasan mag je niet weer beginnen, behalve na het eind van een vers. Alles wat niet voltooid is, is qabīḥ: daar stop je alleen als je moet en je begint weer vóór dat punt. De Muqaddima zegt ook dat er in de Koran geen stop is die verplicht of verboden is zonder reden. "+KQ,
+  open="De voorbeelden bij de drie stops, de indeling in gedwongen en gekozen stops en de uitleg van tartīl (73:4) heb ik niet met een sterke bron bevestigd. Een hadith over stoppen na elk vers van de Fātiḥa gebruik ik niet: Abū Dāwūd 4001 staat als ṣaḥīḥ (al-Albānī), Tirmidhī 2927 als ḍaʿīf (Darussalam) op sunnah.com. De graderingen verschillen, dus laat ik het aan je docent."))
+LES["t14"].update(dict(st="d",
+  lead=KFG+".",
+  ok="De Madīna-mushaf gebruikt zes tekens: م (verplicht stoppen), لا (niet stoppen), ج (stoppen of doorlezen is even goed), قلى (stoppen heeft de voorkeur), صلى (doorlezen heeft de voorkeur) en twee keer ∴ (je mag bij één van de twee stoppen, niet bij beide). Het voorbeeld 2:2 voor het dubbele teken staat zo in de glossary. In de Uthmani-tekst staat het teken ۘ van de م bij onder meer 10:65, 54:6 en 36:76. Bij een versslot mag je altijd stoppen (Muqaddima). "+KQ,
+  open="Let op: Ibn al-Jazarī zegt in de Muqaddima dat er in de Koran geen stop is die verplicht of verboden is zonder reden, terwijl de glossary de م 'verplicht' noemt. Hoe die twee samengaan laat ik aan je docent. De uitleg waarom je bij 10:65 stopt heb ik niet met een sterke bron bevestigd. Welk teken een andere mushaf gebruikt, bepaalt je docent.",
+  ao={}))
+LES["t15"].update(dict(st="d",
+  lead=KATH+", bij An-Naḥl 16:98 en At-Tawba 9:1.",
+  ok="Bij 16:98 legt Ibn Kathīr uit dat je bij Allāh toevlucht zoekt voor het lezen, en dat volgens de meeste geleerden de istiʿādha vóór de recitatie hoort. Bij 9:1 zegt hij dat de Basmala bij At-Tawba ontbreekt omdat ze die in het volledige exemplaar niet hebben geschreven. "+KQ,
+  open="Of de istiʿādha aanbevolen of verplicht is, de basmala in Ḥafṣ tussen soera's, de manieren om te beginnen en te verbinden en de drie manieren tussen Al-Anfāl en At-Tawba heb ik niet met een sterke bron bevestigd. Het meningsverschil laat ik aan je docent.",
+  ao={}))
+LES["t17"].update(dict(st="d",
+  lead=MUQ+" (hoofdstuk over tajwīd).",
+  ok="De Muqaddima zegt dat het toepassen van tajwīd verplicht is en dat tajwīd bestaat uit elke letter haar recht en haar eigenschappen geven. "+KQ,
+  open="De indeling in laḥn jalī en laḥn khafī, wat daaronder valt en hoe zwaar elke fout telt, heb ik niet met een sterke bron bevestigd: de Muqaddima gebruikt die termen niet. Laat je docent dit nakijken."))
+LES["t18"].update(dict(
+  lead=MUQ+" (hoofdstuk over waqf op woordeinden).",
+  ok="De Muqaddima zegt dat je bij stoppen op het eind van een woord de volle klinker niet uitspreekt, behalve bij rawm en ishmam. "+KQ,
+  open="De afzonderlijke regels (tanwīn fatḥa wordt alif, ة wordt hāʾ, ṣila valt weg, shadda bij stoppen) en dat volledige stilte de gewone manier in Ḥafṣ is, heb ik niet in de tekst nagelezen. Rawm en ishmam laat ik aan je docent."))
+LES["t19"].update(dict(
+  lead=MUQ+" (hoofdstuk over hamzat al-waṣl).",
+  ok="De Muqaddima zegt dat je bij het beginnen met een hamzat al-waṣl een ḍamma uitspreekt als de derde letter van het werkwoord een ḍamma heeft, en anders een kasra. Bij naamwoorden is het een kasra, behalve bij de lām van het lidwoord. Ze noemt als uitzonderingen ابْن, ابْنَة, ٱمْرُؤ, ٱثْنَيْن, ٱمْرَأَة, ٱسْم en ٱثْنَتَيْن. "+KQ,
+  open="Dat het er tien zijn, de voorbeelden en wat er bij doorlezen gebeurt, heb ik niet in de tekst nagelezen."))
+LES["t8"].update(dict(
+  ok="De lām in Allāh is dik na een fatḥa of ḍamma en dun na een kasra, zoals in بِسْمِ ٱللَّهِ (dun). De Muqaddima van Ibn al-Jazarī geeft عَبْدُ ٱللَّهِ als voorbeeld van een dikke lām. "+KQ))
