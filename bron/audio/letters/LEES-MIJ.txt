@@ -1,0 +1,9 @@
+Opnames van de namen van de 28 Arabische letters.
+
+Bron: GCompris (KDE), map voices/ar/alphabet in de repository gcompris-data.
+Opgenomen door: Makni Bassem.
+Licentie: GPL, zoals vermeld in het bestand voices/ar/README van GCompris.
+Bewerking voor Maarij: omgezet van Ogg Vorbis naar mp3 (mono, 64 kbit/s), volume gelijkgetrokken en met korte in- en uitfade.
+Deze opnames zijn nog niet door een docent nagekeken.
+
+Namen: ʾalif, bāʾ, tāʾ, … zoals ze in GCompris klinken. De bestandsnaam is de sleutel van de letter in de app (bijvoorbeeld ba.mp3 voor ب).

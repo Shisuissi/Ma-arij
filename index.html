@@ -112,7 +112,7 @@ a{color:var(--lapis);text-underline-offset:.2em}
 .crumbs a{color:var(--muted);text-decoration:none;white-space:nowrap}
 .crumbs a:hover{color:var(--lapis);text-decoration:underline}
 .crumbs [aria-current]{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:40rem){.crumbs li:not(:last-child):not(:nth-last-child(2)){display:none}.crumbs li:nth-last-child(2)::before{content:none}}
+@media (max-width:61.99rem){.crumbs{flex:1 1 auto;overflow:hidden}.crumbs li:not(:last-child):not(:nth-last-child(2)){display:none}.crumbs li:nth-last-child(2)::before{content:none}.crumbs li:nth-last-child(2) a{overflow:hidden;text-overflow:ellipsis;max-width:14rem}.crumbs li:nth-last-child(2)+li::before{content:"›";margin:0 .45rem;color:var(--muted)}}
 .page{max-width:62rem;margin:0 auto;padding:1.25rem 1rem 5rem}
 @media (min-width:62rem){.page{padding:2rem 2rem 5rem}}
 </style>
@@ -165,7 +165,7 @@ a{color:var(--lapis);text-underline-offset:.2em}
 
 /* ---- levendigheid ---- */
 .snd{margin-left:auto}
-@media (max-width:40rem){.snd .snd-t{display:none}.snd{padding:0}}
+@media (max-width:61.99rem){.snd .snd-t{display:none}.snd{padding:0}}
 .snd+.theme{margin-left:.4rem}
 .btn,.btn-w,.opt,.brow,.tile,.lc,.rail button{transition:transform .12s ease,box-shadow .18s ease,background-color .15s,border-color .15s}
 .btn:hover,.btn-w:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,27,51,.18)}
@@ -1559,11 +1559,9 @@ body.lvc-open{overflow:hidden}
 .lm-mouth{margin-top:.9rem}.lm-mouth svg.mouth{display:block;width:100%;max-width:24rem;height:auto;margin:0 auto .6rem;border-radius:12px;background:var(--sheet);border:1px solid var(--line)}
 .pts.wide li{grid-template-columns:7.6rem 1fr}.pts.wide .ar{font-size:1.3rem}
 .sxs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .4rem}
-.sx{display:inline-flex;flex-direction:column;align-items:center;gap:.1rem;padding:.35rem .8rem .4rem;background:var(--sheet);border:1px solid var(--line);border-radius:10px;cursor:pointer;color:inherit;font:inherit;min-width:4.2rem}
+.sx{display:inline-flex;flex-direction:column;align-items:center;gap:.1rem;padding:.35rem .8rem .4rem;background:var(--sheet);border:1px solid var(--line);border-radius:10px;color:inherit;font:inherit;min-width:4.2rem}
 .sx .ar{font-size:1.6rem;line-height:1.5;direction:rtl;color:var(--lapis)}
 .sx i{font:600 .78rem var(--f-ui);color:var(--muted);font-style:normal}
-.sx:hover,.sx:focus-visible{border-color:var(--lapis);background:var(--tint)}
-.sxm{margin-top:.4rem}
 .mk-sum{margin:.6rem 0 1rem}.mk-sum ol{margin:0;padding-left:1.2rem;display:grid;gap:.5rem}.mk-sum li{line-height:1.5}.mk-sum .small{margin-top:.9rem}
 @media (prefers-reduced-motion:reduce){svg.mouth animate{display:none}}
 :root[data-theme="dark"] .lc-a-keel{background:#4A3510;color:#F2D9A8}:root[data-theme="dark"] .lc-a-tong{background:#5A2620;color:#F5CBC4}:root[data-theme="dark"] .lc-a-lippen{background:#3B2C5A;color:#DDD0F5}:root[data-theme="dark"] .lc-a-holte,:root[data-theme="dark"] .lc-a-neus{background:#164A35;color:#C4EBD8}
@@ -2685,6 +2683,7 @@ article.lc.lcf{display:flex;flex-direction:column;gap:.6rem;padding:0;border:0;b
   .lcf5 .lcf-pl .lc-px{font-size:.72rem}.lcf5 .lc-forms b{font-size:1.4rem}
 }
 .lcf .lc-rail{padding:0 .3rem}
+@media (min-width:40rem){.lcf .lc-forms span{padding-bottom:.55rem}.lcf .lc-forms b{transform:translateY(-.3rem)}.lcf .lc-forms i{margin-top:.3rem}.rp-ex{padding:.6rem .9rem .7rem}.rp-ex .ar{line-height:1.9}}
 .lcfs .lcf-win>svg.mouth{left:35%;width:65%}
 .lcfs .lcf-id{right:auto;width:calc(35% - .4rem);flex-direction:column;gap:.35rem}
 .lcfs .lcf-nm{padding-top:0}
@@ -7300,7 +7299,8 @@ window.CORE=CORE;
       var sv=x.querySelector(".lcf-win>svg.mouth");
       if(sv){sv.setAttribute("viewBox","-44 -70 388 346");sv.setAttribute("preserveAspectRatio","xMidYMax meet");}
       if(!phone)return;
-      x.style.height=Math.max(300,a.h-14)+"px";
+      var hh=Math.max(300,a.h-14),cw=x.clientWidth;if(window.innerWidth>=640&&cw>0)hh=Math.min(hh,Math.round(cw*2));
+      x.style.height=hh+"px";
       var w=x.querySelector(".lcf-win");if(!w||!sv)return;
       var k=0,st=0,ss=0;
       for(;;){
@@ -7642,13 +7642,6 @@ window.CORE=CORE;
       root.appendChild(el("p","ref",ayahRef(it.ref,it.ar)));
       var ay=ayahRow(it.ar,it.ref);
       if(ay){root.appendChild(ay.row);root.appendChild(ay.cr);root.appendChild(ay.msg);}
-      else{
-      var sw=el("div","pw-row"),sb=el("button","lc-snd pw-say");sb.type="button";
-      sb.innerHTML=SPK+"Lees voor";sb.setAttribute("aria-label","Laat de computerstem het woord voorlezen");
-      var sm=el("p","small pw-msg");sm.hidden=true;
-      sb.addEventListener("click",function(){sayText(sayWordText(it),sm);});
-      sw.appendChild(sb);root.appendChild(sw);root.appendChild(sm);
-      }
       root.appendChild(el("p","q",it.q||S.practice.q));
       var opts=el("div","opts"),fbBox=el("div"),hintBox=el("p","hint");hintBox.hidden=true;hintBox.textContent=it.hint;
       var done=false;
@@ -7774,6 +7767,7 @@ window.CORE=CORE;
     var r=$("view-bronnen");r.innerHTML="";
     r.appendChild(pageHead("ph1","Voor ouders en docenten","Bronnen","Hier staan de bronnen en kanttekeningen bij elke les, zodat je alles zelf kunt nalezen. Alle lessen zijn een concept en moeten door een docent worden nagekeken."));
     r.appendChild(el("div","bq-top",'<h2>Bronnen voor ouders</h2><p>Hier staan de bronnen en kanttekeningen bij elke les, zodat je alles zelf kunt nalezen. Alle lessen zijn een concept en moeten door een docent worden nagekeken.</p>'));
+    r.appendChild(el("details","bq-les",'<summary>Opnames en geluid</summary><div class="bq-in"><p><strong>Namen van de letters.</strong> Opnames van Makni Bassem uit het opensourceprogramma GCompris, onder de GPL-licentie. De opnames zijn nog niet door een docent nagekeken. </p><p><strong>Koranverzen.</strong> Opnames van Dr. Ayman Suwaid, afkomstig van everyayah.com.</p></div>'));
     var B=window.CORE&&window.CORE.bron;
     ALL.forEach(function(l){
       if(!l.built)return;
@@ -7916,7 +7910,7 @@ window.CORE=CORE;
   });
   var LETBY={};LET.forEach(function(L){LETBY[L.k]=L;});
   var SPK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
-  var TTSNOTE="De luidsprekerknop bij de mond zegt eerst de naam en dan de klank, met de Arabische stem van je toestel. Die stem is een hulpmiddel en klinkt niet altijd goed. De klanken hieronder zijn een eerste benadering met Nederlandse voorbeelden. Vertrouw bij twijfel op je docent.";
+  var TTSNOTE="De luidsprekerknop bij de mond speelt de opname van de naam van de letter. De klanken hieronder zijn een eerste benadering met Nederlandse voorbeelden. Vertrouw bij twijfel op je docent.";
   /* uitspraakplaat: zijaanzicht van mond en keel, met de plek van een letter gemarkeerd */
   var MPT=CORE.makhraj.dots;
   var MAREA=CORE.makhraj.areaOfPoint;
@@ -7980,7 +7974,7 @@ window.CORE=CORE;
     return '<div class="lc-rail" aria-hidden="true"><p class="rl-h">Van diep achter in je keel naar voren</p><div class="rl-bar">'+cells+'</div><div class="rl-t"><span style="flex:3">keel</span><span style="flex:10">tong</span><span style="flex:2">lippen</span></div></div>';
   }
   var LPX=CORE.makhraj.letterNotes;
-  function ttsBtn(L){return '<button type="button" class="lc-snd lc-tts lc-mini" data-n="'+L.nm+'" data-v="'+L.sv+'" title="Luister: naam en klank" aria-label="Luister: de computerstem zegt de naam en de klank van '+L.n+'">'+SPK.replace('width="16" height="16"','width="20" height="20"')+'</button>';}
+  function ttsBtn(L){return '<button type="button" class="lc-snd lc-tts lc-mini" data-k="'+L.k+'" data-n="'+L.nm+'" data-v="'+L.sv+'" title="Luister naar de naam van de letter" aria-label="Luister naar de opname van de naam van de letter '+L.n+'">'+SPK.replace('width="16" height="16"','width="20" height="20"')+'</button>';}
   function mkPlek(letter,btn){
     if(!LS.makhraj||!LS.makhraj.map)return "";
     var pts=LS.makhraj.map.pts,idx=-1;
@@ -8016,8 +8010,7 @@ window.CORE=CORE;
         +'<p class="lc-s">'+L.s+'</p>'+(pl?pl:'<div class="lc-act">'+ttsBtn(L)+'</div><p class="lc-msg small" hidden></p>')+'</article>';
     }).join("")+'</div>';
   }
-  var VW={"نبي": "نَبِيّ", "بيت": "بَيْت", "باب": "بَاب", "ثبت": "ثَبَتَ", "جبن": "جُبْن", "حبيب": "حَبِيب", "تخت": "تَخْت", "تاج": "تَاج", "نبح": "نَبَحَ", "يجب": "يَجِبُ", "دين": "دِين", "بذر": "بَذْر", "جزر": "جَزَر", "زيت": "زَيْت", "نور": "نُور", "بدر": "بَدْر", "سيد": "سَيِّد", "شيخ": "شَيْخ", "صبر": "صَبْر", "ضرب": "ضَرْب", "نسب": "نَسَب", "حضر": "حَضَرَ", "طين": "طِين", "ظبي": "ظَبْي", "عين": "عَيْن", "غيب": "غَيْب", "بعث": "بَعَثَ", "يغيب": "يَغِيبُ", "فيل": "فِيل", "قبر": "قَبْر", "كتب": "كَتَبَ", "ليل": "لَيْل", "حمد": "حَمْد", "نهر": "نَهْر"};
-  /* ---------- volledig vers in een vraag: opname van Dr. Ayman Suwaid in plaats van de computerstem ---------- */
+  /* ---------- volledig vers in een vraag: opname van Dr. Ayman Suwaid ---------- */
   var AYAH=/*AYAH-DATA*/{"مِنشَرِّمَاخَلَقَ":["113:2"],"إِنَّآأَنزَلْنَـٰهُفِىلَيْلَةِٱلْقَدْرِ":["97:1"],"وَمِنشَرِّغَاسِقٍإِذَاوَقَبَ":["113:3"],"تَرْمِيهِمبِحِجَارَةٍمِّنسِجِّيلٍ":["105:4"],"لَكُمْدِينُكُمْوَلِىَدِينِ":["109:6"],"أَلَمْيَجْعَلْكَيْدَهُمْفِىتَضْلِيلٍ":["105:2"],"عَمَّيَتَسَآءَلُونَ":["78:1"],"إِنَّآأَعْطَيْنَـٰكَٱلْكَوْثَرَ":["108:1"],"قَدْأَفْلَحَمَنزَكَّىٰهَا":["91:9"],"قُلْهُوَٱللَّهُأَحَدٌ":["112:1"],"تَبَّتْيَدَآأَبِىلَهَبٍوَتَبَّ":["111:1"],"وَٱلْفَجْرِ":["89:1"],"ٱلْحَاقَّةُ":["69:1"],"ٱلْقَارِعَةُ":["101:1"],"إِنَّٱلْإِنسَٰنَلَفِىخُسْرٍ":["103:2"],"كَذَّبَتْثَمُودُبِطَغْوَىٰهَآ":["91:11"],"وَلِمَنْخَافَمَقَامَرَبِّهِۦجَنَّتَانِ":["55:46"],"قَدْأَفْلَحَٱلْمُؤْمِنُونَ":["23:1"],"فِىجَنَّةٍعَالِيَةٍ":["69:22","88:10"],"فِيهِمَاعَيْنَانِتَجْرِيَانِ":["55:50"],"ٱلْحَمْدُلِلَّهِرَبِّٱلْعَٰلَمِينَ":["1:2"],"فِيهَاكُتُبٌقَيِّمَةٌ":["98:3"],"وَتَكُونُٱلْجِبَالُكَٱلْعِهْنِٱلْمَنفُوشِ":["101:5"],"وَٱلْجِبَالَأَوْتَادًا":["78:7"],"خَلَقَٱلْإِنسَٰنَمِنْعَلَقٍ":["96:2"],"إِنَّآأَعْطَيْنَٰكَٱلْكَوْثَرَ":["108:1"],"ٱقْرَأْبِٱسْمِرَبِّكَٱلَّذِيخَلَقَ":["96:1"],"ٱهْدِنَاٱلصِّرَٰطَٱلْمُسْتَقِيمَ":["1:6"],"قَالَرَبِّٱشْرَحْلِيصَدْرِي":["20:25"],"وَلَمْيَكُنلَّهُۥكُفُوًاأَحَدٌ":["112:4"],"فِيجِيدِهَاحَبْلٌمِّنمَّسَدٍ":["111:5"],"فَلْيَعْبُدُوارَبَّهَٰذَاالْبَيْتِ":["106:3"]}/*END-AYAH*/;
   var SN={"1":"Al-Fātiḥa","2":"Al-Baqara","3":"Āl ʿImrān","6":"Al-Anʿām","20":"Ṭā-Hā","23":"Al-Muʾminūn","36":"Yā Sīn","48":"Al-Fatḥ","55":"Ar-Raḥmān","69":"Al-Ḥāqqa","76":"Al-Insān","78":"An-Naba","88":"Al-Ghāshiya","89":"Al-Fajr","91":"Ash-Shams","96":"Al-ʿAlaq","97":"Al-Qadr","98":"Al-Bayyina","99":"Az-Zalzala","101":"Al-Qāriʿa","103":"Al-ʿAṣr","105":"Al-Fīl","106":"Quraysh","108":"Al-Kawthar","109":"Al-Kāfirūn","111":"Al-Masad","112":"Al-Ikhlāṣ","113":"Al-Falaq"};
   function snLabel(k){var q=k.split(":");return (SN[q[0]]||"Koran")+" "+k;}
@@ -8051,7 +8044,7 @@ window.CORE=CORE;
     sb.innerHTML=SPK+"Luister";sb.setAttribute("aria-label","Luister naar Dr. Ayman Suwaid, die het vers reciteert");
     var cr=el("p","small pw-cr");if(showRef){cr.setAttribute("data-base",snLabel(k));cr.textContent=snLabel(k);}else cr.hidden=true;
     var sm=el("p","small pw-msg");sm.hidden=true;
-    sb.addEventListener("click",function(){playAyah(k,sb,cr,sm,function(){sayText(String(t).replace(/<[^>]+>/g,"").trim(),sm);});});
+    sb.addEventListener("click",function(){playAyah(k,sb,cr,sm,function(){sm.textContent="De opname kan nu niet worden afgespeeld. Controleer je internet en probeer het nog een keer.";sm.hidden=false;});});
     sw.appendChild(sb);
     return {row:sw,cr:cr,msg:sm,key:k};
   }
@@ -8068,36 +8061,24 @@ window.CORE=CORE;
     }
     return ref.replace(/^Koran (\d+):(\d+)/,function(m,a,b){return SN[a]?SN[a]+" "+a+":"+b:m;});
   }
-  function sayText(text,msg){
-    function say(t){msg.textContent=t;msg.hidden=!t;}
-    var ss=window.speechSynthesis;
-    if(!ss||typeof SpeechSynthesisUtterance==="undefined"){say("Dit toestel kan geen tekst uitspreken. Vraag het je docent.");return;}
-    var vs=ss.getVoices()||[],v=null;
-    for(var i=0;i<vs.length;i++){if(/^ar/i.test(vs[i].lang)){v=vs[i];break;}}
-    if(!v){say("Geen Arabische stem gevonden op dit toestel. Voeg een Arabische stem toe in de instellingen van je toestel.");return;}
-    say("");
-    try{ss.cancel();var u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.7;ss.speak(u);}
-    catch(x){say("Afspelen lukte niet. Vraag het je docent.");}
-  }
-  function sayWordText(it){
-    var plain=(it.say||it.ar).replace(/<[^>]+>/g,"").trim();
-    return VW[plain]||plain;
-  }
+  /* letternamen: echte opnames (Makni Bassem, GCompris, GPL) */
+  var LAUD=/*LAUD*/null;
+  var LA={a:null,btn:null};
+  function laStop(){var a=LA.a,b=LA.btn;LA.a=null;LA.btn=null;if(a){try{a.pause();}catch(e){}}if(b)b.classList.remove("lc-on");}
+  function laSrc(k){return (LAUD&&LAUD[k])||"audio/letters/"+k+".mp3";}
   function speakAr(btn){
-    var msg=btn.closest(".lc").querySelector(".lc-msg");
-    function say(t){msg.textContent=t;msg.hidden=!t;}
-    var ss=window.speechSynthesis;
-    if(!ss||typeof SpeechSynthesisUtterance==="undefined"){say("Dit toestel kan geen tekst uitspreken. Vraag het je docent.");return;}
-    var vs=ss.getVoices()||[],v=null;
-    for(var i=0;i<vs.length;i++){if(/^ar/i.test(vs[i].lang)){v=vs[i];break;}}
-    if(!v){say("Geen Arabische stem gevonden op dit toestel. Voeg een Arabische stem toe in de instellingen van je toestel.");return;}
-    say("");btn.classList.add("lc-on");setTimeout(function(){btn.classList.remove("lc-on");},2400);
-    try{
-      ss.cancel();
-      [btn.getAttribute("data-n"),btn.getAttribute("data-v")].forEach(function(t){
-        var u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.7;ss.speak(u);
-      });
-    }catch(x){say("Afspelen lukte niet. Vraag het je docent.");}
+    var box=btn.closest(".lc"),msg=box&&box.querySelector(".lc-msg"),k=btn.getAttribute("data-k");
+    function tts(){if(btn)btn.classList.remove("lc-on");if(msg){msg.textContent="De opname van deze letter kan nu niet worden afgespeeld.";msg.hidden=false;}}
+    if(!k||typeof Audio==="undefined"){tts();return;}
+    laStop();try{ayStop();}catch(e){}
+    if(msg){msg.textContent="";msg.hidden=true;}
+    var a;try{a=new Audio(laSrc(k));}catch(e){tts();return;}
+    LA.a=a;LA.btn=btn;btn.classList.add("lc-on");
+    var bad=function(){if(LA.a!==a)return;laStop();tts();};
+    a.addEventListener("ended",function(){if(LA.a===a)laStop();});
+    a.addEventListener("error",bad);
+    var pr;try{pr=a.play();}catch(e){bad();return;}
+    if(pr&&pr.catch)pr.catch(function(e){if(LA.a!==a)return;if(e&&e.name==="NotAllowedError"){laStop();return;}bad();});
   }
   document.addEventListener("click",function(e){
     var b=e.target.closest?e.target.closest(".lc-tts"):null;if(!b)return;speakAr(b);
@@ -8135,7 +8116,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
         fail:"Net niet: je hebt 4 van 5 nodig. Je zit er dichtbij. Kijk nog eens naar de regels, vooral naar de basisvorm en de puntjes."
       },
       src:'<p><strong>Bronnen.</strong> De namen en vormen van de letters, de plek van de puntjes en de letters die niet aan de volgende letter vastzitten (ا د ذ ر ز و) volgen de gangbare leerboeken voor Arabisch en Koranlezen, zoals Al-Dirassa Institute. De ligging van de keel- en tongletters komt uit de les over de makhārij. De samenvatting en de plaatjes van mond en keel volgen die les. De plaatjes zijn een vereenvoudigd zijaanzicht en geen medische tekening.</p>'
-        +c.src+'<p>De klankvergelijkingen met Nederlandse en Engelse woorden zijn een eerste benadering en geen uitspraakles. De computerstem is een hulpmiddel van het toestel en niet gecontroleerd. De uitleg waarom de vormen veranderen is een didactische samenvatting. Deze les is een concept en moet nog door een docent worden nagekeken.</p>'
+        +c.src+'<p>De klankvergelijkingen met Nederlandse en Engelse woorden zijn een eerste benadering en geen uitspraakles. De letternamen zijn opnames van Makni Bassem uit het programma GCompris (GPL) en zijn nog niet door een docent nagekeken. De uitleg waarom de vormen veranderen is een didactische samenvatting. Deze les is een concept en moet nog door een docent worden nagekeken.</p>'
     };
   }
   LS.makhraj={
@@ -8915,7 +8896,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
     },
     src:`
   <p><strong>Bronnen.</strong> De vorm van de letters, de plek van de puntjes en de zes letters die niet aan de volgende letter vastzitten (ا د ذ ر ز و) zijn schriftkunde: je kunt ze in een gedrukte Koran nakijken. De plek van de klanken in de mond volgt de les over de makhārij, die de Muqaddima van Ibn al-Jazarī volgt.</p>
-  <p>De klankvergelijkingen met Nederlandse en Engelse woorden zijn een eerste benadering en geen uitspraakles. De computerstem is een hulpmiddel van het toestel en niet gecontroleerd. De precieze tongplek komt in de les over de makhārij en bij je docent. De uitleg waarom de vormen veranderen is een didactische samenvatting. De plaatjes van mond en keel zijn een vereenvoudigd zijaanzicht. Deze les is een concept en moet nog door een docent worden nagekeken.</p>
+  <p>De klankvergelijkingen met Nederlandse en Engelse woorden zijn een eerste benadering en geen uitspraakles. De letternamen zijn opnames van Makni Bassem uit het programma GCompris (GPL) en zijn nog niet door een docent nagekeken. De precieze tongplek komt in de les over de makhārij en bij je docent. De uitleg waarom de vormen veranderen is een didactische samenvatting. De plaatjes van mond en keel zijn een vereenvoudigd zijaanzicht. Deze les is een concept en moet nog door een docent worden nagekeken.</p>
 `
   };
 
@@ -9390,15 +9371,11 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
   function sdefs(a){return '<div class="defs">'+a.map(function(x){return sdef(x[0],x[1],x[2]);}).join("")+'</div>';}
   function sxrow(a){
     return '<div class="sxbox"><div class="sxs">'+a.map(function(x){
-      return '<button type="button" class="sx" data-t="'+x[1]+'" aria-label="Laat de computerstem '+x[2]+' zeggen"><span class="ar" lang="ar">'+x[0]+'</span><i>'+x[2]+'</i></button>';
-    }).join("")+'</div><p class="small sxm" hidden></p></div>';
+      return '<div class="sx"><span class="ar" lang="ar">'+x[0]+'</span><i>'+x[2]+'</i></div>';
+    }).join("")+'</div></div>';
   }
-  document.addEventListener("click",function(e){
-    var b=e.target.closest?e.target.closest(".sx"):null;if(!b)return;
-    var box=b.closest(".sxbox");sayText(b.getAttribute("data-t"),box.querySelector(".sxm"));
-  });
   function sumList(a,small){return '<div class="mk-sum"><ol>'+a.map(function(x){return '<li><strong>'+x[0]+'</strong> '+x[1]+'</li>';}).join("")+'</ol>'+(small?'<p class="small">'+small+'</p>':'')+'</div>';}
-  var SNOTE="De computerstem is een hulpmiddel van je toestel en klinkt niet altijd goed. Vertrouw bij twijfel op je docent.";
+  var SNOTE="Hoe dit klinkt, laat je docent je horen.";
   /* Arabisch in lopende tekst: in een eigen lettertype, buiten tekens die al Arabisch zijn */
   function waHTML(h){
     if(!h)return h;
@@ -9447,7 +9424,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
         pass:"Door! Eén foutje is prima. Lees hieronder kort wat je miste, dan zit het er ook echt in.",
         fail:"Net niet: je hebt 4 van 5 nodig. Je zit er dichtbij. Kijk nog eens naar de regels en het waarom."
       },
-      src:c.src+'<p>De klankvergelijkingen met Nederlandse woorden zijn een eerste benadering en geen uitspraakles. De computerstem is een hulpmiddel van het toestel en niet gecontroleerd. De uitleg waarom iets zo is, is een didactische samenvatting. Deze les is een concept en moet nog door een docent worden nagekeken.</p>'
+      src:c.src+'<p>De klankvergelijkingen met Nederlandse woorden zijn een eerste benadering en geen uitspraakles. De uitleg waarom iets zo is, is een didactische samenvatting. Deze les is een concept en moet nog door een docent worden nagekeken.</p>'
     };
   }
 
@@ -9576,7 +9553,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Het cirkeltje.","Een klein cirkeltje op een letter betekent: geen klinker. De letter wordt kort aan de klinker ervoor vastgemaakt."],
       ["Waarom.","In de oudste teksten stonden de klinkers er niet bij. Ze zijn later toegevoegd, zodat ook wie het woord niet kent, het goed kan lezen."]
     ],"Vrijwel alle Arabische tekst voor lezers staat zonder klinkers. In de Koran en in lesboeken staan ze er wel bij. Daarom leer je ze nu."),
-    idea:'<h2>Het idee: de klinker staat bij de letter</h2><p class="intro">In het Arabisch krijgt elke letter een klinker, of het teken dat er geen is. Tik op een knop om te horen hoe het klinkt.</p>'
+    idea:'<h2>Het idee: de klinker staat bij de letter</h2><p class="intro">In het Arabisch krijgt elke letter een klinker, of het teken dat er geen is.</p>'
       +sdefs([
         ["بَ","Fatḥa","Een klein schuin streepje boven de letter. Korte a, zoals in \"bak\". بَ = ba."],
         ["بِ","Kasra","Een klein schuin streepje onder de letter. Korte i, zoals in \"bit\". بِ = bi."],
@@ -10008,7 +9985,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Alif met golfje.","آ is een hamza met een lange aa."],
       ["Twee eindletters.","Aan het eind van een woord staat soms een ة (een tā') of een ى (een lange aa). Ze lijken op andere letters."]
     ]),
-    idea:'<h2>Het idee: een klein teken met veel vormen</h2><p class="intro">De hamza is een medeklinker en heeft geen vaste vorm. Ze zit op de letter die bij haar klinker past. Tik op een knop om te horen hoe het klinkt.</p>'
+    idea:'<h2>Het idee: een klein teken met veel vormen</h2><p class="intro">De hamza is een medeklinker en heeft geen vaste vorm. Ze zit op de letter die bij haar klinker past.</p>'
       +sdefs([
         ["ء","Hamza","Een klein teken met een kopje. Een korte stop in de keel. Alleen of op een drager."],
         ["أ إ","Hamza op een alif","Boven de alif bij een fatḥa of ḍamma. Onder de alif bij een kasra."],
@@ -10240,7 +10217,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Losse letters.","Sommige soera's beginnen met losse letters. Je leest ze bij hun naam."],
       ["Tekens voor de bladzijde.","Er zijn tekens voor het einde van een vers, voor een rubʿ al-ḥizb en voor een knielbuiging."]
     ],"De tekens voor stoppen en de kleine tekens voor tajweedregels komen in fase 2."),
-    idea:'<h2>Het idee: dezelfde letters, meer tekens</h2><p class="intro">De mushaf is geschreven in de oude spelling van de Koran. Waar een letter in de oude spelling niet is geschreven, staat nu soms een klein teken. Tik op een knop om te horen hoe het klinkt.</p>'
+    idea:'<h2>Het idee: dezelfde letters, meer tekens</h2><p class="intro">De mushaf is geschreven in de oude spelling van de Koran. Waar een letter in de oude spelling niet is geschreven, staat nu soms een klein teken.</p>'
       +sdefs([
         ["هَٰذَا","Kleine alif","Een klein rechtop streepje boven de letter. Een lange aa. Hier: hāthā, dit."],
         ["ٱلْ","Verbindingsalif","Een alif met een klein teken erboven. Hij klinkt alleen aan het begin, zoals je in de vorige les leerde."],
@@ -10364,7 +10341,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Shidda, bayniyyah, rakhawa.","De klank stopt helemaal, half of loopt door."],
       ["De rest.","Dik en dun komt in de volgende les. De overige eigenschappen zie je later, bij hun eigen regel."]
     ],"Je leert de eigenschappen nu kennen. Hoe je ze uitspreekt, oefen je met je docent."),
-    idea:`<h2>Het idee: plek en manier</h2><p class="intro">Twee letters kunnen van dezelfde plek komen en toch anders klinken. Het verschil zit in de manier. Die manier heet de ṣifa, in het meervoud ṣifāt. Tik op een knop om de computerstem te horen.</p>`
+    idea:`<h2>Het idee: plek en manier</h2><p class="intro">Twee letters kunnen van dezelfde plek komen en toch anders klinken. Het verschil zit in de manier. Die manier heet de ṣifa, in het meervoud ṣifāt.</p>`
       +sdefs([
         ["مَخْرَج","Makhraj","De plek waar de letter vandaan komt. Dat leerde je in de vorige les."],
         ["صِفَة","Ṣifa","De manier waarop de letter klinkt. Elke letter heeft meerdere eigenschappen tegelijk."]
@@ -10482,7 +10459,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Hoe dik.","De klinker bepaalt hoe dik. Met een fatḥa en een alif is het sterkst, met een kasra het zwakst."],
       ["Alle andere letters.","Die klinken dun. Drie letters wisselen: de alif, de rā' en de lām in Allāh."]
     ],"Je leert de regels kennen. De uitspraak oefen je met je docent."),
-    idea:`<h2>Het idee: een volle of een lichte mond</h2><p class="intro">Tafkhīm is een dikke, volle klank. Tarqīq is een dunne, lichte klank. Tik op een knop en luister naar het verschil. Let op: de computerstem laat het verschil niet altijd goed horen.</p>`
+    idea:`<h2>Het idee: een volle of een lichte mond</h2><p class="intro">Tafkhīm is een dikke, volle klank. Tarqīq is een dunne, lichte klank.</p>`
       +sdefs([
         ["تَفْخِيم","Tafkhīm","Dik: de achterkant van de tong gaat omhoog en de mond klinkt vol."],
         ["تَرْقِيق","Tarqīq","Dun: de tong blijft laag en de klank is licht."]
@@ -10598,7 +10575,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Een dikke letter erna.","Na een kasra, met een dikke letter erna in hetzelfde woord, is de rā' toch dik."],
       ["Bij stoppen.","Aan het eind van een woord kijk je naar wat ervoor staat."]
     ],"Er zijn nog enkele zeldzame gevallen. Die laat je docent horen."),
-    idea:`<h2>Het idee: de rā' past zich aan</h2><p class="intro">De zeven letters van de vorige les zijn altijd dik. De rā' niet. Ze neemt de klank over van wat ze omringt. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: de rā' past zich aan</h2><p class="intro">De zeven letters van de vorige les zijn altijd dik. De rā' niet. Ze neemt de klank over van wat ze omringt.</p>`
       +sdefs([
         ["رَ","Dik (tafkhīm)","De rā' klinkt vol, met de tong omhoog. Bij een fatḥa en een ḍamma."],
         ["رِ","Dun (tarqīq)","De rā' klinkt licht, met de tong laag. Bij een kasra."]
@@ -10716,7 +10693,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Alle andere lām's.","Die zijn dun."],
       ["Meer niet.","Wat er gebeurt als je met het woord begint, laat ik aan je docent."]
     ],"De uitspraak oefen je met je docent."),
-    idea:`<h2>Het idee: de lām volgt de klinker ervoor</h2><p class="intro">Het woord Allāh heeft een eigen regel voor zijn lām. Je kijkt naar de klinker vlak ervoor, en niet naar iets anders. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: de lām volgt de klinker ervoor</h2><p class="intro">Het woord Allāh heeft een eigen regel voor zijn lām. Je kijkt naar de klinker vlak ervoor, en niet naar iets anders.</p>`
       +sdefs([
         ["ٱللَّهُ","Allāh","De lām met een shadda. In dit woord is de lām soms dik. Ze heet de lām al-jalāla, de lām van de majesteit."]
       ])
@@ -10827,7 +10804,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Aṣlī.","De gewone rek: twee tellen, als er geen hamza of sukūn op volgt."],
       ["Badal.","Een tweede soort die ook twee tellen duurt: een hamza vóór de rekletter."]
     ],"Hoe lang jullie een tel laten duren, bepaalt je docent."),
-    idea:`<h2>Het idee: rekken met een vaste maat</h2><p class="intro">Je kent de lange klinkers uit les 4. Madd is de regel dat je ze vasthoudt, en hoe lang. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: rekken met een vaste maat</h2><p class="intro">Je kent de lange klinkers uit les 4. Madd is de regel dat je ze vasthoudt, en hoe lang.</p>`
       +sdefs([
         ["مَدّ","Madd","Een lange klinker rekken: de alif, wāw of yā' vasthouden."],
         ["حَرَكَة","Tel","De maat voor de lengte. Eén tel is ongeveer de tijd van één vingerbeweging. Dat is een gangbare maat."]
@@ -10932,7 +10909,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Munfaṣil.","De rekletter staat aan het eind van een woord en de hamza aan het begin van het volgende."],
       ["Lengte.","Voor Ḥafṣ noemt het commentaar bij beide vier of vijf tellen. Je docent bepaalt welke."]
     ],"De lengtes in tellen zijn die van Ḥafṣ. Je docent kan een andere kiezen."),
-    idea:`<h2>Het idee: de hamza als reden</h2><p class="intro">In de vorige les was de rek twee tellen. Nu staat er een hamza achter de rekletter, en dat is een reden voor een langere rek. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: de hamza als reden</h2><p class="intro">In de vorige les was de rek twee tellen. Nu staat er een hamza achter de rekletter, en dat is een reden voor een langere rek.</p>`
       +sdefs([
         ["جَاءَ","Muttaṣil","Verbonden: de rekletter en de hamza staan in één woord."],
         ["مَا أَعْبُدُ","Munfaṣil","Gescheiden: de hamza staat in het volgende woord."]
@@ -11038,7 +11015,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Vaste sukūn.","Staat er een sukūn of shadda achter de rekletter die er altijd staat, dan duurt de rek zes tellen."],
       ["Niet stoppen.","Lees je door, dan is het een gewone rek van twee tellen."]
     ],"De lengtes zijn die van Ḥafṣ. Je docent bepaalt jullie lengte."),
-    idea:`<h2>Het idee: de sukūn als reden</h2><p class="intro">In de vorige les gaf een hamza achter de rekletter een langere rek. Hier is de reden een sukūn. Is die sukūn tijdelijk, dan mag de rek variëren. Is ze vast, dan is de rek vast. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: de sukūn als reden</h2><p class="intro">In de vorige les gaf een hamza achter de rekletter een langere rek. Hier is de reden een sukūn. Is die sukūn tijdelijk, dan mag de rek variëren. Is ze vast, dan is de rek vast.</p>`
       +sdefs([
         ["رَحِيم","ʿĀriḍ","Tijdelijk: de sukūn ontstaat doordat je stopt."],
         ["بَيْت","Līn","Zacht: een wāw of yā' zonder klinker na een fatḥa."],
@@ -11160,7 +11137,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Mutajānisayn.","Twee letters van dezelfde plek, maar met andere eigenschappen, zoals د en ت."],
       ["Mutaqāribayn.","Twee letters die dicht bij elkaar komen, zoals ل en ر."]
     ],"Er zijn uitzonderingen. Je docent laat ze horen."),
-    idea:`<h2>Het idee: twee bewegingen worden één</h2><p class="intro">Twee dezelfde of verwante letters direct na elkaar vragen de tong om twee keer bijna dezelfde beweging. Je smelt ze samen tot één letter met een shadda. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: twee bewegingen worden één</h2><p class="intro">Twee dezelfde of verwante letters direct na elkaar vragen de tong om twee keer bijna dezelfde beweging. Je smelt ze samen tot één letter met een shadda.</p>`
       +sdefs([
         ["مِثْلَيْن","Mithlayn","Twee dezelfde letters: dezelfde plek, dezelfde eigenschappen."],
         ["مُتَجَانِسَيْن","Mutajānisayn","Dezelfde plek, andere eigenschappen."],
@@ -11287,7 +11264,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Drie goede stops.","Volledig (tamm), voldoende (kāfī) en goed (ḥasan). Alle drie mag je gebruiken."],
       ["Een slechte stop.","Een stop waar de betekenis niet af is. Die vermijd je."]
     ],"De indeling volgt de Muqaddima en het commentaar. Je docent laat zien waar jullie stoppen."),
-    idea:`<h2>Het idee: stoppen met de betekenis in je hoofd</h2><p class="intro">Een recitatie is geen rij losse woorden. Elke zin hoort bij een betekenis. Stop je midden in een zin, dan kan de betekenis veranderen of onduidelijk worden. Daarom leer je waar je stopt en waar je weer begint. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: stoppen met de betekenis in je hoofd</h2><p class="intro">Een recitatie is geen rij losse woorden. Elke zin hoort bij een betekenis. Stop je midden in een zin, dan kan de betekenis veranderen of onduidelijk worden. Daarom leer je waar je stopt en waar je weer begint.</p>`
       +sdefs([
         ["وَقْف","Waqf","Stoppen aan het eind van een woord."],
         ["ٱبْتِدَاء","Ibtidā'","Beginnen: opnieuw beginnen na een stop of beginnen met reciteren."]
@@ -11418,7 +11395,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["De ة.","Wordt een hā' met sukūn. ٱلْقَارِعَةُ klinkt als al-qāriʿah."],
       ["Geen volle klinker.","Ibn al-Jazarī waarschuwt ervoor met de volle klinker te stoppen. Alleen bij rawm laat je een deel van de klinker horen."]
     ],"De voorbeelden komen uit de Koran. Je docent laat horen hoe het klinkt."),
-    idea:`<h2>Het idee: stoppen is tot rust komen</h2><p class="intro">Een klinker op het laatste woord verbindt het met het volgende. Als je stopt, is er geen volgend woord om mee te verbinden. De klank komt tot rust op een sukūn. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: stoppen is tot rust komen</h2><p class="intro">Een klinker op het laatste woord verbindt het met het volgende. Als je stopt, is er geen volgend woord om mee te verbinden. De klank komt tot rust op een sukūn.</p>`
       +sdefs([
         ["أَحَدٌ ← أَحَدْ","Sukūn","De klinker valt weg, de letter komt tot rust."],
         ["حَكِيمًا ← حَكِيمَا","Alif","De tanwīn fatḥa wordt een alif."],
@@ -11538,7 +11515,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["De klinker.","Bij ٱلْ is het een fatḥa, bij ٱبْن en ٱسْم een kasra. Bij een werkwoord hangt het af van de derde letter."],
       ["Bij doorlezen.","Dan valt de hamza weg."]
     ],"De voorbeelden zijn uit de Koran. Je docent laat horen hoe het klinkt."),
-    idea:`<h2>Het idee: een steun om te beginnen</h2><p class="intro">Een Arabisch woord begint niet met een stille letter. Begin je op zo'n woord, dan zet je een hamza als steun voor je stem. Lees je door, dan heb je die steun niet nodig. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een steun om te beginnen</h2><p class="intro">Een Arabisch woord begint niet met een stille letter. Begin je op zo'n woord, dan zet je een hamza als steun voor je stem. Lees je door, dan heb je die steun niet nodig.</p>`
       +sdefs([
         ["ٱ","Hamzat al-waṣl","De verbindings-hamza: alleen hoorbaar als je op dat woord begint."],
         ["أ","Hamzat al-qaṭʿ","De snijdende hamza: je spreekt haar altijd uit."]
@@ -11661,7 +11638,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["صلى · قلى · ج.","Je mag stoppen of doorlezen. Bij صلى is doorlezen beter, bij قلى stoppen, bij ج maakt het niet uit."],
       ["Twee keer het teken met punten.","Je stopt bij één van de twee, niet bij allebei."]
     ],"De tekens zijn die van de Madīna-mushaf, zoals de glossary van het King Fahd Complex ze noemt."),
-    idea:`<h2>Het idee: een wegwijzer in de tekst</h2><p class="intro">De tekens staan klein boven de regel, na het woord waar je kunt stoppen. Ze helpen je kiezen waar je stopt. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een wegwijzer in de tekst</h2><p class="intro">De tekens staan klein boven de regel, na het woord waar je kunt stoppen. Ze helpen je kiezen waar je stopt.</p>`
       +sdefs([
         ["م","Mīm","Verplicht stoppen."],
         ["لا","Lā","Niet stoppen."],
@@ -11793,7 +11770,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Vier manieren om te beginnen.","Je scheidt of verbindt de isti'ādha, de basmala en de soera op vier manieren."],
       ["Drie manieren om te verbinden.","Het einde van de ene soera met de basmala en de volgende soera."]
     ],"Wat de geleerden verschillend zeggen, laat je docent zien."),
-    idea:`<h2>Het idee: eerst toevlucht, dan de naam van Allah</h2><p class="intro">Voordat je reciteert zoek je toevlucht bij Allah. Dan begin je met de basmala. Hoe je die verbindt, heeft vaste vormen. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: eerst toevlucht, dan de naam van Allah</h2><p class="intro">Voordat je reciteert zoek je toevlucht bij Allah. Dan begin je met de basmala. Hoe je die verbindt, heeft vaste vormen.</p>`
       +sdefs([
         ["أَعُوذُ بِٱللَّهِ","Isti'ādha","Toevlucht zoeken bij Allah tegen de vervloekte satan."],
         ["بِسْمِ ٱللَّهِ","Basmala","De zin die een soera opent."]
@@ -11918,7 +11895,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Laḥn khafī.","Een verborgen fout, die alleen iemand die tajweed kent hoort. Ze verandert de betekenis niet."],
       ["Zo voorkom je ze.","Leer elke letter vanaf haar plek met haar eigenschappen, en oefen bij een docent."]
     ],"Deze indeling gaat terug op Ibn Mujāhid. Je docent bepaalt hoe jullie ermee omgaan."),
-    idea:`<h2>Het idee: elke letter krijgt wat haar toekomt</h2><p class="intro">Tajweed is elke letter laten klinken vanaf haar eigen plek en met haar eigen eigenschappen. Elke afwijking daarvan is een fout. Sommige fouten hoort iedereen, andere alleen een kenner. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: elke letter krijgt wat haar toekomt</h2><p class="intro">Tajweed is elke letter laten klinken vanaf haar eigen plek en met haar eigen eigenschappen. Elke afwijking daarvan is een fout. Sommige fouten hoort iedereen, andere alleen een kenner.</p>`
       +sdefs([
         ["لَحْن","Laḥn","Een fout of afwijking in de recitatie."],
         ["جَلِيّ","Jalī","Duidelijk: hoor je ook zonder kennis van tajweed."],
@@ -12039,7 +12016,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Ḥarf.","Een kleinwoord. Het heeft op zichzelf geen volle betekenis en krijgt die pas in de zin, zoals min (van), fī (in), wa (en) en lā (niet)."],
       ["Let op.","De Ājurrūmiyya geeft deze tekens. Of een woord een ḥarf is, zie je eraan dat het geen teken van een ism of fiʿl heeft."]
     ],"De indeling in drie en de tekens zijn die van de klassieke grammatica, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: begrijpen begint bij het woord</h2><p class="intro">Allah zegt dat Hij de Koran als een Arabische Koran heeft gezonden, zodat jullie begrijpen (Yūsuf 12:2). Ibn Kathīr legt uit dat het Arabisch de duidelijkste, diepste en meest uitdrukkingsvolle taal is voor wat iemand wil zeggen. Wie wil begrijpen, begint bij de woorden. Eerst de vraag: wat voor woord is dit? Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: begrijpen begint bij het woord</h2><p class="intro">Allah zegt dat Hij de Koran als een Arabische Koran heeft gezonden, zodat jullie begrijpen (Yūsuf 12:2). Ibn Kathīr legt uit dat het Arabisch de duidelijkste, diepste en meest uitdrukkingsvolle taal is voor wat iemand wil zeggen. Wie wil begrijpen, begint bij de woorden. Eerst de vraag: wat voor woord is dit?</p>`
       +sdefs([
         ["اسْم","Ism","Een naamwoord: een persoon, plaats, ding, idee of eigenschap."],
         ["فِعْل","Fiʿl","Een werkwoord: een handeling of gebeurtenis."],
@@ -12164,7 +12141,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Twee geslachten.","Elk naamwoord is mudhakkar (mannelijk) of muʾannath (vrouwelijk). Vaak herken je het vrouwelijke aan de tāʾ marbūṭa aan het eind."],
       ["Let op.","Of het einde -ān of -ayn is, en -ūn of -īn, hangt af van de plek van het woord in de zin. Dat leer je in een latere les."]
     ],"De uitgangen en het geslacht volgen de klassieke grammatica, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: het getal zit in het woord</h2><p class="intro">In het Nederlands zeg je "twee tuinen" met een los woord, twee, erbij. In het Arabisch kan het getal in het woord zelf zitten. In Sūrat ar-Raḥmān staat jannatān (twee tuinen): één woord, met -ān aan het eind. Wie het einde van een woord leest, weet dus al veel. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: het getal zit in het woord</h2><p class="intro">In het Nederlands zeg je "twee tuinen" met een los woord, twee, erbij. In het Arabisch kan het getal in het woord zelf zitten. In Sūrat ar-Raḥmān staat jannatān (twee tuinen): één woord, met -ān aan het eind. Wie het einde van een woord leest, weet dus al veel.</p>`
       +sdefs([
         ["مُفْرَد","Mufrad","Enkelvoud: één ding."],
         ["مُثَنَّى","Muthannā","Dualis: precies twee dingen."],
@@ -12290,7 +12267,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Verschillende vormen.","Kutub, jibāl en awtād hebben elk een andere vorm. Je leert het meervoud bij het woord."],
       ["Veel in de Koran.","Woorden als kutub (boeken), jibāl (bergen) en awtād (pinnen) zijn gebroken meervouden."]
     ],"De indeling in drie soorten meervoud volgt de klassieke grammatica, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: een woord dat zich vernieuwt</h2><p class="intro">In het Nederlands zeg je kind en kinderen, of ei en eieren. Niet elk meervoud is een gewoon -en. In het Arabisch geldt dat voor een groot deel van de woorden. In Al-Bayyina staat kutub: boeken, het meervoud van kitāb. Het woord verandert, maar de letters k-t-b blijven herkenbaar. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een woord dat zich vernieuwt</h2><p class="intro">In het Nederlands zeg je kind en kinderen, of ei en eieren. Niet elk meervoud is een gewoon -en. In het Arabisch geldt dat voor een groot deel van de woorden. In Al-Bayyina staat kutub: boeken, het meervoud van kitāb. Het woord verandert, maar de letters k-t-b blijven herkenbaar.</p>`
       +sdefs([
         ["جَمْعُ التَّكْسِير","Jamʿ taksīr","Gebroken meervoud: het woord zelf verandert."],
         ["جَمْعٌ سَالِم","Jamʿ sālim","Regelmatig meervoud: er komt alleen een uitgang bij."]
@@ -12413,7 +12390,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Een letter in plaats van een klinker.","Bij de dualis en het regelmatige mannelijke meervoud wisselt een letter: -ān wordt -ayn en -ūn wordt -īn."],
       ["Het einde vertelt je iets.","Aan het einde van een woord zie je wat het woord in de zin doet. Daarom lees je het einde altijd mee."]
     ],"De tekens volgen de klassieke grammatica, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: het einde vertelt de rol</h2><p class="intro">In het Nederlands zeg je ik of mij, hij of hem. Het woord verandert als zijn rol in de zin verandert. Een Arabisch naamwoord doet dat aan zijn einde. In Sūrat al-ʿAlaq staat khalaqa al-insāna min ʿalaqin: Hij schiep de mens uit een bloedklomp. Het woord al-insāna eindigt op een a, en ʿalaqin op een i met tanwīn. Dat is geen toeval. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: het einde vertelt de rol</h2><p class="intro">In het Nederlands zeg je ik of mij, hij of hem. Het woord verandert als zijn rol in de zin verandert. Een Arabisch naamwoord doet dat aan zijn einde. In Sūrat al-ʿAlaq staat khalaqa al-insāna min ʿalaqin: Hij schiep de mens uit een bloedklomp. Het woord al-insāna eindigt op een a, en ʿalaqin op een i met tanwīn. Dat is geen toeval.</p>`
       +sdefs([
         ["إِعْرَاب","Iʿrāb","Het einde van een woord verandert met zijn plek in de zin."],
         ["رَفْع","Rafʿ","De naamval met ḍamma, onder andere voor wie iets doet en waar de zin over gaat."],
@@ -12541,7 +12518,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Getal en geslacht zitten erin.","Elke vorm laat zien of het gaat om een, twee of meer, en bij jij en hij ook of het mannelijk of vrouwelijk is."],
       ["Het einde blijft.","Een voornaamwoord verandert zijn einde niet, ook niet als zijn plek in de zin verandert."]
     ],"De twaalf vormen volgen de Ājurrūmiyya. Dat voornaamwoorden hun einde niet veranderen volgt uit de Alfiyya van Ibn Mālik en de uitleg van Ibn ʿAqīl, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: een woord dat voor een persoon staat</h2><p class="intro">Een voornaamwoord staat in plaats van een naam. In Sūrat al-Ikhlāṣ staat qul huwa llāhu aḥadun: Zeg: Hij is Allah, Één. Het woord huwa betekent hij. In het Arabisch bestaan er twaalf van zulke losse woorden. Je leest ze in drie groepen: ik en wij, jij en jullie, hij en zij. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een woord dat voor een persoon staat</h2><p class="intro">Een voornaamwoord staat in plaats van een naam. In Sūrat al-Ikhlāṣ staat qul huwa llāhu aḥadun: Zeg: Hij is Allah, Één. Het woord huwa betekent hij. In het Arabisch bestaan er twaalf van zulke losse woorden. Je leest ze in drie groepen: ik en wij, jij en jullie, hij en zij.</p>`
       +sdefs([
         ["ضَمِير","Ḍamīr","Voornaamwoord: een woord dat voor een persoon staat. De Ājurrūmiyya noemt het muḍmar."],
         ["مُنْفَصِل","Munfaṣil","Los of gescheiden: het voornaamwoord staat als eigen woord in de zin. Je kent het woord ook van de madd."],
@@ -12670,7 +12647,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Drie plekken.","Het stukje zit aan een werkwoord (wie of wat het raakt), aan een naamwoord (van wie het is) of aan een voorzetsel."],
       ["Het stukje blijft gelijk.","Het woord ervoor kan van naamval wisselen. Het stukje zelf verandert niet."]
     ],"De twaalf vormen volgen de Ājurrūmiyya. Het gebruik bij naamwoorden en voorzetsels zie je aan de Koranverzen, zie de bronnen onderaan. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: een klein stukje in plaats van een los woord</h2><p class="intro">In Sūrat al-Kawthar staat innā aʿṭaynāka al-kawthara: Wij hebben jou de Kawthar gegeven. Het woord aʿṭaynāka is één woord. Aan het einde zit -ka: jou. In het Nederlands zeg je jou als los woord. In het Arabisch plakt dat stukje aan het werkwoord vast. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een klein stukje in plaats van een los woord</h2><p class="intro">In Sūrat al-Kawthar staat innā aʿṭaynāka al-kawthara: Wij hebben jou de Kawthar gegeven. Het woord aʿṭaynāka is één woord. Aan het einde zit -ka: jou. In het Nederlands zeg je jou als los woord. In het Arabisch plakt dat stukje aan het werkwoord vast.</p>`
       +sdefs([
         ["مُتَّصِل","Muttaṣil","Verbonden: het voornaamwoord zit vast aan een ander woord. Je kent het woord ook van de madd."],
         ["مُنْفَصِل","Munfaṣil","Gescheiden: het voornaamwoord staat als eigen woord, zoals in de vorige les."]
@@ -12800,7 +12777,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Twee en meer.","Voor twee staat dhāni bij rafʿ en dhayni bij naṣb en jarr. Voor meer dan twee staat ulāʾ, voor mannen en vrouwen."],
       ["Ver weg.","Met een kāf erachter wijs je naar iets dat ver weg is: dhālika en tilka. Dat kāf is een letter en betekent hier niet jou."]
     ],"De vormen volgen de Alfiyya van Ibn Mālik. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: wijzen met een woord</h2><p class="intro">Het eerste vers na de Fātiḥa begint zo: dhālika l-kitābu, Dat is het Boek. Het woord dhālika wijst naar het Boek, dat ver weg is. In Sūrat Quraysh staat rabba hādhā l-bayti: de Heer van dit Huis. Het woord hādhā wijst naar iets dichtbij. Het Arabisch heeft voor elk geval een eigen vorm. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: wijzen met een woord</h2><p class="intro">Het eerste vers na de Fātiḥa begint zo: dhālika l-kitābu, Dat is het Boek. Het woord dhālika wijst naar het Boek, dat ver weg is. In Sūrat Quraysh staat rabba hādhā l-bayti: de Heer van dit Huis. Het woord hādhā wijst naar iets dichtbij. Het Arabisch heeft voor elk geval een eigen vorm.</p>`
       +sdefs([
         ["اِسْم الْإِشَارَة","Ism al-ishāra","Een wijswoord: een woord waarmee je naar iets wijst."],
         ["هَٰذَا","Hādhā","Dit of deze: een mannelijk enkelvoud, dichtbij."],
@@ -12928,7 +12905,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Een zin als khabar.","Het khabar kan ook een hele zin zijn, zoals lā ilāha illā huwa, of een voorzetsel met een naamwoord, zoals lillāhi."],
       ["Een onbepaald onderwerp.","Een onbepaald woord als mubtadaʾ heeft iets nodig dat de zin zinvol maakt. Het khabar staat dan vaak voorop, zoals lahum in wa-lahum ʿadhābun."]
     ],"De uitleg volgt de Ājurrūmiyya en de Alfiyya. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: een zin zonder werkwoord</h2><p class="intro">Het eerste vers na de basmala is al-ḥamdu lillāhi. Daar staat geen werkwoord in, en toch is het een zin. Het Arabisch heeft twee soorten zinnen: een zin met een werkwoord, en een zin die begint met een naamwoord en dan zegt wat er over dat naamwoord te zeggen is. Het eerste deel is het mubtadaʾ, het tweede deel is het khabar. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een zin zonder werkwoord</h2><p class="intro">Het eerste vers na de basmala is al-ḥamdu lillāhi. Daar staat geen werkwoord in, en toch is het een zin. Het Arabisch heeft twee soorten zinnen: een zin met een werkwoord, en een zin die begint met een naamwoord en dan zegt wat er over dat naamwoord te zeggen is. Het eerste deel is het mubtadaʾ, het tweede deel is het khabar.</p>`
       +sdefs([
         ["مُبْتَدَأ","Mubtadaʾ","Het woord waarover de zin gaat, in rafʿ, zonder werkwoord ervoor."],
         ["خَبَر","Khabar","Wat de zin over het mubtadaʾ zegt, in rafʿ."],
@@ -13053,7 +13030,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Aan het woord vast.","De bāʾ en de lām zijn één letter en zitten vast aan het woord erna, zoals bi-smi en li-llāhi."],
       ["De eed.","De wāw en de tāʾ kunnen een eed inleiden, zoals wa-l-ʿaṣri en ta-llāhi. De tāʾ staat alleen bij Allāh en rabb."]
     ],"De lijst en de betekenissen volgen de Ājurrūmiyya en de Alfiyya. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: een klein woord met veel invloed</h2><p class="intro">Het eerste vers van Sūrat al-Isrāʾ vertelt over een reis min al-masjidi l-ḥarāmi ilā l-masjidi l-aqṣā. Twee kleine woorden, min en ilā, zeggen waar de reis begon en waar ze eindigde. Zulke kleinwoorden heten ḥurūf al-jarr. Het woord erna krijgt een kasra: al-masjidi. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een klein woord met veel invloed</h2><p class="intro">Het eerste vers van Sūrat al-Isrāʾ vertelt over een reis min al-masjidi l-ḥarāmi ilā l-masjidi l-aqṣā. Twee kleine woorden, min en ilā, zeggen waar de reis begon en waar ze eindigde. Zulke kleinwoorden heten ḥurūf al-jarr. Het woord erna krijgt een kasra: al-masjidi.</p>`
       +sdefs([
         ["حَرْف الْجَرّ","Ḥarf al-jarr","Een voorzetsel: een kleinwoord dat het woord erna in jarr zet."],
         ["مِنْ","Min","Vanaf, of een deel van iets."],
@@ -13187,7 +13164,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Geen tanwīn en geen nūn.","Het eerste woord verliest zijn tanwīn. Een nūn van de dualis of van het mannelijke meervoud valt ook weg: yadā en mulāqū."],
       ["Een lām of een min.","In gedachten staat er een lām of een min tussen de twee woorden, zoals de lām in ghulāmu Zaydin, de jongen van Zayd."]
     ],"De uitleg volgt de Ājurrūmiyya en de Alfiyya. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: twee woorden die samen van betekenen</h2><p class="intro">In de Fātiḥa staat rabbi l-ʿālamīna: de Heer van de werelden. Er staat geen woord voor van. Toch is dat wat het betekent. Twee naamwoorden achter elkaar vormen één groep, en het tweede woord hoort bij het eerste. Dat heet de iḍāfa. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: twee woorden die samen van betekenen</h2><p class="intro">In de Fātiḥa staat rabbi l-ʿālamīna: de Heer van de werelden. Er staat geen woord voor van. Toch is dat wat het betekent. Twee naamwoorden achter elkaar vormen één groep, en het tweede woord hoort bij het eerste. Dat heet de iḍāfa.</p>`
       +sdefs([
         ["إِضَافَة","Iḍāfa","Twee naamwoorden achter elkaar die samen van betekenen."],
         ["مُضَاف","Muḍāf","Het eerste woord: wat van iemand of iets is."],
@@ -13314,7 +13291,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["Bepaald of onbepaald.","Heeft het woord al-, dan heeft de naʿt al-. Heeft het woord een tanwīn, dan heeft de naʿt ook een tanwīn."],
       ["Mannelijk of vrouwelijk.","Is het woord vrouwelijk, dan is de naʿt dat ook, zoals jāriyatun bij ʿaynun."]
     ],"De uitleg volgt de Ājurrūmiyya en de Alfiyya. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: een woord dat zich aanpast</h2><p class="intro">In de Fātiḥa vragen we: ihdinā ṣ-ṣirāṭa l-mustaqīma. Het woord al-mustaqīma zegt wat voor weg het is: de rechte. Zo'n woord heet een naʿt. Het zegt iets over een ander woord, en het past zich eraan aan. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een woord dat zich aanpast</h2><p class="intro">In de Fātiḥa vragen we: ihdinā ṣ-ṣirāṭa l-mustaqīma. Het woord al-mustaqīma zegt wat voor weg het is: de rechte. Zo'n woord heet een naʿt. Het zegt iets over een ander woord, en het past zich eraan aan.</p>`
       +sdefs([
         ["نَعْت","Naʿt","Een bijvoeglijk naamwoord: het zegt iets over een ander woord en volgt dat woord."],
         ["مَنْعُوت","Manʿūt","Het woord waar de naʿt bij hoort."]
@@ -13442,7 +13419,7 @@ var MKSUM='<div class="mk-sum"><ol><li><strong>Eén plek per letter.</strong> El
       ["De ṣila.","Alladhī is niet af zonder een zin of een voorzetsel met naamwoord erachter. Dat deel heet de ṣila."],
       ["De ʿāʾid.","In de ṣila staat een woord dat terugwijst naar alladhī, zoals het stukje -him in ʿalayhim."]
     ],"De uitleg volgt de Alfiyya van Ibn Mālik en Iʿrāb al-Qurʾān. Je docent bepaalt hoe streng jullie zijn."),
-    idea:`<h2>Het idee: een zin die aan een woord vastzit</h2><p class="intro">In de Fātiḥa bidden we om de weg van degenen aan wie U gunst hebt geschonken: ṣirāṭa lladhīna anʿamta ʿalayhim. Het woord alladhīna maakt van de hele zin anʿamta ʿalayhim één deel dat bij ṣirāṭ hoort. Zo'n woord heet een ism mawṣūl. Tik op een knop en luister.</p>`
+    idea:`<h2>Het idee: een zin die aan een woord vastzit</h2><p class="intro">In de Fātiḥa bidden we om de weg van degenen aan wie U gunst hebt geschonken: ṣirāṭa lladhīna anʿamta ʿalayhim. Het woord alladhīna maakt van de hele zin anʿamta ʿalayhim één deel dat bij ṣirāṭ hoort. Zo'n woord heet een ism mawṣūl.</p>`
       +sdefs([
         ["اسْم مَوْصُول","Ism mawṣūl","Een betrekkelijk voornaamwoord: een woord als degene die, dat een zin aan een woord vastmaakt."],
         ["صِلَة","Ṣila","De zin, of het voorzetsel met naamwoord, die bij alladhī hoort."],
@@ -14359,7 +14336,7 @@ kidMerge("l3",{
     ["Het cirkeltje.","Een klein cirkeltje op een letter betekent: geen klinker. Je zegt de letter kort en gaat meteen door."],
     ["Waarom.","In de oudste teksten stonden de klinkers er niet bij. Ze zijn later toegevoegd, zodat ook wie een woord niet kent het goed kan lezen."]
   ],"Bijna alle Arabische tekst voor volwassenen staat zonder klinkers. In de Koran en in lesboeken staan ze er wel bij. Daarom leer je ze nu."),
-  idea:'<h2>Het idee: de klinker staat bij de letter</h2><p class="intro">In het Arabisch krijgt elke letter een klinker, of een teken dat er geen klinker is. Tik op een knop om te horen hoe het klinkt.</p>'
+  idea:'<h2>Het idee: de klinker staat bij de letter</h2><p class="intro">In het Arabisch krijgt elke letter een klinker, of een teken dat er geen klinker is.</p>'
     +sdefs([
       ["بَ","Fatḥa","Een klein schuin streepje boven de letter. Korte a, zoals in \"bak\". بَ = ba."],
       ["بِ","Kasra","Een klein schuin streepje onder de letter. Korte i, zoals in \"bit\". بِ = bi."],
@@ -14662,7 +14639,7 @@ kidMerge("l7",{
     ["Alif met golfje.","آ is een hamza met een lange aa."],
     ["Twee eindletters.","Aan het eind van een woord staat soms een ة (een tā') of een ى (een lange aa). Ze lijken op andere letters."]
   ]),
-  idea:'<h2>Het idee: een klein teken met veel vormen</h2><p class="intro">De hamza is een medeklinker en heeft geen vaste vorm. Ze staat op de letter die bij haar klinker past. Tik op een knop om te horen hoe het klinkt.</p>'
+  idea:'<h2>Het idee: een klein teken met veel vormen</h2><p class="intro">De hamza is een medeklinker en heeft geen vaste vorm. Ze staat op de letter die bij haar klinker past.</p>'
     +sdefs([
       ["ء","Hamza","Een klein teken met een kopje. Een korte stop in je keel. Alleen of op een drager."],
       ["أ إ","Hamza op een alif","Boven de alif bij een fatḥa of ḍamma. Onder de alif bij een kasra."],
@@ -14881,7 +14858,7 @@ kidMerge("l9",{
     ["Losse letters.","Sommige soera's beginnen met losse letters. Je leest ze bij hun naam."],
     ["Tekens voor de bladzijde.","Er zijn tekens voor het einde van een vers, voor een rubʿ al-ḥizb en voor een knielbuiging."]
   ],"De tekens voor stoppen en de kleine tekens voor tajweedregels komen later in de route."),
-  idea:'<h2>Het idee: dezelfde letters, meer tekens</h2><p class="intro">De mushaf is geschreven in de oude spelling van de Koran. Staat er een letter niet in de oude spelling, dan staat er nu soms een klein teken. Tik op een knop om te horen hoe het klinkt.</p>'
+  idea:'<h2>Het idee: dezelfde letters, meer tekens</h2><p class="intro">De mushaf is geschreven in de oude spelling van de Koran. Staat er een letter niet in de oude spelling, dan staat er nu soms een klein teken.</p>'
     +sdefs([
       ["هَٰذَا","Kleine alif","Een klein rechtop streepje boven de letter. Een lange aa. Hier: hāthā, dit."],
       ["ٱلْ","Verbindingsalif","Een alif met een klein teken erboven. Hij klinkt alleen aan het begin, zoals je in de vorige les leerde."],
