@@ -1,0 +1,7 @@
+{
+  "appId": "nl.maarij.app",
+  "appName": "Maarij",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}

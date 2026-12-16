@@ -1,0 +1,13 @@
+Android-app (APK) van Maarij
+
+Hoe het werkt
+- Het bouwscript staat in .github/workflows/apk.yml. GitHub bouwt de app met Capacitor.
+- De bestanden van de web-app (index.html, geluiden, lettertypen, iconen) worden in de app ingepakt, zodat alles zonder internet werkt. Alleen de Koranverzen worden nog gestreamd.
+- Het resultaat staat onder Releases als Maarij.apk.
+
+Een nieuwe APK bouwen
+- Ga naar de tab Actions, kies "Android-app bouwen" en tik op Run workflow.
+
+Ondertekening
+- Zonder vaste sleutel maakt het script elke keer een nieuwe sleutel. Dan kun je een nieuwe APK niet over een oude heen installeren zonder eerst de oude te verwijderen, en dan raak je je voortgang kwijt.
+- Wil je updates zonder dat: zet een eigen sleutel als geheim in de repo (Settings, Secrets and variables, Actions): KEYSTORE_B64 (de sleutel in base64), KEYSTORE_PASSWORD en KEY_ALIAS. Bewaar de sleutel nooit in de repo zelf.
