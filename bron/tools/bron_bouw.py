@@ -29,7 +29,7 @@ def find(phrase):
     return hits
 s=open(R+"/index.html",encoding="utf-8").read()
 keys=[(m.start(),m.group(1)) for m in re.finditer(r'(?:^|\n)\s*LS\.(\w+)\s*=',s)]
-AUTO=set("nun makhraj t3 t4 t5 t16 t6 t7 t8 t9 t10 t11 t12 t13 t18 t19 t14 t15 t17 w1 w2 w3".split())
+AUTO=set("nun makhraj t3 t4 t5 t16 t6 t7 t8 t9 t10 t11 t12 t13 t18 t19 t14 t15 t17 w1 w2 w3 w8 w9 w10 w11 w12".split())
 out={"lessons":{}}
 for m in re.finditer(r'<article class="rule" id="([^"]+)">(.*?)</article>',s,re.S):
     k=[x for x in keys if x[0]<m.start()]
