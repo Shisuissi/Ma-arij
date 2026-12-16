@@ -2955,7 +2955,7 @@ var API={
 };
 function lg(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function aview(){return lg("mh-owner")==="1"&&lg("mh-admin")==="1"?(lg("mh-view")||""):"";}
-var OH="e80eb2002e8c7b2818904ed87ee7f58f2ed67a353ebc20138a72ac9bdb13b1a7",OSALT="maarij-eigenaar-v1:";
+var OH="f3322858fc82ce82ca2cef7219f82c8dbad6fa95e2b342b30898acd7b4a6c821",OSALT="maarij-eigenaar-v1:";
 function sha(t){
   if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.reject();
   return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");});
@@ -5927,7 +5927,7 @@ window.CORE=CORE;
     });
   }
   /* Beheerdersmodus is alleen voor de eigenaar: onzichtbaar tot je 5 keer op de naam tikt en de code invult. Dit verbergt de knop voor anderen; het is geen beveiliging tegen technische gebruikers. */
-  var OWNER_HASH="e80eb2002e8c7b2818904ed87ee7f58f2ed67a353ebc20138a72ac9bdb13b1a7",OWNER_SALT="maarij-eigenaar-v1:";
+  var OWNER_HASH="f3322858fc82ce82ca2cef7219f82c8dbad6fa95e2b342b30898acd7b4a6c821",OWNER_SALT="maarij-eigenaar-v1:";
   function sha(t){
     if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.reject();
     return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");});
