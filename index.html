@@ -2229,6 +2229,17 @@ position:fixed;inset:0;height:var(--vh,100dvh);z-index:300;overflow:hidden;color
 #splash .sp-form{width:100%;max-width:22rem;margin-top:1.3rem;display:flex;flex-direction:column;align-items:stretch;gap:.9rem;text-align:left}
 #splash .sp-inp{width:100%;box-sizing:border-box;height:4rem;padding:0 1.25rem;border-radius:18px;border:1.5px solid var(--fbd);background:var(--fb);color:var(--tn);font:700 1.5rem/1 var(--f-head);caret-color:var(--bt);outline:none}
 #splash .sp-inp:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--bt) 40%,transparent)}
+@media (min-width:40rem){
+#splash .sp-art{width:min(40vw,21rem,30vh)}
+#splash.n .sp-art{width:min(24vw,12rem,20vh)}
+#splash .sp-hi{font-size:clamp(1.65rem,4vw,2.4rem);margin-top:2rem}
+#splash .sp-nm{font-size:clamp(3.75rem,9vw,6rem)}
+#splash .sp-rule{width:3.5rem;margin:1.4rem 0 1.1rem}
+#splash .sp-dt{font-size:1.2rem}
+#splash .sp-q{font-size:clamp(1.9rem,3.6vw,2.5rem)}
+#splash .sp-s2{font-size:1.2rem}
+#splash .sp-form{max-width:26rem}
+}
 #splash .sp-note{display:flex;align-items:flex-start;gap:.5rem;font:600 .88rem/1.4 var(--f-ui);color:var(--tx)}
 #splash .sp-note svg{flex:none;margin-top:.1rem}
 #splash .sp-go{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.6rem;border:0;border-radius:18px;background:var(--bt);color:var(--bt-t);font:800 1.1rem var(--f-ui);cursor:pointer}
@@ -2277,6 +2288,7 @@ body.sp-in .app{animation:spAppIn .8s ease backwards}
 .dob-s:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px color-mix(in srgb,var(--lapis) 28%,transparent)}
 .dob-d{flex:0 0 20%}.dob-m2{flex:1 1 0}.dob-y{flex:0 0 32%}
 .dob-m{margin:6px 0 0;min-height:1.2em;color:var(--bad);font-size:14px}
+@media (max-width:23.5rem){.dob-s{font-size:15px;padding:0 17px 0 8px}.dob-d{flex-basis:23%}.dob-y{flex-basis:30%}}
 .wc-go:focus-visible,.wc-adm:focus-visible,.wc-go:focus-visible,.pf-go:focus-visible,.pf-r:focus-visible,.pf-a:focus-visible,.pf-no:focus-visible,.pf-x:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:14px}
 .wc-note{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted)}
 .wc-note svg{flex:none;margin-top:1px}
@@ -2287,6 +2299,14 @@ body.sp-in .app{animation:spAppIn .8s ease backwards}
 .wc-row{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
 .wc-dot{flex:none;display:grid;place-items:center;width:26px;height:26px;color:var(--gold)}
 .wc-link{flex:none;margin:0;text-align:center;color:var(--muted);font-size:14px}
+@media (min-width:40rem){
+.wc{align-items:center;padding-left:24px;padding-right:24px}
+.wc>*{width:100%;max-width:30rem}
+.wc-hd h1{font-size:clamp(28px,3vh,34px)}
+.wc-hd p{font-size:17px}
+.wc-f label,.wc-lab{font-size:16px}
+.wc-note{font-size:15px}
+}
 .pf{position:fixed;inset:0;z-index:350;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--f-ui);overflow:auto}
 .pf-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 20px 8px}
 .pf-h h2{margin:0;font:600 24px/1.2 var(--f-head)}
