@@ -1456,9 +1456,12 @@ button.er-rw:focus-visible{outline:3px solid #FFE9A8;outline-offset:2px}
 .vk{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);gap:.15rem;min-width:0;border-radius:14px}
 .vk:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .vk .vm{display:block;width:100%;max-width:4.4rem}
-.vk b{display:block;margin-top:.2rem;font:700 .8rem/1.2 var(--f-ui);min-height:2.4em;overflow-wrap:anywhere}
+.vk b{display:block;margin-top:.2rem;font:700 .8rem/1.2 var(--f-ui);min-height:1.2em;max-width:100%;overflow-wrap:anywhere}
+.vk .vsl{display:block;min-height:1.45em;font-size:.72rem;line-height:1.45;color:var(--muted)}
+@media (max-width:23rem){.vk b{font-size:.74rem}}
 .vk small{font:600 .72rem var(--f-ui);color:var(--gold)}
 .vk.shut b{color:var(--muted);min-height:1.2em}
+.vk.shut .vsl{display:none}
 .vk.fresh .vm{animation:glowp2 2.2s ease-in-out infinite}
 @keyframes glowp2{0%,100%{filter:drop-shadow(0 0 0 rgba(232,188,85,0))}50%{filter:drop-shadow(0 0 8px rgba(232,188,85,.8))}}
 .vk .nw{position:absolute;top:-.15rem;right:.1rem;margin:0}
@@ -2433,6 +2436,55 @@ body.sp-in .app{animation:spAppIn .8s ease backwards}
 .sty-nav.two .sty-cta{flex:1;padding:0 .6rem;font-size:.95rem}
 .sty-gh.wide{white-space:nowrap}
 .sty.v-ov .sty-hd{visibility:hidden}
+.sty.v-ov .sty-st{flex:none;height:clamp(5rem,15cqh,9.5rem);overflow:visible}
+.sty.v-ov .sty-top{position:relative;z-index:2}
+.sty-nm p{text-wrap:balance}
+.sty.v-ov .sty-list{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.1rem .1rem .15rem}
+.sty.v-ov .sty-rw{flex:none}
+.sty.v-ov .sty-nav{flex:none}
+/* verhalenoverzicht: bladeren door kaarten */
+.sty.v-ov .sty-st{height:clamp(3rem,8cqh,5rem)}
+.sty.v-ov .sty-cr{flex:1 1 0;min-height:0;display:flex;flex-direction:column;position:relative}
+.sty-cs{flex:1 1 0;min-height:0;position:relative;overflow:hidden;container-type:size;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.sty-cd{position:absolute;left:50%;top:50%;height:min(100%,19.5rem);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem .85rem .85rem;border-radius:20px;background:#3D2312;border:1.5px solid #E3B04B;color:#FFF3DC;font-family:var(--f-ui);cursor:pointer;overflow:hidden;box-sizing:border-box;will-change:transform}
+.sty-cd:not(.cur){background:#34200F;border:1px solid rgba(227,176,75,.35)}
+.sty-cd::before{content:"";position:absolute;left:50%;top:50%;width:11rem;height:11rem;transform:translate(-50%,-50%);opacity:.08;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='18' y='18' width='64' height='64' fill='%23F7DE9A'/%3E%3Crect x='18' y='18' width='64' height='64' fill='%23F7DE9A' transform='rotate(45 50 50)'/%3E%3C/svg%3E") center/contain no-repeat}
+.sty-cd>*{position:relative}
+.sty-cd:focus-visible{outline:3px solid #F7DE9A;outline-offset:2px}
+.sty-cs.an .sty-cd{transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.sty-md{position:relative;flex:none;width:3.9rem;height:3.9rem;display:grid;place-items:center;margin-bottom:.45rem;color:#F7DE9A}
+.sty-rg{position:absolute;inset:0;width:100%;height:100%}
+.sty-rg circle{fill:none;stroke-width:3}
+.sty-rg .bgc{stroke:rgba(227,176,75,.25)}
+.sty-rg .fgc{stroke:#E3B04B;stroke-linecap:round}
+.sty-md span{font:800 1.6rem/1 var(--f-ui);color:#F7DE9A}
+.sty-md>svg:not(.sty-rg){width:1.5rem;height:1.5rem}
+.sty-ck{position:absolute;right:-.15rem;bottom:-.1rem;width:1.3rem;height:1.3rem;border-radius:50%;display:grid;place-items:center;background:#E3B04B;color:#2E1C08}
+.sty-ck svg{width:.75rem;height:.75rem}
+.sty-chip{flex:none;display:inline-flex;align-items:center;gap:.3rem;max-width:100%;min-height:1.4rem;padding:.1rem .6rem;border:1px solid rgba(247,222,154,.4);border-radius:99px;font:700 .7rem var(--f-ui);color:#F7DE9A}
+.sty-chip svg{flex:none;width:.8rem;height:.8rem}
+.sty-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sty-ct{margin-top:.55rem;font:700 1.08rem/1.2 var(--f-head);color:#FFF3DC;overflow-wrap:anywhere}
+.sty-tz{margin-top:.2rem;padding:.2em 0;font:600 .8rem/1.5 var(--f-ui);color:#D9B98A;overflow:hidden}
+.sty-cd.l{color:#E9D6B2}
+.sty-nv{position:absolute;top:50%;margin-top:-1.4rem;width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;background:rgba(43,24,9,.92);border:1px solid rgba(247,222,154,.5);color:#F7DE9A;cursor:pointer;z-index:30;padding:0}
+.sty-nv.p{left:-.2rem}.sty-nv.x{right:-.2rem}
+.sty-nv.x svg{transform:scaleX(-1)}
+.sty-nv[hidden]{display:none}
+.sty-nv:focus-visible{outline:3px solid #F7DE9A;outline-offset:2px}
+.sty-dots{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3rem;padding:.55rem 0 .25rem}
+.sty-dots i{width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,243,220,.2);transition:width .25s ease,background .25s ease}
+.sty-dots i.d{background:#E3B04B}
+.sty-dots i.c{width:1.2rem;border-radius:.3rem;background:#FFF3DC}
+.sty-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:40rem){.sty-cd{height:min(100%,23rem);padding:1.3rem 1.1rem 1.1rem}.sty-md{width:4.6rem;height:4.6rem}.sty-md span{font-size:1.9rem}.sty-ct{font-size:1.3rem}.sty-tz{font-size:.92rem}.sty-chip{font-size:.78rem}}
+@container (max-height:16rem){.sty-tz{display:none}.sty-cd{padding-top:.7rem}}
+@container (max-height:12rem){.sty-chip{display:none}.sty-md{width:3rem;height:3rem}.sty-md span{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.sty-cs.an .sty-cd{transition:opacity .2s ease}.sty-dots i{transition:none}}
+
+.sty-nm .ar{line-height:1.7;margin-bottom:.2rem}
+.sty-nm .ar.lg{font-size:clamp(1.15rem,5.2cqw,1.7rem)}
+.sty-nm h1 .sal{font-size:.55em;vertical-align:.25em;margin-left:.2em}
 @container (max-height:600px){
   .sty-st{display:none}
   .sty-nm{display:none}
@@ -4799,6 +4851,8 @@ footer.src p+p{margin-top:.5rem}
       l:"Het eerste woord is leren: Allah leerde de mens wat hij niet wist. Daarom begint deze leerroute bij lezen. De Koran noemt hem de zegel van de profeten.",
       r:["Al-ʿAlaq 96:1-5","Al-Aḥzāb 33:40"]}
   ];
+  /* kindertekst verhalen: zelfde bronnen en feiten, makkelijker geschreven; nog door een docent na te kijken */
+  var KV={"adam":{"ch":["Allah zei tegen de engelen: Ik ga een khalīfa op aarde zetten, een plaatsvervanger. De engelen vroegen: wilt U daar iemand neerzetten die onheil sticht en bloed vergiet, terwijl wij U steeds prijzen en heiligen? Allah antwoordde: Ik weet wat jullie niet weten. Volgens Ibn Kathīr was die vraag geen verzet en geen jaloezie. De engelen wilden alleen de wijsheid erachter leren kennen. Met khalīfa bedoelt hij: generaties mensen die elkaar op aarde opvolgen.","De Koran zegt dat Allah de mens schiep uit droge klei, gevormd uit modder. Toen Hij hem had gevormd, blies Hij van Zijn rūḥ in hem. Daarna beval Hij de engelen zich voor hem neer te werpen. Ibn Kathīr merkt op: Ādam werd uit klei geschapen, maar zijn nakomelingen worden geschapen uit de nutfa. Dat is het kleine begin van een mens.","Allah leerde Ādam de namen van alles. Daarna vroeg Hij de engelen die namen te noemen. Zij zeiden: Verheven bent U! Wij weten alleen wat U ons hebt geleerd. Toen noemde Ādam de namen. Ibn Kathīr geeft de uitleg van Ibn ʿAbbās: het gaat om de namen van alle dingen, met hun eigenschappen en hun gebruik. Denk aan mens, dier, hemel, aarde, paard en ezel. Zijn conclusie: kennis krijg je alleen met Allahs toestemming.","Allah beval de engelen zich neer te werpen voor Ādam. Allen deden het, behalve Iblīs. Hij weigerde en zei: Ik ben beter. U schiep mij uit vuur en hem uit klei. Ibn Kathīr zegt dat Iblīs een djinn is en geen engel, en wijst daarbij op 18:50. De neerwerping was voor Allah en tegelijk een eerbetoon aan Ādam. Allah verbande Iblīs. Hij kreeg uitstel tot de Dag van de Opstanding en zwoer de mensen te misleiden, behalve Allahs oprechte dienaren.","Allah zei: Ādam, woon met je vrouw in de tuin. Eet er vrij van, maar kom niet bij deze ene boom. Hij waarschuwde hen ook dat Iblīs hun vijand is. Iblīs fluisterde hun in dat zij anders engelen zouden worden of voor altijd zouden blijven. Hij zwoer zelfs dat hij een goede raadgever was. Ibn Kathīr kiest, net als de meeste geleerden, voor de tuin in de hemel. Welke boom het was, weet niemand. Hij noemt dat kennis die niets oplevert.","Ze aten van de boom. Toen merkten ze dat ze bloot waren en ze bedekten zich met bladeren uit de tuin. Hun Heer riep hen: Had Ik jullie dit niet verboden? Zij zeiden: Onze Heer, wij hebben onszelf onrecht aangedaan. Ādam ontving woorden van zijn Heer. Ibn Kathīr verbindt die met dit smeekgebed. Allah aanvaardde zijn berouw, koos hem uit en leidde hem.","Allah zei: Daal neer, jullie zijn elkaars vijanden. Op aarde hebben jullie een verblijf en mogen jullie een tijd genieten. Daar zullen jullie leven, sterven en weer worden opgewekt. Allah beloofde ook leiding: wie Mijn leiding volgt, hoeft niet bang te zijn en zal niet treuren. Ibn Kathīr vertelt via Qatāda: Ādam vroeg om vergeving, Iblīs vroeg om uitstel.",["De engelen zijn uit licht geschapen, de djinn uit vuur en Ādam uit wat jullie is beschreven: klei.","Allah schiep Ādam uit een handvol aarde, genomen van de hele aarde. Daarom verschillen zijn nakomelingen van elkaar.","Ādam was zestig el lang. Hij groette de engelen met as-salāmu ʿalaykum en zij antwoordden met dezelfde groet, met Allahs barmhartigheid erbij. Dat is zijn groet en de groet van zijn nakomelingen."],["Vrijdag is de beste dag waarop de zon opkomt. Op die dag werd Ādam geschapen. Op die dag werd hij het paradijs binnengelaten en ook weer uit het paradijs gezet.","Op de Dag van de Opstanding gaan de mensen naar Ādam en vragen hem om voorspraak. Hij zegt dat hij dat niet is en verwijst hen naar Nūḥ, Ibrāhīm, Mūsā en ʿĪsā. Zij verwijzen naar Muḥammad ﷺ."]],"l":"Kennis is een gave van Allah. Door hoogmoed ging het mis met Iblīs. En berouw heeft geen drempel: Ādam maakte een fout, vroeg om vergeving en werd aanvaard.","weg":"welke boom het was, het verhaal dat Ḥawwāʾ uit een rib is gemaakt, de naam ʿAzāzīl en de plek waar Ādam op aarde kwam. Daar is geen sterke bron voor."},"nuh":{"ch":["Ibn ʿAbbās vertelt in Ṣaḥīḥ al-Bukhārī, een verzameling betrouwbare hadith, over de namen Wadd, Suwāʿ, Yaghūth, Yaʿūq en Nasr uit soera Nūḥ. Het waren goede mannen uit het volk van Nūḥ. Toen zij stierven, fluisterde Shayṭān hun volk in: zet beelden neer op de plekken waar zij zaten en noem die naar hen. Dat deden ze. Nog werd niemand aanbeden. Pas toen die generatie was gestorven en de kennis was vergeten, begonnen mensen de beelden te aanbidden. Later namen Arabische stammen deze namen over.","Toen de aarde vol afgoderij zat, stuurde Allah Nūḥ. Afgoderij is het aanbidden van andere dingen naast Allah. Nūḥ zei tegen zijn volk: Dien Allah, jullie hebben geen andere god dan Hem. Ik vrees voor jullie de straf van een grote dag. Ibn Kathīr noemt hem de eerste boodschapper die naar de bewoners van de aarde werd gestuurd. Dat staat in het hadith van de voorspraak: op de Dag van de Opstanding zeggen de mensen tegen hem dat hij de eerste boodschapper naar de aarde is en dat Allah hem een dankbare dienaar noemde.","In soera Nūḥ zegt hij: Mijn Heer, ik riep mijn volk dag en nacht, maar mijn roepen deed hen alleen meer wegvluchten. Zij stopten hun vingers in hun oren en trokken hun kleren over zich heen. Toen riep hij hardop en sprak hij ook onder vier ogen. Hij zei: Vraag jullie Heer om vergeving, Hij is Vergevensgezind. Dan stuurt Hij regen en geeft jullie bezit en kinderen, tuinen en rivieren. Ibn Kathīr: hij riep op elke manier, met hoop en met waarschuwing.","De leiders zeiden: Je bent een mens zoals wij, en alleen onze laagsten volgen je, zonder nadenken. Nūḥ antwoordde zacht: Kunnen wij jullie een bewijs van mijn Heer opdringen terwijl jullie het haten? Ik vraag geen geld en ik stuur de gelovigen niet weg. Ik ken het onzichtbare niet en ik ben geen engel. Ibn Kathīr: hun verwijt is eigenlijk een compliment voor de gelovigen, want de duidelijke waarheid vraagt geen lang nadenken.","Allah zegt dat Nūḥ duizend jaar min vijftig jaar onder zijn volk bleef. Daarna greep de vloed hen, terwijl zij onrecht deden. Ibn Kathīr: ondanks die lange tijd geloofden maar weinigen. Elke generatie droeg de volgende op nooit in hem te geloven. Toen kwam de openbaring, dat is wat Allah aan een profeet doorgeeft: Van je volk zal niemand meer geloven, behalve wie al gelooft. Wees niet bedroefd over wat zij doen. Hoe lang hij daarna leefde, weet Allah het best. Ibn Kathīr verwerpt getallen die de Koran tegenspreken.","Toen hij zag dat zij niet meer zouden luisteren, riep hij: Mijn Heer, ik ben overwonnen, help mij. En: Laat op aarde geen ongelovige over, want als U ze laat, misleiden zij Uw dienaren. Allah antwoordde: Bouw het schip onder Ons oog en Onze openbaring. En richt je niet meer tot Mij over de onrechtplegers. Ibn Kathīr: Allah zei dit vooraf, omdat medelijden hem kon overvallen bij het zien van de straf. Telkens als leiders langskwamen, lachten zij hem uit. Hij zei: Jullie zullen het weten.","Toen Allahs bevel kwam en het fornuis opborrelde, zei Allah: Laad van elk soort twee, je gezin (behalve wie al veroordeeld is) en wie gelooft. Maar weinigen geloofden met hem. Bij het instappen zei Nūḥ: In Allahs naam vaart het schip en legt het aan. Allah had hem ook geleerd:","Nūḥ riep zijn zoon, die apart stond: Mijn zoon, stap met ons in en blijf niet bij de ongelovigen. De zoon zei: Ik zoek een berg die mij tegen het water beschermt. Nūḥ antwoordde: Vandaag beschermt niets tegen Allahs bevel, behalve wie Hij erbarmt. Toen kwam de golf tussen hen in en de zoon verdronk. Ibn Kathīr: de zoon geloofde niet. Mensen die geen familie waren, werden wel gered, omdat zij hetzelfde geloofden. Ook de vrouw van Nūḥ werd niet gered doordat zij met hem getrouwd was.","Nūḥ riep zijn Heer: Mijn zoon hoort bij mijn gezin en Uw belofte is waar. Allah zei: Hij hoort niet bij je gezin, hij deed een slechte daad. Ibn Kathīr: Nūḥ vroeg dit om het te begrijpen, niet om te protesteren. Nūḥ antwoordde:","Allah beval de aarde haar water in te zuigen en de hemel om op te houden met regenen. Het water zakte en het bevel was vervuld. Het schip kwam tot rust op de Jūdī, een berg in het gebied al-Jazīra, zegt Ibn Kathīr. Toen zei Allah: Ga van boord in vrede en met zegeningen van Ons. Allah liet alleen het nageslacht van Nūḥ over. Volgens Ibn Kathīr stamt dus iedereen van nu van hem af. De Koran noemt hem een dankbare dienaar en zegt: Vrede zij met Nūḥ onder de werelden.",["Op de Dag van de Opstanding vraagt Allah aan Nūḥ: Heb je mijn boodschap overgebracht? Hij zegt: Ja. Zijn volk zegt dan: Er kwam geen waarschuwer tot ons. Nūḥ noemt Muḥammad ﷺ en zijn gemeenschap als getuigen.","De Profeet ﷺ zei over de Dajjāl, de grote bedrieger van het einde der tijden: elke profeet waarschuwde zijn volk voor hem, ook Nūḥ. De Dajjāl is eenogig, en Allah is niet eenogig."],["Allah is tevreden met de dienaar die Hem looft na een hap of een slok. Ibn Kathīr: zo is een dankbare dienaar in alles dankbaar.","Voor zijn dood gaf Nūḥ zijn zoon twee bevelen en twee verboden. De bevelen: la ilāha illā llāh en subḥāna llāhi wa-bi-ḥamdihi. De verboden: geen shirk, dat is Allah iets gelijkstellen, en geen hoogmoed. Hoogmoed is de waarheid afwijzen en op mensen neerkijken. Het gaat dus niet om mooie kleren."]],"l":"Volhouden meet je niet af aan het resultaat. Nūḥ riep bijna duizend jaar op, vroeg om te begrijpen wat hij niet wist, en kreeg een antwoord. Wie dankbaar is, blijft dankbaar, ook als de meesten niet luisteren.","weg":"de afmetingen van het schip, het aantal mensen aan boord, de naam van zijn zoon en het verhaal van de moeder met haar kind. Ibn Kathīr noemt dat een zwakke overlevering. Het verhaal van de reus ʿŪj verwerpt hij zelf."},"hud":{"ch":["ʿĀd was een Arabisch volk. Ibn Kathīr plaatst hen in al-Aḥqāf, een gebied met zandheuvels in Jemen. Allah liet hen het volk van Nūḥ opvolgen en gaf hen meer lengte en kracht. Zij kregen veel van Allah, maar bleven andere goden dienen. Over hun einde zegt de Koran:","De Koran noemt ʿĀd van Iram, het volk van de pilaren. Hun gelijke was nergens in het land geschapen. Zij bouwden op elke hoogte en maakten sterke vestingen. Ibn Kathīr: Iram is de naam van dit volk. Wie zegt dat het een stad van goud en zilver is die rondtrekt, vergist zich en heeft geen bewijs. Volgens hem woonden zij in tenten op pilaren.","Allah stuurde Hūd naar ʿĀd. De Koran noemt hem hun broer, omdat hij uit hun eigen midden kwam. Hij zei: Mijn volk, dien Allah, jullie hebben geen andere god. Vrezen jullie Hem niet? Ik vraag geen loon. Mijn loon is alleen bij Hem die mij heeft geschapen. Zijn volk vond het vreemd dat een mens uit hun midden een waarschuwing kreeg.","Hūd zei: Mijn volk, vraag jullie Heer om vergeving en keer terug naar Hem. Dan stuurt Hij veel regen uit de hemel en voegt Hij kracht toe aan jullie kracht. Keer je niet af als zondaars. Ook Nūḥ beloofde zijn volk regen en bezit als zij om vergeving vroegen.","Zij zeiden: Wij zien jou in dwaasheid en denken dat je liegt. Wij verlaten onze goden niet op jouw woord. Zij vroegen hem ook:","Hūd antwoordde: Ik neem Allah tot getuige dat ik niets te maken heb met wat jullie naast Hem aanbidden. Maak met z'n allen een plan tegen mij en geef mij geen uitstel. Zij konden hem niets doen, want hun goden waren machteloos (Ibn Kathīr). Hij zei verder:","Hij vroeg hun: Bouwen jullie op elke hoogte een teken, alleen voor de lol? Maken jullie vestingen, in de hoop eeuwig te leven? En slaan jullie toe als tirannen, wrede heersers? Daarom zei hij tegen hen:","Zij zagen een wolk op weg naar hun dalen en zeiden: Deze wolk brengt ons regen. Maar het was de straf waar zij zelf om hadden gevraagd: een wind die alles vernietigde, op bevel van zijn Heer. Ibn Kathīr: zij dachten aan barmhartigheid, maar het bleek een straf. Zij hoopten op het goede en kregen het ergste. Hūd had gewaarschuwd: Wacht maar, ik wacht met jullie.","Allah liet een bijtend koude, razende wind los: zeven nachten en acht dagen achter elkaar. Je zag het volk liggen als uitgeholde palmstammen. De wind liet niets over van wat zij bezaten. Ibn Kathīr: zij vroegen wie er sterker was dan zij, en Allah zond iets sterkers. Het was een dag van ongeluk voor hén. Wie daarom woensdag een ongeluksdag noemt, vergist zich.","Toen Allahs bevel kwam, redde Hij Hūd en de gelovigen met hem door Zijn barmhartigheid. ʿĀd loochende de tekenen van hun Heer en volgde elke koppige tiran. Het slotwoord van de Koran over hen:",["ʿĀʾisha zei: Als de Profeet ﷺ een wolk aan de hemel zag, werd hij onrustig. Hij liep heen en weer en zijn gezicht veranderde. Als het regende, was hij opgelucht. Hij vreesde dat de wolk een straf zou zijn, zoals in soera al-Aḥqāf 46:24 staat.","ʿĀʾisha vertelde ook dat je de angst op zijn gezicht zag bij storm of donkere wolken. Als het regende, was hij opgelucht en noemde hij het een barmhartigheid. Hij vreesde een straf voor zijn gemeenschap."],["Ibn ʿAbbās zei dat de Profeet ﷺ zei: Ik kreeg overwinning door aṣ-Ṣabā, de oostenwind. ʿĀd werd vernietigd door ad-Dabūr, de westenwind.","Een wind zonder wolk brengt geen regen en bevrucht geen bomen. Daarom noemt de Koran die wind ʿaqīm, onvruchtbaar. Wat hij raakte, werd als vergane resten (51:41-42)."]],"l":"Sterke gebouwen en kracht beschermen je niet. Hūd had geen leger, maar vertrouwde op Allah en bleef rustig. De Profeet ﷺ werd zelf onrustig bij een wolk, omdat hij ontzag had voor Allahs straf.","weg":"de namen van de afgoden van ʿĀd, het verhaal van Qayl en de drie wolken (een late overlevering van Ibn Isḥāq), het verhaal van de gouden stad Iram die rondtrekt (volgens Ibn Kathīr zonder bewijs) en de plek van zijn graf (de berichten verschillen)."},"salih":{"ch":["Thamūd was een Arabisch volk dat na ʿĀd leefde, in al-Ḥijr, tussen de Ḥijāz en Tabūk. Ook zij dienden afgoden. Op weg naar Tabūk kwam de Profeet ﷺ langs hun woningen. De Koran zegt over hen:","Allah stuurde Ṣāliḥ, een man uit hun eigen midden. Hij zei: Mijn volk, dien Allah, jullie hebben geen andere god. Hij schiep jullie uit de aarde en liet jullie er wonen. Vraag Hem om vergeving en keer terug naar Hem. Mijn Heer is dichtbij en verhoort. Hij zei ook: Ik ben een betrouwbare boodschapper en ik vraag geen loon.","Ṣāliḥ herinnerde hen eraan dat Allah hen had laten volgen op ʿĀd. Zij bouwden paleizen in de vlakten en hakten huizen uit de bergen. Er waren tuinen, bronnen, velden en dadelpalmen. Ibn Kathīr: zij moesten leren van het lot van ʿĀd en het anders doen. Allahs gaven moesten ze beantwoorden met dankbaarheid en goede daden.","Zij zeiden: Ṣāliḥ, wij hadden hoop op je, voordat je dit zei. Verbied je ons te dienen wat onze vaders dienden? Wij twijfelen sterk aan waartoe je ons oproept. Zij zeiden ook dat hij betoverd was en een mens zoals zijzelf, en zij vroegen om een teken. En: Zouden wij één mens uit ons midden volgen? Dan zouden wij dwalen.","Ṣāliḥ antwoordde: Mijn volk, wat denken jullie? Stel dat ik een duidelijk bewijs van mijn Heer heb en Hij mij barmhartigheid gaf. Wie helpt mij dan tegen Allah als ik Hem ongehoorzaam ben? Jullie vergroten alleen mijn verlies. Ibn Kathīr noemt dit vriendelijk en zacht gezegd. Hij kon niet stoppen met oproepen, want het was zijn plicht.","Ṣāliḥ zei: Dit is Allahs kamelin, een teken voor jullie. Laat haar eten op Allahs aarde en raak haar niet aan met kwaad. De uitleggers vertellen dat zij om een kamelin uit een rots hadden gevraagd. Ibn Kathīr: toen zij haar zagen, geloofden velen, maar de meesten bleven ongelovig. De Koran zegt:","De kamelin was een beproeving, een test. Allah zei: Wacht af en wees geduldig. Het water werd verdeeld: een dag voor haar, een dag voor hen. Ibn Kathīr: op haar dag dronk zij de bron leeg, en zij bewaarden water voor de dag erna. Er wordt ook verteld dat zij van haar melk dronken. Het was een lange beproeving.","In de stad waren negen groepen die onheil stichtten. Zij spraken af de kamelin te doden. Ibn Kathīr: de leider van de daad was Qudār ibn Sālif, maar het gebeurde met instemming van allen. Daarom schrijft de Koran het aan allen toe. In soera al-Qamar staat:","Ṣāliḥ zei: Geniet nog drie dagen in jullie huizen. Dat is een belofte die niet gelogen is. Ook dit geloofden zij niet. Zij zwoeren bij Allah dat zij hem en zijn gezin 's nachts zouden overvallen en doden. Ibn Kathīr: de uitleggers vertellen dat hun gezichten op die dagen geel, rood en zwart werden. Dat staat niet in de Koran of hadith.","Toen Allahs bevel kwam, redde Hij Ṣāliḥ en de gelovigen door Zijn barmhartigheid, van de schande van die dag. De schreeuw greep de onrechtplegers en zij lagen languit in hun huizen, alsof zij daar nooit hadden gewoond. Ibn Kathīr: een schreeuw van boven en een beving van onder. Zij kozen blindheid boven leiding.","Ibn Kathīr zegt dat Ṣāliḥ na hun vernietiging nog tot hen sprak, terwijl hij van hun woonplaats wegging. Hij had alles gedaan wat hij kon, met zijn woorden, zijn daden en zijn bedoeling.",["ʿAbdullāh ibn ʿUmar zei dat de Profeet ﷺ zei: Ga de woningen van wie door Allah werd gestraft alleen binnen als je huilt. Kun je niet huilen, ga dan niet naar binnen, anders treft jou wat hen trof.","Ook in Muslim vertelt ʿAbdullāh ibn ʿUmar over de woningen van Thamūd in al-Ḥijr: ga alleen huilend naar binnen, en anders niet, zodat je hun lot niet deelt."],["ʿAbdullāh ibn Zamʿa hoorde de Profeet ﷺ in een preek spreken over de kamelin en over degene die haar doodde. Hij reciteerde 91:12 en zei: een sterke, gerespecteerde man met veel steun van zijn stam, zoals Abū Zamʿa."]],"l":"Wat je hebt, is je gegeven. Wie dat vergeet, wordt hoogmoedig. Ṣāliḥ bleef zacht in zijn woorden, ook toen zij hem afwezen. De Profeet ﷺ leerde dat je de plaats van een gestrafte generatie alleen huilend binnengaat.","weg":"zijn afstamming, de namen van de gelovigen en van de leiders, de verhalen over de twee vrouwen die beloningen boden en over de geboorte van Qudār, het verhaal van het veulen dat in de rots verdween, de verhalen over Abū Righāl en over Ṣāliḥs latere verblijf. Ibn Kathīr zegt zelf dat enkele van die verhalen niet passen bij wat de Koran zegt."},"ibrahim":{"ch":["Allah gaf hem al jong inzicht. Zijn volk aanbad sterren, planeten en afgoden. Eerst riep hij zijn vader, want die verdiende als eerste goede raad. Hij zei: Vader, waarom aanbid je wat niet hoort of ziet? Volg mij, dan wijs ik je de rechte weg. Zijn vader dreigde hem te stenigen en zei: Ga weg van mij. Ibrāhīm antwoordde: Vrede zij met jou, ik zal vergeving voor je vragen.","Toen de nacht viel, zag hij een ster en zei: Dit is mijn Heer. Toen de ster onderging, zei hij: Ik hou niet van wat ondergaat. Zo ging het ook met de maan en de zon. Daarna zei hij: Ik keer mij tot Hem die de hemelen en de aarde schiep. Ibn Kathīr: dit zei hij tegen zijn volk, niet als kind in een grot. Dat verhaal komt uit overleveringen die niet te vertrouwen zijn.","Hij vroeg hen: Horen zij u als u roept? Helpen of schaden zij? Zij zeiden alleen: Onze vaders deden het zo. Hij antwoordde dat alles wat zij aanbaden zijn vijand was, behalve de Heer van de werelden. Ibn Kathīr noemt dit een afdoend bewijs: als zij schaadden, dan schaadden zij hem. Daarna somt Ibrāhīm op wat Allah doet:","Zijn volk ging op feestdag de stad uit. Ibrāhīm ging naar hun afgoden en zei: Eten jullie niet? Waarom spreken jullie niet? Toen brak hij alles stuk, behalve de grootste. Hij had gezworen:","Ibn Kathīr: de uitleggers noemen de koning van Babel Nimrūd. Hij zei: Ik geef leven en dood. Ibrāhīm zei: Mijn Heer geeft leven en dood. Daarna zei hij: Allah laat de zon in het oosten opkomen, laat jij haar dan in het westen opkomen. De koning verstomde. Ibn Kathīr: zijn eerste antwoord was geen weerlegging, maar een uitweg om niet te hoeven antwoorden.","Zij zeiden: Verbrand hem en help jullie goden. Zij verzamelden hout en staken het aan. Ibrāhīm zei: Allah is genoeg voor ons, de beste Beheerder. Allah zei: Vuur, wees koel en veilig voor Ibrāhīm. Zij wilden een list gebruiken, maar werden de grootste verliezers. Ibn Kathīr: alles wat over engelen en regen in het vuur wordt verteld, komt uit overleveringen die niet zeker zijn.","Lūṭ geloofde hem. Ibrāhīm zei: Ik ga naar mijn Heer, Hij is de Almachtige, de Wijze. Zij trokken naar het land dat Allah zegende, volgens velen de Shām. Allah schonk hem Isḥāq en Yaʿqūb en legde profeetschap en Boek in zijn nageslacht. Ibn Kathīr: elke latere profeet kwam uit zijn kinderen, en elk Boek uit de hemel kwam tot een van hen.","Ibrāhīm liet Hājar en haar zoontje achter in een dal zonder water, bij de plek van het latere Huis. Zij vroeg: Heeft Allah u dit bevolen? Hij zei: Ja. Zij zei: Dan laat Hij ons niet verloren gaan. Ibrāhīm bad: Onze Heer, ik heb nageslacht laten wonen in een dal zonder akkers, bij Uw heilige Huis. Daarna liep Hājar zeven keer tussen Ṣafā en Marwa. Een engel liet Zamzam ontspringen. Ibn Kathīr: Ibn ʿAbbās vertelt dit, deels als woorden van de Profeet ﷺ.","Ibrāhīm bad om een rechtschapen zoon en kreeg een zachtmoedige jongen. Toen die oud genoeg was om mee te werken, zei Ibrāhīm: Mijn zoon, ik zie in een droom dat ik je slacht. Wat denk jij? De jongen zei: Vader, doe wat je bevolen is. Je zult mij geduldig vinden, als Allah wil. Ibn Kathīr: dromen van profeten zijn openbaring. Toen beiden zich overgaven, riepen Wij hem:","Allah zei: Je hebt de droom bevestigd, dit was een duidelijke beproeving. Allah verving het offer door een groot offerdier. Ibn Kathīr: de zoon was Ismāʿīl, de eerstgeborene. Hij wijst erop dat de Koran na dit verhaal de blijde boodschap van Isḥāq noemt. Veel oude geleerden zeiden Isḥāq, maar Ibn Kathīr zegt dat daarvoor geen betrouwbaar hadith is. De Koran noemt de naam niet.","Allah wees Ibrāhīm de plaats van het Huis. Hij en Ismāʿīl bouwden de fundamenten hoger op. Zij baden: Onze Heer, aanvaard dit van ons, U bent de Horende, de Wetende. Zij vroegen ook om een gemeenschap die zich aan Hem overgeeft, en om een boodschapper uit hun midden. Ibn Kathīr: het is de eerste moskee voor alle mensen, en de Koran noemt Maqām Ibrāhīm als teken.","Er kwamen gasten bij Ibrāhīm. Hij bracht hun een gebraden kalf, maar zij aten niet en hij werd bang. Zij zeiden: Wees niet bang, wij zijn gestuurd naar het volk van Lūṭ. Zij brachten ook de blijde boodschap van Isḥāq, en na hem van Yaʿqūb. De Koran zegt:","Allah zegt: Allah nam Ibrāhīm tot vriend. Hij was een gemeenschap op zichzelf, gehoorzaam aan Allah en zuiver in geloof. Hij was geen jood of christen, maar een zuivere moslim. Ibn Kathīr: met gemeenschap bedoelt men een voorbeeld dat anderen volgen. In het gebed vragen wij Allah ook Muḥammad ﷺ te zegenen zoals Hij Ibrāhīm zegende (Bukhārī 3370).",["Ibn ʿAbbās: Allah is genoeg voor ons en de beste Beheerder, dat zei Ibrāhīm in het vuur. Muḥammad ﷺ zei het toen men zei dat de mensen zich tegen hen hadden verzameld.","Abū Hurayra: op de Dag van de Opstanding ziet Ibrāhīm zijn vader met een donker, stoffig gezicht. Allah zegt dat Hij het Paradijs voor de ongelovigen verboden heeft. Dan wordt zijn vader in het Vuur geworpen."],["Abū Dharr vroeg welke moskee het eerst werd gebouwd. De Profeet ﷺ antwoordde: de Heilige Moskee, en daarna de Verre Moskee. Tussen beide lagen veertig jaar.","Abū Hurayra: Ibrāhīm sprak driemaal woorden die niet letterlijk waar waren: Ik ben ziek, deze grote deed het, en zij is mijn zuster. Ibn Kathīr: alle drie gingen om Allahs religie. Met zuster bedoelde hij een zuster in het geloof."]],"l":"Ibrāhīm vertrouwde op Allah in alles, ook toen het om zijn eigen kind ging. Hij was zacht tegen zijn vader en onverzettelijk tegen afgoderij. In zijn gebed bij het Huis vroeg hij om aanvaarding, ook van goed werk.","weg":"zijn afstamming en leeftijden, de verhalen over zijn jeugd en geboorte, het verhaal van de mug van de koning, de namen van de engelen, wat over de vogels en de steen van het Huis is overgeleverd, en zijn graf. Ibn Kathīr zegt zelf dat veel daarvan uit overleveringen van het volk van het Boek komt."}};
   var TT={adam:1,kort:2,nuh:3,hud:4,salih:5,ibrahim:8,lut:11,ismail:14,ishaq:17,yaqub:20,yusuf:24,ayyub:28,shuayb:32,musa:37,harun:41,dawud:45,sulayman:50,ilyas:55,yunus:60,zakariyya:66,yahya:72,isa:78,muhammad:84};
   PROPH.forEach(function(p){var b=TT[p.id];p.t=b<=1?1:Math.min(ALL.length,Math.round(b*ALL.length/84));});
   PROPH.forEach(function(p,i){p.lv=Math.round(2+i*47/(PROPH.length-1));});
@@ -4976,12 +5030,12 @@ footer.src p+p{margin-top:.5rem}
       var open=ADMIN||pOpen(p),mi=matIdx(p.lv),qs=pqState(p.id),fresh=pOpen(p)&&layersFor(p)>(P.sn[p.id]||0),c;
       if(open){
         c=el("a","vk open"+(fresh?" fresh":"")+(qs==="gold"?" gold":(qs==="pass"?" pass":"")));c.href="#/museum/"+p.id;
-        c.innerHTML='<span class="vm">'+medalSVG(mi,0,p.svg,false)+'</span><b>'+pName(p)+'</b><small>niveau '+p.lv+'</small>'
+        c.innerHTML='<span class="vm">'+medalSVG(mi,0,p.svg,false)+'</span><b>'+p.nl+'</b><span class="vsl">'+(p.last?SAL_SAW:(p.id==="kort"?"":SAL_AS))+'</span><small>niveau '+p.lv+'</small>'
           +(fresh?'<i class="nw">nieuw</i>':'')
           +((qs==="gold"||qs==="pass")&&!fresh?'<i class="mk '+qs+'" aria-label="'+(qs==="gold"?"Gouden medaille":"Les gehaald")+'">'+PQMARK[qs]+'</i>':'');
       }else{
         c=el("div","vk shut");c.setAttribute("role","img");c.setAttribute("aria-label","Verhaal "+(i+1)+", nog verborgen, opent bij niveau "+p.lv);
-        c.innerHTML='<span class="vm">'+medalSVG(mi,0,"",true)+'</span><b>???</b><small>niveau '+p.lv+'</small>';
+        c.innerHTML='<span class="vm">'+medalSVG(mi,0,"",true)+'</span><b>???</b><span class="vsl"></span><small>niveau '+p.lv+'</small>';
       }
       grid.appendChild(c);
     });
@@ -4994,8 +5048,18 @@ footer.src p+p{margin-top:.5rem}
   var SOB={"musa": {"g": "rgba(255,196,96,.42)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><ellipse cx=\"120\" cy=\"150\" rx=\"70\" ry=\"7\" fill=\"#000\" opacity=\".28\"/><g class=\"so-musa-stk\"><g class=\"so-musa-stf\"><path d=\"M104 150L134 40c4-14 26-16 32-3s-1 24-17 21\" fill=\"none\" stroke=\"#2A150A\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M104 150L134 40c4-14 26-16 32-3s-1 24-17 21\" fill=\"none\" stroke=\"#C98A4A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 120l10-30M118 98l9-26\" stroke=\"#8A5A2A\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".7\"/></g></g><g class=\"so-musa-snk\"><path class=\"so-musa-b\" d=\"M44 140C70 112 92 150 118 126S164 104 196 124\" fill=\"none\" stroke=\"#2F7A52\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M44 140C70 112 92 150 118 126S164 104 196 124\" fill=\"none\" stroke=\"#7FD19F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"3 12\" opacity=\".8\"/><g class=\"so-musa-hd\"><ellipse cx=\"200\" cy=\"122\" rx=\"13\" ry=\"9\" fill=\"#2F7A52\"/><circle cx=\"204\" cy=\"119\" r=\"2.4\" fill=\"#FFE9A8\"/><path d=\"M212 124l12 3M212 124l12-3\" stroke=\"#D84A3A\" stroke-width=\"2\" stroke-linecap=\"round\"/></g></g><circle class=\"so-musa-dust\" cx=\"120\" cy=\"136\" r=\"26\" fill=\"#F7DE9A\" opacity=\".5\"/></svg>"}, "nuh": {"g": "rgba(120,190,230,.34)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><rect class=\"so-nuh-lt\" x=\"-40\" y=\"-20\" width=\"320\" height=\"200\" fill=\"#FFF3C4\"/><g stroke=\"#BFE3F5\" stroke-width=\"2\" stroke-linecap=\"round\"><path class=\"so-nuh-rn\" d=\"M60 10v14\" /><path class=\"so-nuh-rn\" d=\"M100 4v14\"/><path class=\"so-nuh-rn\" d=\"M150 8v14\"/><path class=\"so-nuh-rn\" d=\"M190 2v14\"/><path class=\"so-nuh-rn\" d=\"M130 0v12\"/></g><g class=\"so-nuh-ark\"><path d=\"M52 92h136l-16 34a14 14 0 0 1-13 8H81a14 14 0 0 1-13-8z\" fill=\"#8A5A2A\"/><path d=\"M58 104h124\" stroke=\"#5C3A18\" stroke-width=\"3\"/><path d=\"M66 120h108\" stroke=\"#5C3A18\" stroke-width=\"3\"/><rect x=\"92\" y=\"60\" width=\"64\" height=\"34\" rx=\"4\" fill=\"#B07A3E\"/><path d=\"M84 62l40-26 40 26z\" fill=\"#6E4420\"/><rect x=\"116\" y=\"70\" width=\"16\" height=\"16\" rx=\"8\" fill=\"#FFD27A\"/><path d=\"M60 92V80M180 92V80\" stroke=\"#5C3A18\" stroke-width=\"3\"/></g><g class=\"so-nuh-w2\"><path d=\"M-60 132c20-10 40-10 60 0s40 10 60 0 40-10 60 0 40 10 60 0 40-10 60 0 40 10 60 0V160H-60z\" fill=\"#2E6F8E\" opacity=\".75\"/></g><g class=\"so-nuh-w1\"><path d=\"M-60 144c20-8 40-8 60 0s40 8 60 0 40-8 60 0 40 8 60 0 40-8 60 0 40 8 60 0V160H-60z\" fill=\"#1F4F6B\"/></g></svg>"}, "ibrahim": {"g": "rgba(255,150,70,.40)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><ellipse cx=\"120\" cy=\"150\" rx=\"64\" ry=\"7\" fill=\"#000\" opacity=\".3\"/><g class=\"so-ibrahim-fire\"><path class=\"so-ibrahim-fb\" d=\"M84 148C66 124 76 96 96 80c-2 16 8 22 14 8 4-14 0-28-6-40 26 16 40 46 30 74-4 12-4 20-6 28z\" fill=\"#E8641F\"/><path class=\"so-ibrahim-fa\" d=\"M130 148c-20-6-26-26-16-46 4 10 12 12 14 2 2-12-2-24-10-32 30 12 48 44 36 70-4 8-12 10-24 6z\" fill=\"#F08A2A\"/><path class=\"so-ibrahim-fc\" d=\"M104 150c-14-6-14-22-4-36 2 8 8 10 10 2 2-8 0-16-4-22 20 10 28 34 16 52-4 4-10 6-18 4z\" fill=\"#FFC857\"/></g><g fill=\"#F1D58A\"><circle class=\"so-ibrahim-em\" cx=\"96\" cy=\"100\" r=\"2.4\"/><circle class=\"so-ibrahim-em\" cx=\"132\" cy=\"96\" r=\"2\"/><circle class=\"so-ibrahim-em\" cx=\"116\" cy=\"88\" r=\"2.6\"/></g><g stroke=\"#DDF4FF\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path class=\"so-ibrahim-sp\" d=\"M70 70l0 10M65 75h10\"/><path class=\"so-ibrahim-sp\" d=\"M170 60l0 10M165 65h10\"/><path class=\"so-ibrahim-sp\" d=\"M150 36l0 10M145 41h10\"/><path class=\"so-ibrahim-sp\" d=\"M88 32l0 10M83 37h10\"/></g></svg>"}, "yunus": {"g": "rgba(80,170,210,.34)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><path class=\"so-yunus-ray\" d=\"M110 -30L60 170H170L130 -30z\" fill=\"#BFE9F5\"/><g class=\"so-yunus-fsh\"><g class=\"so-yunus-tl\"><path d=\"M64 80C44 66 36 56 30 44c20 2 34 10 44 22zM64 80C44 94 36 104 30 116c20-2 34-10 44-22z\" fill=\"#2B5E7A\"/></g><path d=\"M60 80C70 48 120 40 164 60c18 8 28 16 36 24-8 8-18 16-36 24-44 20-94 12-104-28z\" fill=\"#3E7FA0\"/><path d=\"M70 90C90 104 130 112 164 102c14-4 24-10 32-16-8 6-18 12-30 16-30 8-70 6-96-12z\" fill=\"#CFE6EE\" opacity=\".85\"/><circle cx=\"170\" cy=\"72\" r=\"5\" fill=\"#fff\"/><circle cx=\"171\" cy=\"72\" r=\"2.4\" fill=\"#10261E\"/><path d=\"M120 54c-4-12 4-18 12-20-2 8 2 14 6 20\" fill=\"#2B5E7A\"/></g><g fill=\"none\" stroke=\"#CFEFFF\" stroke-width=\"2\"><circle class=\"so-yunus-bb\" cx=\"206\" cy=\"112\" r=\"5\"/><circle class=\"so-yunus-bb\" cx=\"214\" cy=\"100\" r=\"3.5\"/><circle class=\"so-yunus-bb\" cx=\"200\" cy=\"124\" r=\"4\"/><circle class=\"so-yunus-bb\" cx=\"210\" cy=\"92\" r=\"3\"/></g></svg>"}, "sulayman": {"g": "rgba(160,210,110,.30)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><path class=\"so-sulayman-wd\" d=\"M-10 150c40-30 90-40 150-32 40 6 80 20 120 32z\" fill=\"#4E7A2E\"/><path class=\"so-sulayman-wd\" d=\"M20 150C60 128 110 120 160 128\" fill=\"none\" stroke=\"#6FA23E\" stroke-width=\"3\"/><circle cx=\"188\" cy=\"112\" r=\"6\" fill=\"#E3B04B\"/><circle cx=\"196\" cy=\"108\" r=\"3.5\" fill=\"#F1D58A\"/><g class=\"so-sulayman-ant\"><g class=\"so-sulayman-bd\" transform=\"translate(0 0)\"><g stroke=\"#1B0F08\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"><path class=\"so-sulayman-lg\" d=\"M96 100l-10 18\"/><path class=\"so-sulayman-lg so-sulayman-o\" d=\"M104 102l0 20\"/><path class=\"so-sulayman-lg\" d=\"M112 100l12 18\"/><path class=\"so-sulayman-lg so-sulayman-o\" d=\"M100 100l-18 10\" opacity=\".001\"/></g><ellipse cx=\"86\" cy=\"96\" rx=\"14\" ry=\"10\" fill=\"#3A1D0E\"/><ellipse cx=\"108\" cy=\"96\" rx=\"9\" ry=\"7\" fill=\"#4A2812\"/><circle cx=\"124\" cy=\"92\" r=\"8\" fill=\"#3A1D0E\"/><circle cx=\"127\" cy=\"90\" r=\"1.8\" fill=\"#F1D58A\"/><path class=\"so-sulayman-an\" d=\"M130 86c6-8 12-10 16-8\" fill=\"none\" stroke=\"#1B0F08\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></g></g><g class=\"so-sulayman-smile\" fill=\"#F7DE9A\"><path d=\"M120 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z\"/><path d=\"M158 24l3 6 6 3-6 3-3 6-3-6-6-3 6-3z\"/><path d=\"M84 28l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/></g></svg>"}, "isa": {"g": "rgba(255,214,130,.38)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><ellipse cx=\"96\" cy=\"150\" rx=\"46\" ry=\"6\" fill=\"#000\" opacity=\".3\"/><path d=\"M40 148h112\" stroke=\"#6E4420\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".6\"/><circle class=\"so-isa-glow2\" cx=\"100\" cy=\"116\" r=\"40\" fill=\"#F7DE9A\"/><g class=\"so-isa-brd\" transform=\"translate(0 0)\"><g class=\"so-isa-clay\"><path d=\"M70 136c-4-18 6-32 24-34 16-2 32 4 40 16-8 4-12 8-14 14zM130 114l14-8-6 14z\" fill=\"#B58A5A\"/><circle cx=\"82\" cy=\"108\" r=\"2.2\" fill=\"#3A2012\"/><path d=\"M80 104l-10-2 10 6\" fill=\"#8A5A2A\"/><path d=\"M96 120c10-4 20-2 28 4\" fill=\"none\" stroke=\"#8A6234\" stroke-width=\"2\"/></g><g class=\"so-isa-live\"><path d=\"M70 136c-4-18 6-32 24-34 16-2 32 4 40 16-8 4-12 8-14 14zM134 118l16-10-8 18z\" fill=\"#F0C060\"/><path d=\"M80 104l-12-2 12 8\" fill=\"#E3902A\"/><circle cx=\"82\" cy=\"108\" r=\"2.4\" fill=\"#2A150A\"/><g class=\"so-isa-wg2\"><path d=\"M96 112C84 84 108 70 136 78 124 86 116 98 112 116z\" fill=\"#FFE9A8\"/></g></g></g><g fill=\"#FFE9A8\"><path class=\"so-isa-ft\" d=\"M120 60c-4 4-4 8 0 12 4-4 4-8 0-12z\"/><path class=\"so-isa-ft\" d=\"M140 74c-4 4-4 8 0 12 4-4 4-8 0-12z\"/><path class=\"so-isa-ft\" d=\"M104 80c-3 3-3 6 0 9 3-3 3-6 0-9z\"/></g></svg>"}, "muhammad": {"g": "rgba(255,225,140,.46)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><g class=\"so-muhammad-rays\" style=\"transform-origin:120px 70px\"><g stroke=\"#F7DE9A\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".5\"><path d=\"M120 6v18M120 116v18M56 70h18M166 70h18M75 25l12 12M153 103l12 12M165 25l-12 12M87 103l-12 12\"/></g></g><circle class=\"so-muhammad-pul\" cx=\"120\" cy=\"70\" r=\"52\" fill=\"#F7DE9A\" opacity=\".35\"/><g class=\"so-muhammad-bk\"><path d=\"M60 52c20-6 42-4 60 8v66c-18-12-40-14-60-8z\" fill=\"#FBEFD6\"/><path d=\"M180 52c-20-6-42-4-60 8v66c18-12 40-14 60-8z\" fill=\"#F2DFB8\"/><path d=\"M120 60v66\" stroke=\"#8A5A2A\" stroke-width=\"2\"/><path d=\"M60 52v66M180 52v66\" stroke=\"#C9892B\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"so-muhammad-pg1\"><path d=\"M120 60c18-12 40-14 60-8v8c-20-6-42-4-60 8z\" fill=\"#fff\" opacity=\".6\"/></g><text class=\"so-muhammad-lt1\" x=\"152\" y=\"96\" text-anchor=\"middle\" font-family=\"Amiri,serif\" font-size=\"30\" fill=\"#7A3E10\">اقْرَأْ</text></g><g fill=\"#F7DE9A\"><circle class=\"so-muhammad-lt1 so-muhammad-lt2\" cx=\"60\" cy=\"40\" r=\"2.4\"/><circle class=\"so-muhammad-lt1 so-muhammad-lt3\" cx=\"186\" cy=\"34\" r=\"2\"/><circle class=\"so-muhammad-lt1 so-muhammad-lt4\" cx=\"204\" cy=\"76\" r=\"2.6\"/><circle class=\"so-muhammad-lt1 so-muhammad-lt2\" cx=\"38\" cy=\"86\" r=\"2\"/></g></svg>"}, "ayyub": {"g": "rgba(110,200,230,.32)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\"><ellipse cx=\"120\" cy=\"136\" rx=\"86\" ry=\"16\" fill=\"#5A3412\"/><ellipse cx=\"120\" cy=\"132\" rx=\"76\" ry=\"13\" fill=\"#2E7C9E\"/><ellipse class=\"so-ayyub-gl2\" cx=\"120\" cy=\"130\" rx=\"60\" ry=\"9\" fill=\"#BFE9F5\"/><g fill=\"none\" stroke=\"#DDF4FF\" stroke-width=\"2\"><ellipse class=\"so-ayyub-rp\" cx=\"120\" cy=\"132\" rx=\"70\" ry=\"12\"/><ellipse class=\"so-ayyub-rp\" cx=\"120\" cy=\"132\" rx=\"70\" ry=\"12\"/><ellipse class=\"so-ayyub-rp\" cx=\"120\" cy=\"132\" rx=\"70\" ry=\"12\"/></g><path class=\"so-ayyub-jt\" d=\"M108 130c0-30 6-52 12-64 6 12 12 34 12 64z\" fill=\"#8FD3EE\" opacity=\".85\"/><g fill=\"#CFEFFF\"><circle class=\"so-ayyub-dr\" cx=\"104\" cy=\"90\" r=\"3\"/><circle class=\"so-ayyub-dr\" cx=\"136\" cy=\"86\" r=\"3.4\"/><circle class=\"so-ayyub-dr\" cx=\"120\" cy=\"70\" r=\"2.6\"/><circle class=\"so-ayyub-dr\" cx=\"148\" cy=\"100\" r=\"2.4\"/></g><g class=\"so-ayyub-gr\" fill=\"#6FA23E\"><path d=\"M30 138c-2-18 2-30 8-38 0 14 4 22 4 38zM46 138c0-12 6-22 12-26-2 10-2 18-2 26zM206 138c2-18-2-30-8-38 0 14-4 22-4 38zM190 138c0-12-6-22-12-26 2 10 2 18 2 26z\"/></g></svg>"}, "adam": {"g": "rgba(255,196,96,.42)", "s": "<svg class=\"ob\" viewBox=\"0 0 240 160\" ><ellipse cx=\"120\" cy=\"150\" rx=\"64\" ry=\"6\" fill=\"#000\" opacity=\".28\"/><g class=\"so-adam-tab\"><rect x=\"70\" y=\"14\" width=\"100\" height=\"128\" rx=\"14\" fill=\"#F2DFB8\"/><rect x=\"70\" y=\"14\" width=\"100\" height=\"128\" rx=\"14\" fill=\"none\" stroke=\"#C9892B\" stroke-width=\"4\"/><rect class=\"so-adam-ln\" x=\"88\" y=\"42\" width=\"64\" height=\"9\" rx=\"4.5\" fill=\"#8A5A12\"/><rect class=\"so-adam-ln so-adam-b\" x=\"88\" y=\"66\" width=\"52\" height=\"9\" rx=\"4.5\" fill=\"#8A5A12\"/><rect class=\"so-adam-ln so-adam-c\" x=\"88\" y=\"90\" width=\"64\" height=\"9\" rx=\"4.5\" fill=\"#8A5A12\"/><rect class=\"so-adam-ln so-adam-d\" x=\"88\" y=\"114\" width=\"40\" height=\"9\" rx=\"4.5\" fill=\"#8A5A12\"/><g fill=\"#F7DE9A\"><path class=\"so-adam-sp2\" d=\"M158 38l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/><path class=\"so-adam-sp2 so-adam-b\" d=\"M148 64l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/><path class=\"so-adam-sp2 so-adam-c\" d=\"M160 88l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/><path class=\"so-adam-sp2 so-adam-d\" d=\"M136 112l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/></g></g></svg>"}};
   /* ---------- verhalen: hoofdstukken, één scherm per stuk ---------- */
   var STY={id:null,v:"ov",q:null};
-  function chaptersOf(p){if(p.ch)return p.ch;if(!p._ch){p._ch=[{t:"Weetje",x:p.w},{t:"Het verhaal",x:p.v,src:p.r}];}return p._ch;}
-  function chLv(p,k){return p.lv+Math.floor(k/3);}
+  function chaptersOf(p){
+    var base=p.ch;if(!base){if(!p._ch){p._ch=[{t:"Weetje",x:p.w},{t:"Het verhaal",x:p.v,src:p.r}];}base=p._ch;}
+    var kv=MHK&&KV[p.id];if(!kv)return base;
+    if(!p._kch){p._kch=base.map(function(c,i){
+      var k=kv.ch[i];if(k==null)return c;
+      var o={},key;for(key in c)o[key]=c[key];
+      if(c.h)o.h=c.h.map(function(hh,j){return [hh[0],k[j]||hh[1]];});else o.x=k;
+      return o;});}
+    return p._kch;
+  }
+  function pk(p,f){var kv=MHK&&KV[p.id];return kv&&kv[f]?kv[f]:p[f];}
+  function chLv(p,k){return p.lv+Math.floor(k/2);}
   function chOpen(p,k){return ADMIN||lvOf(P.xp||0)>=chLv(p,k);}
   function pqN(id){return PQ[id]?PQ[id].length:3;}
   function pqNeed(id){return Math.ceil(2*pqN(id)/3);}
@@ -5035,24 +5099,162 @@ footer.src p+p{margin-top:.5rem}
     if(rd<N){var k=rd+1;return {k:k,open:chOpen(p,k-1),label:(rd===0?"Begin met hoofdstuk 1":"Ga verder met hoofdstuk "+k)};}
     return {k:"end",open:true,label:"Naar de vragen"};
   }
-  function stOverview(p){
-    var chs=chaptersOf(p),N=chs.length,rd=P.rd[p.id]||0,qs=pqState(p.id),nt=stNextTarget(p),h='',rows='',i;
-    for(i=1;i<=N;i++){
-      var op=chOpen(p,i-1),st=op?(i<=rd?"d":(i===rd+1?"n":"")):"l";
-      rows+='<button type="button" class="sty-rw '+st+'" data-a="ch" data-k="'+i+'"'+(op?"":" disabled")+'><b>'+(op?(st==="d"?CHK_I:i):LOCKI)+'</b><span>'+chs[i-1].t+'</span>'+(op?"":'<small>niveau '+chLv(p,i-1)+'</small>')+'</button>';
+  function stTeaser(c){
+    var t=(c.h?c.h[0][1]:c.x)||"";
+    t=String(t).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+    var m=t.match(/^.*?[.!?](?=\s|$)/),r=m?m[0]:t;
+    if(r.length>104){r=r.slice(0,104);r=r.slice(0,r.lastIndexOf(" ")).replace(/[\s,;:(\u2014-]+$/,"")+"\u2026";}
+    return r;
+  }
+  function stCard(p,i,chs,N,rd,qs){
+    var end=i>N,op=chOpen(p,end?N-1:i-1),lv=chLv(p,end?N-1:i-1),C=175.9;
+    var done=end?(qs==="gold"||qs==="pass"):i<=rd,f=end?1:i/N,c=end?null:chs[i-1];
+    var ring='<svg class="sty-rg" viewBox="0 0 62 62" aria-hidden="true"><circle class="bgc" cx="31" cy="31" r="28"/>'+(op?'<circle class="fgc" cx="31" cy="31" r="28" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 31 31)"/>':'')+'</svg>';
+    var mid=!op?LOCKI:(end?STAR_I:'<span>'+i+'</span>');
+    var ck=(op&&done)?'<i class="sty-ck" aria-hidden="true">'+CHK_I+'</i>':'';
+    var title=end?"Wat we ervan leren en de vragen":c.t;
+    var chip=!op?"":(end?"Les en vragen":(c.h?"Ṣaḥīḥ-hadith":((c.src&&c.src[0])||"Weetje")));
+    var tz=!op?("Opent bij niveau "+lv+"."):(end?"De les van dit verhaal en vragen om te laten zien wat je hebt onthouden.":stTeaser(c));
+    var lab=(end?"Afsluiting":"Hoofdstuk "+i)+": "+title.replace(/<[^>]+>/g,"")+(op?"":", opent bij niveau "+lv)+(done&&op?", gelezen":"");
+    return '<button type="button" class="sty-cd'+(op?"":" l")+(done&&op?" d":"")+'" data-i="'+(i-1)+'" aria-label="'+lab.replace(/"/g,"&quot;")+'"><div class="sty-md">'+ring+mid+ck+'</div>'
+      +(chip?'<span class="sty-chip">'+BOOK_I+'<span>'+chip+'</span></span>':'')
+      +'<div class="sty-ct">'+title+'</div><p class="sty-tz" data-full="'+tz.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'">'+tz+'</p></button>';
+  }
+  function stCta(p,i){
+    var chs=chaptersOf(p),N=chs.length,rd=P.rd[p.id]||0,k=i+1;
+    if(i>=N){
+      if(!chOpen(p,N-1))return '<button type="button" class="sty-cta off" disabled>'+LOCKI+' De vragen openen bij niveau '+chLv(p,N-1)+'</button>';
+      return '<button type="button" class="sty-cta" data-a="ch" data-k="end">'+(rd>N?"Naar de afsluiting":"Naar de vragen")+'</button>';
     }
-    var eop=chOpen(p,N-1),est=eop?(rd>N?"d":(rd===N?"n":"")):"l";
-    rows+='<button type="button" class="sty-rw '+est+'" data-a="ch" data-k="end"'+(eop?"":" disabled")+'><b>'+(eop?(qs==="gold"||qs==="pass"?CHK_I:STAR_I):LOCKI)+'</b><span>Wat we ervan leren en de vragen</span>'+(eop?"":'<small>niveau '+chLv(p,N-1)+'</small>')+'</button>';
+    if(!chOpen(p,i))return '<button type="button" class="sty-cta off" disabled>'+LOCKI+' Hoofdstuk '+k+' opent bij niveau '+chLv(p,i)+'</button>';
+    var lb=k<=rd?"Lees hoofdstuk "+k+" opnieuw":(k===rd+1?(rd===0?"Begin met hoofdstuk 1":"Ga verder met hoofdstuk "+k):"Lees hoofdstuk "+k);
+    return '<button type="button" class="sty-cta" data-a="ch" data-k="'+k+'">'+lb+'</button>';
+  }
+  function stStart(p){
+    var N=chaptersOf(p).length,rd=P.rd[p.id]||0;
+    return rd<N?rd:N;
+  }
+  function stOverview(p){
+    var chs=chaptersOf(p),N=chs.length,rd=P.rd[p.id]||0,qs=pqState(p.id),h='',cards='',dots='',i;
+    var ci=(STY.ci!=null&&STY.cr===rd)?Math.min(Math.max(STY.ci,0),N):stStart(p);
+    for(i=1;i<=N+1;i++){
+      cards+=stCard(p,i,chs,N,rd,qs);
+      var op=chOpen(p,(i>N?N:i)-1),dn=i>N?(qs==="gold"||qs==="pass"):i<=rd;
+      dots+='<i class="'+(i-1===ci?"c":(op&&dn?"d":""))+'"></i>';
+    }
     var sub=(p.sub||p.obj||"");
     h+='<div class="sty-top"><a class="sty-back" href="#/museum">'+ARR_L+'<span>Verhalen</span></a><span class="sty-hd">'+pName(p)+'</span><span class="sty-n">'+(p.i+1)+" / "+PROPH.length+'</span></div>';
     h+='<div class="sty-st">'+stOb(p)+'</div>';
-    h+='<div class="sty-nm"><span class="ar" lang="ar">'+p.ar+'</span><h1>'+pName(p)+'</h1><p>'+sub+" · "+(N+1)+' onderdelen</p></div>';
-    h+='<div class="sty-list">'+rows+'</div>';
-    var cta;
-    if(nt.open)cta='<button type="button" class="sty-cta" data-a="ch" data-k="'+nt.k+'">'+nt.label+'</button>';
-    else{var kk=nt.k;cta='<button type="button" class="sty-cta off" disabled>'+LOCKI+' Hoofdstuk '+kk+' opent bij niveau '+chLv(p,kk-1)+'</button>';}
-    h+='<div class="sty-nav one">'+cta+'</div>';
+    h+='<div class="sty-nm"><span class="ar'+(p.ar.length>12?' lg':'')+'" lang="ar">'+p.ar+'</span><h1>'+pName(p)+'</h1><p>'+sub+" \u00b7 "+(N+1)+' onderdelen</p></div>';
+    h+='<div class="sty-cr" data-ci="'+ci+'"><button type="button" class="sty-nv p" aria-label="Vorig hoofdstuk">'+ARR_L+'</button><button type="button" class="sty-nv x" aria-label="Volgend hoofdstuk">'+ARR_L+'</button>'
+      +'<div class="sty-cs" data-hpager="1" role="group" aria-roledescription="carrousel" aria-label="Hoofdstukken van '+p.nl+'">'+cards+'</div>'
+      +'<div class="sty-dots" aria-hidden="true">'+dots+'</div><p class="sty-sr" aria-live="polite"></p></div>';
+    h+='<div class="sty-nav one">'+stCta(p,ci)+'</div>';
     return h;
+  }
+  function stCarInit(p){
+    var cr=document.querySelector("#sty .sty-cr");if(!cr)return;
+    var stg=cr.querySelector(".sty-cs"),cards=[].slice.call(stg.querySelectorAll(".sty-cd")),dots=cr.querySelectorAll(".sty-dots i"),
+        live=cr.querySelector(".sty-sr"),nav=document.querySelector("#sty .sty-nav"),pv=cr.querySelector(".sty-nv.p"),nx=cr.querySelector(".sty-nv.x"),
+        M=cards.length,ci=+cr.getAttribute("data-ci"),drag=0,moved=false,sx=0,pid=-1,cw=0,stride=0,just=false;
+    var fitW=-1;
+    function fitTz(force){
+      if(!force&&fitW===cw)return;fitW=cw;
+      cards.forEach(function(c){
+        var t=c.querySelector(".sty-tz");if(!t)return;
+        var cs=getComputedStyle(t);if(cs.display==="none")return;
+        var full=t.getAttribute("data-full");if(full==null)return;
+        var max=Math.round(parseFloat(cs.lineHeight)*4+parseFloat(cs.paddingTop)*2)+1,words=full.split(" ");
+        function put(n){
+          t.textContent=n>=words.length?full:words.slice(0,n).join(" ").replace(/[\s,;:(\u2014-]+$/,"")+"\u2026";
+          addSal(t);return t.scrollHeight<=max;
+        }
+        if(put(words.length))return;
+        var lo=1,hi=words.length-1;
+        while(lo<hi){var m=Math.ceil((lo+hi)/2);if(put(m))lo=m;else hi=m-1;}
+        put(lo);
+      });
+    }
+    function lay(){
+      var W=stg.clientWidth;cw=Math.max(120,Math.min(W*.62,W>520?280:230));stride=cw*.95;
+      cards.forEach(function(c,i){
+        var d=i-ci+drag/stride,ad=Math.abs(d);
+        c.style.width=cw+"px";
+        c.style.transform="translate(-50%,-50%) translateX("+(d*stride).toFixed(1)+"px) scale("+(1-.2*Math.min(ad,1)).toFixed(3)+")";
+        c.style.opacity=ad>=1.5?"0":String((ad<=1?1-.45*ad:.55*(1.5-ad)/.5).toFixed(2));
+        c.style.visibility=ad>2.4?"hidden":"visible";
+        c.style.zIndex=String(20-Math.round(ad*5));
+        c.classList.toggle("cur",i===ci);
+        c.tabIndex=i===ci?0:-1;
+      });
+      pv.hidden=ci<=0;nx.hidden=ci>=M-1;
+    }
+    function mark(){
+      var N=M-1,rd=P.rd[p.id]||0,qs=pqState(p.id);
+      for(var i=0;i<M;i++){
+        var op=chOpen(p,(i>=N?N:i+1)-1),dn=i>=N?(qs==="gold"||qs==="pass"):i+1<=rd;
+        dots[i].className=i===ci?"c":(op&&dn?"d":"");
+      }
+    }
+    function say(){
+      var c=cards[ci];live.textContent=c.getAttribute("aria-label")+". "+(ci+1)+" van "+M+".";
+    }
+    function go(n,keepFocus){
+      n=Math.max(0,Math.min(M-1,n));
+      var rd=P.rd[p.id]||0;STY.ci=n;STY.cr=rd;
+      if(n===ci){lay();return;}
+      ci=n;lay();mark();nav.innerHTML=stCta(p,ci);say();
+      if(keepFocus&&stg.contains(document.activeElement))cards[ci].focus({preventScroll:true});
+    }
+    function openCur(){
+      var b=nav.querySelector("[data-a=ch]");if(b)b.click();
+    }
+    var vx=0,lx=0,lt=0,raf=0,pend=0;
+    stg.addEventListener("pointerdown",function(e){
+      if(e.pointerType==="mouse"&&e.button!==0)return;
+      pid=e.pointerId;sx=e.clientX;drag=0;moved=false;vx=0;lx=e.clientX;lt=e.timeStamp;stg.classList.remove("an");
+    });
+    stg.addEventListener("pointermove",function(e){
+      if(e.pointerId!==pid)return;
+      var dx=e.clientX-sx,dt=e.timeStamp-lt;
+      if(dt>0){vx=.8*vx+.2*((e.clientX-lx)/dt);lx=e.clientX;lt=e.timeStamp;}
+      if(!moved&&Math.abs(dx)>6){moved=true;try{stg.setPointerCapture(pid);}catch(x){}}
+      if(moved){
+        pend=((ci===0&&dx>0)||(ci===M-1&&dx<0))?dx*.3:dx;
+        if(!raf)raf=requestAnimationFrame(function(){raf=0;drag=pend;lay();});
+      }
+    });
+    function fin(e){
+      if(e.pointerId!==pid)return;
+      pid=-1;if(raf){cancelAnimationFrame(raf);raf=0;}
+      var dx=moved?pend:0,v=vx;drag=0;pend=0;
+      stg.classList.add("an");
+      if(moved){just=true;setTimeout(function(){just=false;},0);}
+      var th=Math.min(40,stride*.22),fl=e.type==="pointerup"&&Math.abs(v)>.35&&Math.abs(dx)>10;
+      if(moved&&(fl?v<0:dx<-th))go(ci+1,true);
+      else if(moved&&(fl?v>0:dx>th))go(ci-1,true);
+      else lay();
+    }
+    stg.addEventListener("pointerup",fin);
+    stg.addEventListener("pointercancel",fin);
+    stg.addEventListener("click",function(e){
+      if(just)return;
+      var b=e.target.closest(".sty-cd");if(!b)return;
+      var i=+b.getAttribute("data-i");
+      if(i!==ci)go(i,true);else openCur();
+    });
+    stg.addEventListener("keydown",function(e){
+      if(e.key==="ArrowLeft"){e.preventDefault();go(ci-1,true);}
+      else if(e.key==="ArrowRight"){e.preventDefault();go(ci+1,true);}
+    });
+    pv.addEventListener("click",function(){go(ci-1,false);});
+    nx.addEventListener("click",function(){go(ci+1,false);});
+    lay();fitTz();mark();say();STY.ci=ci;STY.cr=P.rd[p.id]||0;
+    if(window.ResizeObserver){try{new ResizeObserver(function(){lay();fitTz();}).observe(stg);}catch(x){}}
+    else window.addEventListener("resize",function(){lay();fitTz();});
+    try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitTz(true);});}catch(x){}
+    if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){stg.classList.add("an");});});
+    else stg.classList.add("an");
   }
   function stBody(c){
     if(c.h){return c.h.map(function(x){return '<div class="sty-hc"><span class="sty-sp">'+STAR_I+x[0]+'</span><p>'+x[1]+'</p></div>';}).join("");}
@@ -5074,7 +5276,7 @@ footer.src p+p{margin-top:.5rem}
       else cta='<button type="button" class="sty-cta off" disabled>'+LOCKI+' Hoofdstuk '+(k+1)+' opent bij niveau '+chLv(p,k)+'</button>';
     }else cta='<button type="button" class="sty-cta" data-a="ch" data-k="end">Wat we ervan leren</button>';
     h+='<div class="sty-nav">'+(k>1?'<button type="button" class="sty-gh" data-a="ch" data-k="'+(k-1)+'" aria-label="Vorig hoofdstuk">'+ARR_L+'</button>':'<button type="button" class="sty-gh" data-a="ov" aria-label="Terug naar het overzicht">'+ARR_L+'</button>')+cta+'</div>';
-    h+='<p class="sty-fn">'+(c.h?"Alleen ṣaḥīḥ-hadith, met verzameling en nummer. ":"")+'Bron: de Koran, uitleg van Ibn Kathīr. Nog door een docent na te kijken.</p>';
+    h+='<p class="sty-fn">'+(MHK&&KV[p.id]?"Kindertekst: dezelfde bronnen, in makkelijkere woorden. ":"")+(c.h?"Alleen ṣaḥīḥ-hadith, met verzameling en nummer. ":"")+'Bron: de Koran, uitleg van Ibn Kathīr. Nog door een docent na te kijken.</p>';
     return h;
   }
   function stEnd(p){
@@ -5083,7 +5285,7 @@ footer.src p+p{margin-top:.5rem}
     h+=stTop(p,"end",'<button type="button" class="sty-back" data-a="ov">'+ARR_L+'<span>Overzicht</span></button>');
     h+=stSeg(p,N+1);
     var line=qs==="gold"?"Foutloos. Deze medaille is goud.":(qs==="pass"?"Gehaald met "+s+" van "+qn+". Haal alles goed voor goud.":(qs==="try"?"Nog niet gehaald. Lees het verhaal nog eens en probeer opnieuw. Je hebt er "+pqNeed(p.id)+" goed nodig.":qn+" vragen om te zien of je het verhaal hebt begrepen. "+pqNeed(p.id)+" goed geeft een vinkje, alles goed een gouden medaille."));
-    h+='<article class="sty-card"><p class="sty-k">'+STAR_I+'Wat we ervan leren</p><h2>'+(p.lt||"De les van dit verhaal")+'</h2><div class="sty-body"><div class="sty-ls"><span class="sty-lb">Les van ons, geen bronregel</span><p>'+p.l+'</p></div>'+(p.weg?'<p class="sty-wg"><b>Wat we weglaten:</b> '+p.weg+'</p>':"")+'<div class="sty-qs '+qs+'"><span class="sty-qm">'+(qs==="gold"||qs==="pass"?CHK_I:STAR_I)+'</span><p>'+line+'</p></div></div></article>';
+    h+='<article class="sty-card"><p class="sty-k">'+STAR_I+'Wat we ervan leren</p><h2>'+(p.lt||"De les van dit verhaal")+'</h2><div class="sty-body"><div class="sty-ls"><span class="sty-lb">Les van ons, geen bronregel</span><p>'+pk(p,"l")+'</p></div>'+(p.weg?'<p class="sty-wg"><b>Wat we weglaten:</b> '+pk(p,"weg")+'</p>':"")+'<div class="sty-qs '+qs+'"><span class="sty-qm">'+(qs==="gold"||qs==="pass"?CHK_I:STAR_I)+'</span><p>'+line+'</p></div></div></article>';
     h+='<div class="sty-nav"><button type="button" class="sty-gh" data-a="ch" data-k="'+N+'" aria-label="Vorig hoofdstuk">'+ARR_L+'</button><button type="button" class="sty-cta" data-a="q0">'+(qs==="none"||qs==="try"?"Start de vragen":"Doe de vragen opnieuw")+'</button></div>';
     h+='<p class="sty-fn">'+qn+' vragen, ongeveer 2 per niveau aan hoofdstukken. Nog door een docent na te kijken.</p>';
     return h;
@@ -5124,8 +5326,9 @@ footer.src p+p{margin-top:.5rem}
   }
   function stFit(){
     var b=document.querySelector("#sty .sty-body");if(!b)return;
-    b.style.fontSize="";var f=parseFloat(getComputedStyle(b).fontSize)||16,min=11;
+    b.style.fontSize="";b.style.overflowY="";var f=parseFloat(getComputedStyle(b).fontSize)||16,min=11;
     var guard=0;while(b.scrollHeight>b.clientHeight+1&&f>min&&guard++<30){f-=.5;b.style.fontSize=f+"px";}
+    if(b.scrollHeight>b.clientHeight+1){b.style.overflowY="auto";b.style.webkitOverflowScrolling="touch";}
   }
   function paint(){
     var p=PBY[STY.id],sty=$("sty");if(!p||!sty)return;
@@ -5137,6 +5340,7 @@ footer.src p+p{margin-top:.5rem}
     else{STY.v="ov";html=stOverview(p);}
     sty.innerHTML=html;addSal(sty);sty.className="sty"+(STY.q?" quiz":"")+" v-"+(typeof STY.v==="number"?"ch":STY.v)+(open?"":" lockd");
     stFit();
+    if(STY.v==="ov"&&open&&!STY.q)stCarInit(p);
     if(window.requestAnimationFrame)requestAnimationFrame(stFit);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(stFit);
   }
